@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "多维关联图谱",
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel"
+  }
+}

@@ -1,0 +1,86 @@
+<view class="page">
+  <view wx:if="{{authState === 'checking'}}" class="loading">正在检查登录状态…</view>
+  <login-panel wx:elif="{{authState === 'signed-out'}}" bind:signedin="onSignedIn" />
+
+  <view wx:else>
+    <view class="pr-head">
+      <view class="sh-title">查重 · 优先权 · 灵感血缘</view>
+      <view class="sh-sub">科学界奖励的不是"第一个想到的人"，而是"第一个公开的人"。这里为每一个灵感刻下时间的烙印。</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">正在检索全库…</view>
+
+    <view wx:elif="{{ideas.length === 0}}" class="empty">
+      <view class="ico">⏱️</view>
+      <view>暂无可检索的灵感</view>
+      <view class="tiny" style="margin-top:12rpx">发布第一条灵感后，这里会生成优先权时间轴</view>
+    </view>
+
+    <view wx:else>
+      <!-- 相似度检索 -->
+      <view class="card">
+        <view class="section-title"><view class="bar"></view>对任意灵感做相似度检索</view>
+        <picker mode="selector" range="{{pickerLabels}}" value="{{pickerIndex}}" bindchange="onPick">
+          <view class="picker">
+            <text class="grow">{{pickerLabels[pickerIndex] || '请选择灵感'}}</text>
+            <text class="arrow">▾</text>
+          </view>
+        </picker>
+        <view class="notice dup-disclaimer" style="margin-top:18rpx">
+          查重仅比对平台内已记录灵感的概念与表述，结果<text class="strong">仅供参考，不构成新颖性检索结论</text>。未命中不代表首创；涉及知识产权、论文发表或优先权主张，请自行检索 arXiv、专利库等并进一步求证。
+        </view>
+        <view wx:if="{{rows.length === 0}}" class="tiny muted" style="margin-top:20rpx">平台内没有其他灵感可比，或该记录暂无相似项。</view>
+      </view>
+
+      <view wx:if="{{rows.length > 0}}" class="card">
+        <view class="section-title"><view class="bar" style="background:#d97706"></view>相似灵感（按关联度排序）</view>
+        <view class="tiny faint" style="margin-bottom:12rpx">← 左右滑动查看全部列 →</view>
+        <scroll-view scroll-x class="dup-table-scroll">
+          <view class="dtable">
+            <view class="dtr dth">
+              <view class="dtc col-idea">相似 Idea</view>
+              <view class="dtc col-owner">提出者</view>
+              <view class="dtc col-score">相似度</view>
+              <view class="dtc col-judge">判定</view>
+              <view class="dtc col-time">首次提出时间（UTC）</view>
+              <view class="dtc col-hash">存证哈希</view>
+              <view class="dtc col-op">操作</view>
+            </view>
+            <view wx:for="{{rows}}" wx:key="id" class="dtr" data-id="{{item.id}}" bindtap="openDetail">
+              <view class="dtc col-idea">
+                <view class="dt-idea-title">{{item.title}}</view>
+                <view class="dt-idea-desc">{{item.judgeDesc}}</view>
+              </view>
+              <view class="dtc col-owner">{{item.ownerName}}</view>
+              <view class="dtc col-score">
+                <view class="score-track"><view class="score-fill" style="width:{{item.pct}}%;background:{{item.scoreColor}}"></view></view>
+                <view class="dt-pct" style="color:{{item.scoreColor}}">{{item.pct}}%</view>
+              </view>
+              <view class="dtc col-judge"><text class="badge {{item.judgeCls}}">{{item.judgeText}}</text></view>
+              <view class="dtc col-time">{{item.timeText}}</view>
+              <view class="dtc col-hash">{{item.hashShort}}</view>
+              <view class="dtc col-op"><text class="dt-op">查看</text></view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 优先权时间轴 -->
+      <view class="card">
+        <view class="section-title"><view class="bar" style="background:#d97706"></view>优先权时间轴 · 全库诞生顺序</view>
+        <view class="tiny faint" style="margin-bottom:16rpx">按首次记录时间（UTC）排序，最早的一条标记"最早存证"。</view>
+        <view wx:for="{{timeline}}" wx:key="id" class="tl-item" data-id="{{item.id}}" bindtap="openDetail">
+          <view class="tl-num {{item.first ? 'first' : ''}}">{{item.first ? '✦' : item.seq}}</view>
+          <view class="grow">
+            <view class="tl-title">{{item.title}}</view>
+            <view class="dup-meta">{{item.ownerName}} · {{item.timeText}}</view>
+          </view>
+          <text class="badge {{item.first ? 'amber' : 'gray'}}">{{item.first ? '最早存证' : '#' + item.seq}}</text>
+        </view>
+        <view class="notice" style="margin-top:18rpx">
+          时间轴与哈希仅证明"内容在该时刻已存在且未被篡改"，不等同于专利或著作权意义上的优先权，也不构成权属证明。
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

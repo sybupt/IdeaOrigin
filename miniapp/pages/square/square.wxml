@@ -1,0 +1,62 @@
+<view class="page">
+  <!-- 登录门禁 -->
+  <view wx:if="{{authState === 'checking'}}" class="loading">正在检查登录状态…</view>
+  <login-panel wx:elif="{{authState === 'signed-out'}}" bind:signedin="onSignedIn" />
+
+  <view wx:else>
+    <view class="square-head">
+      <view>
+        <view class="sh-title">灵感广场</view>
+        <view class="sh-sub">来自全球探索者的第一现场 · 共 {{ideas.length}} 条</view>
+      </view>
+      <view class="btn primary sm" bindtap="goCapture">＋ 秒录</view>
+    </view>
+
+    <!-- 搜索 -->
+    <input class="search" placeholder="搜索灵感、概念、学科…" placeholder-class="ph" value="{{keyword}}" bindinput="onSearch" />
+
+    <!-- 学科筛选 -->
+    <scroll-view scroll-x class="filter-scroll">
+      <view class="filter-chip {{activeDisc === '' ? 'on' : ''}}" data-d="" bindtap="filterDisc">全部</view>
+      <view wx:for="{{disciplines}}" wx:key="*this" class="filter-chip {{activeDisc === item ? 'on' : ''}}" data-d="{{item}}" bindtap="filterDisc">{{item}}</view>
+    </scroll-view>
+
+    <view wx:if="{{loading}}" class="loading">正在加载灵感…</view>
+    <view wx:elif="{{filtered.length === 0}}" class="empty">
+      <view class="ico">✦</view>
+      <view>还没有灵感</view>
+      <view class="tiny" style="margin-top:12rpx">成为第一个记录者吧</view>
+    </view>
+
+    <view wx:else class="idea-list">
+      <view wx:for="{{filtered}}" wx:key="id" class="idea-card" data-id="{{item.id}}" bindtap="openDetail">
+        <view class="idea-top">
+          <view class="avatar" style="background:{{item.color}}">{{item.avatar}}</view>
+          <view class="grow">
+            <view class="who">{{item.ownerName}}<text wx:if="{{item._mine}}" class="badge indigo" style="margin-left:10rpx">我的</text></view>
+            <view class="meta tiny faint">{{item.timeText}}</view>
+          </view>
+          <view wx:if="{{item.isDemo}}" class="badge amber">演示</view>
+        </view>
+        <view class="idea-title">{{item.title}}</view>
+        <view class="idea-excerpt">{{item.content}}</view>
+        <view class="idea-tags">
+          <text wx:for="{{item.analysis.concepts}}" wx:for-item="c" wx:key="name" class="tag cyan">{{c.name}}</text>
+          <text wx:for="{{item.analysis.disciplines}}" wx:for-item="d" wx:key="name" class="tag">{{d.name}}</text>
+        </view>
+        <view class="idea-foot">
+          <view class="resonate {{item.resonated ? 'on' : ''}}" data-id="{{item.id}}" catchtap="onResonate">
+            <text>{{item.resonated ? '♥' : '♡'}}</text> {{item.resCount || 0}}
+          </view>
+          <view class="favorite {{item.favorited ? 'on' : ''}}" data-id="{{item.id}}" catchtap="onFavorite">
+            <text>{{item.favorited ? '★' : '☆'}}</text> {{item.favCount || 0}}
+          </view>
+          <view class="tiny faint grow">⏱ {{item.hashShort}}</view>
+          <view class="report" data-id="{{item.id}}" catchtap="onReport">举报</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <report-dialog show="{{reportShow}}" idea="{{reportIdea}}" bindclose="onReportClose" bindcopy="onReportCopy" />
+</view>

@@ -1,0 +1,35 @@
+.rd-mask {
+  position: fixed; left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(15,23,42,.45); z-index: 1000;
+  display: flex; align-items: center; justify-content: center; padding: 40rpx 28rpx;
+}
+.rd-card {
+  width: 100%; max-width: 680rpx; max-height: 84vh;
+  background: #fff; border-radius: 24rpx; overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: 0 18rpx 60rpx rgba(15,23,42,.22);
+}
+.rd-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26rpx 30rpx; border-bottom: 2rpx solid #e8ecf3;
+}
+.rd-title { font-size: 30rpx; font-weight: 800; color: #1e293b; }
+.rd-x { font-size: 30rpx; color: #94a3b8; padding: 0 6rpx; }
+.rd-body { padding: 26rpx 30rpx; }
+.rd-lead { font-size: 24rpx; color: #64748b; line-height: 1.9; margin-bottom: 20rpx; }
+.rd-mail { color: #4f46e5; }
+.rd-tpl {
+  background: #f6f7fb; border: 2rpx solid #e8ecf3; border-radius: 14rpx;
+  padding: 22rpx; font-size: 22rpx; color: #475569; line-height: 1.85;
+  white-space: pre-wrap; word-break: break-all; user-select: text;
+}
+.rd-note { font-size: 20rpx; color: #b0b8c4; margin-top: 18rpx; }
+.rd-foot {
+  display: flex; justify-content: flex-end; gap: 16rpx;
+  padding: 20rpx 30rpx; border-top: 2rpx solid #e8ecf3;
+}
+.rd-btn {
+  padding: 14rpx 32rpx; border-radius: 14rpx; font-size: 26rpx;
+  color: #64748b; background: #f1f5f9;
+}
+.rd-btn.primary { color: #fff; background: #4f46e5; }

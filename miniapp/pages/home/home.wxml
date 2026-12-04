@@ -1,0 +1,81 @@
+<view class="page">
+  <!-- Hero -->
+  <view class="hero">
+    <view class="hero-eyebrow">✦ IDEAORIGIN</view>
+    <view class="hero-title accent">让世界发现你的独特</view>
+    <view class="hero-sub">AI 能写论文、做实验、画图表，却不知道你在想什么；AI 互联的未来，我们需要的是有创意的人。</view>
+    <view class="hero-quote">你的每一个创意，都值得被记录、被发现。</view>
+    <view class="hero-lead">IdeaOrigin 帮你把乍现的灵感秒录下来、盖上时间戳，并和全世界的想法相遇。</view>
+    <view class="hero-actions">
+      <view class="btn primary" bindtap="goCapture">✍️ 灵感秒录</view>
+      <view class="btn ghost" bindtap="goSquare">🌍 逛逛广场</view>
+    </view>
+  </view>
+
+  <!-- 统计条 -->
+  <view class="stats">
+    <view class="stat"><view class="stat-num">{{stats.ideas}}</view><view class="stat-label">灵感已存证</view></view>
+    <view class="stat"><view class="stat-num">{{stats.people}}</view><view class="stat-label">探索者</view></view>
+    <view class="stat"><view class="stat-num">{{stats.links}}</view><view class="stat-label">跨域关联</view></view>
+  </view>
+
+  <!-- 三大理念 -->
+  <view class="section-head"><text class="sh-title">三件别人没做的事</text></view>
+  <view class="idea-grid">
+    <view class="idea-card">
+      <view class="idea-ico indigo">⚡</view>
+      <view class="idea-name">灵感秒录</view>
+      <view class="idea-desc">随时随地记录乍现灵感：说出一句语音、敲下一段文字，成就自己的创意！</view>
+    </view>
+    <view class="idea-card">
+      <view class="idea-ico amber">⏱️</view>
+      <view class="idea-name">首次记录</view>
+      <view class="idea-desc">分秒不差锁定诞生时刻：盖上服务端时间戳、生成 SHA-256 指纹，证明自己的首创！</view>
+    </view>
+    <view class="idea-card">
+      <view class="idea-ico cyan">🕸️</view>
+      <view class="idea-name">跨域汇聚</view>
+      <view class="idea-desc">跨越学科发现同源想法：拆开表层机制、比对底层逻辑，遇见世界的共鸣！</view>
+    </view>
+  </view>
+
+  <!-- 市场空白 -->
+  <view class="card">
+    <view class="section-title"><view class="bar" style="background:#d97706"></view>市场空白与我们的定位</view>
+    <view class="gap-grid">
+      <view class="gap-col">
+        <view class="gap-h">已有的</view>
+        <view class="gap-item">论文级存证（arXiv / TSA）</view>
+        <view class="gap-item">产品级共创（LEGO Ideas）</view>
+        <view class="gap-item">问题级众包（InnoCentive）</view>
+        <view class="gap-item">单人级语义图谱（IdeaGraph）</view>
+      </view>
+      <view class="gap-col hi">
+        <view class="gap-h">缺失的 = 我们的位置</view>
+        <view class="gap-item"><text class="strong">灵感级</text>存证：一句话也能记录</view>
+        <view class="gap-item"><text class="strong">跨领域</text>底层关联</view>
+        <view class="gap-item"><text class="strong">全球实时</text>多用户共同记录</view>
+        <view class="gap-item"><text class="strong">灵感相遇</text>：让想法彼此碰撞</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 竞品精简对比 -->
+  <view class="card">
+    <view class="section-title"><view class="bar"></view>和现有产品有什么不同</view>
+    <view class="cmp-row head"><text>产品</text><text>它擅长</text><text>它不做</text></view>
+    <view class="cmp-row"><text>arXiv</text><text>论文首次记录</text><text>不收一句话灵感</text></view>
+    <view class="cmp-row"><text>可信时间戳</text><text>法律级存证</text><text>无社区、无语义</text></view>
+    <view class="cmp-row"><text>LEGO Ideas</text><text>产品共创</text><text>不记未成型想法</text></view>
+    <view class="cmp-row me"><text>IdeaOrigin</text><text>传递灵感</text><text>不做别人做过/AI能做的</text></view>
+  </view>
+
+  <!-- 法律入口 -->
+  <view class="legal-links">
+    <text data-doc="agreement" bindtap="openLegal">用户协议</text>
+    <text class="dot">·</text>
+    <text data-doc="privacy" bindtap="openLegal">隐私政策</text>
+    <text class="dot">·</text>
+    <text data-doc="about" bindtap="openLegal">关于</text>
+  </view>
+</view>

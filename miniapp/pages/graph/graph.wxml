@@ -1,0 +1,106 @@
+<view class="page">
+  <view wx:if="{{authState === 'checking'}}" class="loading">正在检查登录状态…</view>
+  <login-panel wx:elif="{{authState === 'signed-out'}}" bind:signedin="onSignedIn" />
+
+  <view wx:else>
+    <view class="graph-head">
+      <view class="sh-title">多维关联图谱</view>
+      <view class="sh-sub">同一个想法，会在不同学科"换皮"出现。按不同主线看，会发现不同的连接。</view>
+    </view>
+
+    <view class="dim-switch">
+      <view wx:for="{{dims}}" wx:key="key" class="dim-chip {{item.on ? 'on' : ''}}" style="{{item.on ? item.activeStyle : ''}}" data-key="{{item.key}}" bindtap="toggleDim">
+        <text class="dim-dot" style="background:{{item.color}}"></text>{{item.name}}
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">正在构建关联…</view>
+    <view wx:elif="{{nodes.length === 0}}" class="empty">
+      <view class="ico">🕸️</view>
+      <view>暂无可关联的数据</view>
+      <view class="tiny" style="margin-top:12rpx">多记录几条灵感，关联会浮现</view>
+    </view>
+
+    <view wx:else>
+      <view class="graph-canvas">
+        <view wx:for="{{edges}}" wx:key="k" class="edge-line" style="left:{{item.mx}}%;top:{{item.my}}%;width:{{item.len}}rpx;height:{{item.wide}}rpx;background:{{item.bg}};opacity:{{item.op}};transform:translate(-50%,-50%) rotate({{item.ang}}deg)"></view>
+        <!-- 连线上的维度/角度标注（可开关） -->
+        <view wx:if="{{showEdgeLabels}}" wx:for="{{edgeLabels}}" wx:key="k" class="edge-label" style="left:{{item.mx}}%;top:{{item.my}}%;color:{{item.color}};border-color:{{item.color}}">{{item.text}}</view>
+        <!-- 概念节点（内环，青色） -->
+        <view wx:for="{{conceptNodes}}" wx:key="name" class="node concept-node" style="left:{{item.x}}%;top:{{item.y}}%" data-name="{{item.name}}" bindtap="showConceptDetail">
+          <view class="concept-dot" style="width:{{item.size}}rpx;height:{{item.size}}rpx"></view>
+          <view class="concept-label">{{item.label}}</view>
+        </view>
+        <!-- 灵感节点（外环） -->
+        <view wx:for="{{nodes}}" wx:key="id" class="node" style="left:{{item.x}}%;top:{{item.y}}%" data-id="{{item.id}}" bindtap="openDetail">
+          <view wx:if="{{item.ownerLabel}}" class="node-owner" style="color:{{item.ownerColor}};border-color:{{item.ownerColor}}">👤 {{item.ownerLabel}}</view>
+          <view class="node-dot" style="background:{{item.color}}"></view>
+          <view class="node-label">{{item.label}}</view>
+        </view>
+      </view>
+      <view class="graph-hint">💡 {{graphHint}}</view>
+      <view class="label-toggle" bindtap="toggleEdgeLabels">{{showEdgeLabels ? '隐藏线上标注' : '显示线上标注'}}</view>
+
+      <!-- 关联明细：逐条注明维度与关联角度 -->
+      <view class="card" style="margin-top:22rpx">
+        <view class="section-title"><view class="bar" style="background:#0891b2"></view>关联明细（维度与角度）</view>
+        <view wx:if="{{relations.length === 0}}" class="tiny muted">当前启用的维度下，暂无关联。可打开更多维度或记录更多灵感。</view>
+        <view wx:else class="rel-list">
+          <view wx:for="{{relations}}" wx:key="k" class="rel-item">
+            <view class="rel-head">
+              <text class="rel-dim" style="color:{{item.color}};border-color:{{item.color}}">{{item.dim}}</text>
+              <text class="rel-angle">{{item.angle}}</text>
+            </view>
+            <view class="rel-pair">{{item.aTitle}} <text class="rel-arrow">↕</text> {{item.bTitle}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 洞察统计卡：只显示当前启用维度对应的卡，与线条/标注同步 -->
+      <view wx:if="{{insightCards.length > 0}}" class="insight-grid">
+        <view wx:for="{{insightCards}}" wx:key="key" class="insight-card">
+          <view class="insight-ico" style="background:{{item.bg}};color:{{item.color}}">{{item.ico}}</view>
+          <view class="insight-num">{{item.num}}</view>
+          <view class="insight-lb">{{item.lb}}</view>
+          <view class="insight-desc">{{item.desc}}</view>
+        </view>
+      </view>
+
+      <view class="card" style="margin-top:24rpx">
+        <view class="section-title"><view class="bar" style="background:{{groupColor}}"></view>关联分组 · {{groupName}}</view>
+        <view wx:for="{{groups}}" wx:for-item="g" wx:key="name" class="group">
+          <view class="group-head" style="border-left-color:{{groupColor}}">
+            <text class="group-name">{{g.name}}</text>
+            <text class="badge gray">{{g.count}} 条</text>
+          </view>
+          <view wx:for="{{g.items}}" wx:for-item="it" wx:key="id" class="group-item" data-id="{{it.id}}" bindtap="openDetail">
+            <text class="gi-dot" style="background:{{groupColor}}"></text>
+            <text class="gi-title">{{it.title}}</text>
+            <text class="fav-star {{it.favorited ? 'on' : ''}}" data-id="{{it.id}}" catchtap="onFavorite">{{it.favorited ? '★' : '☆'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{showLogicSection}}" class="card">
+        <view class="section-title"><view class="bar" style="background:#d97706"></view>跨域汇聚洞察</view>
+        <view wx:if="{{convergences.length === 0}}" class="tiny muted">暂未发现跨域汇聚。当不同学科的想法共享同一底层机制时，会在这里出现。</view>
+        <view wx:else class="conv-list">
+          <view wx:for="{{convergences}}" wx:key="k" class="conv-item">
+            <view class="conv-t">🧬 {{item.aTitle}} ↔ {{item.bTitle}}</view>
+            <view class="tiny muted" style="margin-top:6rpx">共享机制：{{item.sharedText}} · {{item.desc}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card entry-card" bindtap="goPriority">
+        <view class="row-between">
+          <view class="grow">
+            <view class="entry-title">⏱️ 查重 · 优先权 · 灵感血缘</view>
+            <view class="tiny muted" style="margin-top:8rpx">全库相似度检索、首次记录时间轴与诞生顺序</view>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

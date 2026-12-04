@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扫码登录 · IdeaOrigin</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body{background:var(--bg);padding:18px}
+.scan-card{max-width:460px;margin:20px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.scan-card h1{font-size:19px;margin-bottom:6px}
+.auth-tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--muted)}
+.input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:14px;background:#fff;color:var(--text)}
+.btn{height:40px;padding:0 15px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font-size:13px;font-weight:600}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.tiny{font-size:11px}
+.muted{color:var(--muted)}
+.status{padding:12px;border-radius:10px;background:#f8fafc;font-size:13px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="scan-card">
+  <div style="display:flex;align-items:center;gap:9px">
+    <div class="brand-mark">✦</div>
+    <div><h1>IdeaOrigin 扫码确认</h1><div class="tiny muted">在手机上确认电脑端的登录请求</div></div>
+  </div>
+  <div id="box" class="status">正在检查登录状态…</div>
+  <div id="form"></div>
+</div>
+<script>
+(function(){
+  const t=new URLSearchParams(location.search).get('t')||'';
+  const TOKEN='ideaorigin_token';
+  const box=document.getElementById('box'),form=document.getElementById('form');
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  async function api(url,opts={}){
+    const token=localStorage.getItem(TOKEN)||'';
+    const r=await fetch('api/'+url,{...opts,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});
+    const j=await r.json();
+    if(!r.ok||j.ok===false)throw new Error(j.error||'请求失败');
+    return j;
+  }
+  async function confirm(){
+    try{
+      await api('auth/qr/confirm',{method:'POST',body:JSON.stringify({token:t})});
+      box.style.background='#ecfdf5';box.style.color='#065f46';
+      box.innerHTML='✅ 已确认登录，请返回电脑端继续。';form.innerHTML='';
+    }catch(e){box.textContent='确认失败：'+esc(e.message);}
+  }
+  function loginForm(){
+    form.innerHTML=`
+      <div class="field"><label>邮箱地址</label><input class="input" id="target" placeholder="you@example.com"></div>
+      <div class="field"><label>验证码</label><div style="display:flex;gap:8px">
+        <input class="input" id="code" maxlength="6" placeholder="6 位验证码" style="flex:1">
+        <button class="btn" id="sendBtn" onclick="window.__scanSend()">发送验证码</button></div></div>
+      <div class="tiny muted" id="devTip" style="margin:-4px 0 10px"></div>
+      <button class="btn primary" style="width:100%" onclick="window.__scanVerify()">登录并确认电脑端</button>`;
+  }
+  window.__scanSend=async function(){
+    const target=document.getElementById('target').value.trim();
+    if(!target){alert('请先填写邮箱');return;}
+    const b=document.getElementById('sendBtn');b.disabled=true;b.textContent='发送中…';
+    try{
+      const r=await api('auth/send-code',{method:'POST',body:JSON.stringify({target,channel:'email'})});
+      if(r.dev)document.getElementById('devTip').innerHTML='开发模式：验证码 <b>'+r.devCode+'</b>';
+    }catch(e){alert(e.message);}
+    b.disabled=false;b.textContent='发送验证码';
+  };
+  window.__scanVerify=async function(){
+    const target=document.getElementById('target').value.trim(),code=document.getElementById('code').value.trim();
+    try{
+      const r=await api('auth/verify-code',{method:'POST',body:JSON.stringify({target,code})});
+      localStorage.setItem(TOKEN,r.token);
+      await confirm();
+    }catch(e){alert(e.message);}
+  };
+  (async()=>{
+    if(!t){box.textContent='二维码参数缺失，请从电脑端重新扫码。';return;}
+    try{
+      const s=await api('auth/qr/status?token='+encodeURIComponent(t));
+      if(s.status==='expired'){box.textContent='二维码已过期，请在电脑端重新获取。';return;}
+      if(localStorage.getItem(TOKEN)){
+        box.innerHTML='已登录，点击下方按钮确认电脑端登录。';
+        form.innerHTML='<button class="btn primary" style="width:100%" onclick="window.__scanConfirm()">✅ 确认登录</button>';
+        window.__scanConfirm=confirm;
+      }else{
+        box.textContent='当前手机尚未登录，请先登录或注册（首次验证即自动注册）。';
+        loginForm();
+      }
+    }catch(e){box.textContent='二维码状态获取失败：'+esc(e.message);}
+  })();
+})();
+</script>
+</body>
+</html>

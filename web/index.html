@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IdeaOrigin · 灵感首次记录与关联平台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="demoBanner" style="background:#fff7ed;border-bottom:1px solid #fed7aa;color:#9a3412;text-align:center;font-size:12px;line-height:1.6;padding:7px 14px;font-weight:600">⚠️ 演示模式 · 当前账号、灵感、共鸣与时间指纹均为示例数据，非真实用户内容</div>
+
+<header class="topbar">
+  <div class="brand" onclick="switchView('dashboard')">
+    <div class="brand-mark">✦</div>
+    <div>
+      <div class="brand-name">Idea<span>Origin</span></div>
+      <div class="brand-tag">Human idea, first.</div>
+    </div>
+  </div>
+  <div class="global-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="globalSearch" placeholder="搜索 idea、概念、学科、作者… 例如：熵 / 自组织 / 蛋白质" oninput="onGlobalSearch(this.value)">
+  </div>
+  <div class="top-actions">
+    <button class="btn sm" id="authBtn" onclick="Platform.openAccount()">登录 / 注册</button>
+    <button class="icon-btn" title="通知" onclick="showToast('暂无新通知')" style="font-size:14px">🔔<i class="dot"></i></button>
+    <div class="user-chip" onclick="Platform.openAccount()" title="点击进入账号中心">
+      <div class="avatar" id="topAvatar">林</div>
+      <div style="text-align:left">
+        <div class="uname" id="topName">林砚</div>
+        <div class="urole" id="topRole">数学</div>
+      </div>
+      <span class="chev">▼</span>
+    </div>
+  </div>
+</header>
+
+<nav class="mainnav" id="mainNav">
+  <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')"><span class="ico">◈</span>总览</button>
+  <button class="nav-item" data-view="ideas" onclick="switchView('ideas')"><span class="ico">💡</span>Idea 广场<span class="nav-badge" id="navIdeaCount">0</span></button>
+  <button class="nav-item" data-view="capture" onclick="switchView('capture')"><span class="ico">✍️</span>灵感秒录</button>
+  <button class="nav-item" data-view="graph" onclick="switchView('graph')"><span class="ico">🕸️</span>关联图谱</button>
+  <button class="nav-item" data-view="priority" onclick="switchView('priority')"><span class="ico">⏱️</span>查重与优先权</button>
+  <button class="nav-item" data-view="profile" onclick="switchView('profile')"><span class="ico">👤</span>个人中心</button>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 总览 ============ -->
+<section class="view active" id="view-dashboard">
+  <div class="hero">
+    <div class="hero-badge">AI 时代 · 人类创造力的第一现场</div>
+    <h1><span>让世界发现你的独特</span></h1>
+    <p>AI 能写论文、做实验、画图表，却不知道你在想什么；AI 互联的未来，我们需要的是有创意的人。</p>
+    <div class="hero-quote">你的每一个创意，都值得被记录、被发现。</div>
+    <div class="hero-lead">IdeaOrigin 帮你把乍现的灵感秒录下来、盖上时间戳，并和全世界的想法相遇。</div>
+    <div class="hero-actions">
+      <button class="btn primary" onclick="switchView('capture')">✍️ 立即灵感秒录</button>
+      <button class="btn" onclick="switchView('graph')">🕸️ 探索多维关联图谱</button>
+    </div>
+    <div class="hero-stats">
+      <div><b id="statTotal">0</b><span>全库灵感</span></div>
+      <div><b id="statUsers">0</b><span>全球创造者</span></div>
+      <div><b id="statConcepts">0</b><span>底层科学概念</span></div>
+      <div><b id="statLinks">0</b><span>已发现关联</span></div>
+    </div>
+    <div style="margin-top:16px;font-size:12px;color:var(--muted)">
+      IdeaOrigin 是灵感的展现与首次记录平台，非权属认定机构；时间戳与指纹仅证明内容在某时某刻已存在，不构成想法权属证明。详见
+      <a href="javascript:void(0)" onclick="openLegal('agreement')" style="color:var(--primary)">用户协议</a> ·
+      <a href="javascript:void(0)" onclick="openLegal('privacy')" style="color:var(--primary)">隐私政策</a> ·
+      <a href="javascript:void(0)" onclick="openLegal('about')" style="color:var(--primary)">关于</a>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="bar"></span>三个 AI 无法替代的理念</div>
+  <div class="grid g3" style="margin-bottom:22px">
+    <div class="idea-pillar">
+      <div class="pico c-indigo">🎙️</div>
+      <h3>灵感秒录</h3>
+      <p>随时随地记录乍现灵感：说出一句语音、敲下一段文字，成就自己的创意！</p>
+    </div>
+    <div class="idea-pillar">
+      <div class="pico c-amber">⏱️</div>
+      <h3>首次记录存证</h3>
+      <p>分秒不差锁定诞生时刻：盖上服务端时间戳、生成 SHA-256 指纹，证明自己的首创！</p>
+    </div>
+    <div class="idea-pillar">
+      <div class="pico c-cyan">🌉</div>
+      <h3>跨域汇聚</h3>
+      <p>跨越学科发现同源想法：拆开表层机制、比对底层逻辑，遇见世界的共鸣！</p>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="bar" style="background:var(--violet)"></span>与现有产品的根本区别</div>
+  <div class="table-wrap mini-compare" style="margin-bottom:20px">
+    <table>
+      <thead><tr><th>产品类型</th><th>它做什么</th><th>它没做什么（我们的入口）</th></tr></thead>
+      <tbody>
+        <tr><td><b>预印本平台</b><br><span class="faint">arXiv / ChinaXiv</span></td><td>完整论文的时间戳存证</td><td>不收“一句话灵感”，不做语义关联</td></tr>
+        <tr><td><b>众包创新</b><br><span class="faint">InnoCentive / LEGO Ideas</span></td><td>已定义问题的求解、产品创意投票</td><td>不记录未成型想法，无个人首次记录</td></tr>
+        <tr><td><b>AI 灵感生成器</b><br><span class="faint">IdeasAI</span></td><td>批量生成创业点子</td><td>我们要的恰恰是 AI 生成不了的、人脑里的念头</td></tr>
+        <tr><td><b>个人知识库</b><br><span class="faint">Logseq / IdeaGraph</span></td><td>单人双向链接、语义图谱</td><td>无全球多用户、无首次记录存证</td></tr>
+        <tr><td><b>可信时间戳</b><br><span class="faint">TSA</span></td><td>法律级存证工具</td><td>纯工具，无社区、无发现、无语义</td></tr>
+        <tr style="background:#eef2ff"><td><b style="color:var(--primary)">IdeaOrigin</b></td><td>传递灵感</td><td>不做别人做过 / AI 能做的</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title"><span class="bar" style="background:var(--amber)"></span>市场空白与我们的定位</div>
+  <div class="grid g3" style="margin-bottom:12px">
+    <div class="card card-pad"><div class="section-title" style="font-size:12px"><span class="bar"></span>已有的</div><ul style="font-size:12px;margin-left:17px;color:var(--muted)"><li>论文级存证（arXiv / TSA）</li><li>产品级共创（LEGO Ideas）</li><li>问题级众包（InnoCentive）</li><li>单人级语义图谱（IdeaGraph）</li></ul></div>
+    <div class="card card-pad"><div class="section-title" style="font-size:12px"><span class="bar" style="background:var(--amber)"></span>缺失的</div><ul style="font-size:12px;margin-left:17px;color:var(--muted)"><li><b>灵感级</b>存证：一句话也能记录时间戳</li><li><b>跨领域</b>底层关联：物理↔生物↔医学同源</li><li><b>全球实时</b>多用户共同记录</li><li><b>灵感相遇</b>：让想法彼此碰撞</li></ul></div>
+    <div class="card card-pad"><div class="section-title" style="font-size:12px"><span class="bar" style="background:var(--emerald)"></span>IdeaOrigin</div><ul style="font-size:12px;margin-left:17px;color:var(--muted)"><li>人脑想法的<b>第一现场</b></li><li>秒录→解析→依赖→存证</li><li>查重 + 聚合 + 多维关联</li><li>让“人”的创造性价值可追溯</li></ul></div>
+  </div>
+  <div class="callout info" style="margin-bottom:22px"><b>核心竞争力：</b>AI 能生成答案，但不知道“谁在什么时候第一次想到什么”。我们记录的不是内容本身（内容 AI 能写），而是<b>想法的血缘关系与时间坐标</b>——这是 AI 无法伪造的人类创造性证据。</div>
+
+  <div class="grid g2">
+    <div>
+      <div class="section-title"><span class="bar"></span>最新灵感漂流瓶</div>
+      <div class="grid" style="gap:12px" id="dashLatest"></div>
+    </div>
+    <div>
+      <div class="section-title"><span class="bar" style="background:var(--accent)"></span>最强烈的跨领域共鸣</div>
+      <div id="dashResonance"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Idea 广场 ============ -->
+<section class="view" id="view-ideas">
+  <div class="page-head">
+    <h1>Idea 广场<small>每一个想法都有主人，都有出生时间，也都有可能与另一个想法遥相呼应。</small></h1>
+    <div class="page-actions">
+      <select class="select" id="filterDisc" style="width:auto;height:37px" onchange="renderIdeas()"><option value="">全部学科</option></select>
+      <select class="select" id="filterSort" style="width:auto;height:37px" onchange="renderIdeas()">
+        <option value="new">最新提出</option><option value="hot">最受共鸣</option><option value="link">关联最多</option>
+      </select>
+      <button class="btn primary" onclick="switchView('capture')">✍️ 灵感秒录</button>
+    </div>
+  </div>
+  <div class="grid g3" id="ideaGrid"></div>
+</section>
+
+<!-- ============ 灵感秒录 ============ -->
+<section class="view" id="view-capture">
+  <div class="page-head">
+    <h1>灵感秒录<small>说出你此刻的直觉 → 系统整理成结构化文稿 → 你确认后发布并获得时间戳。</small></h1>
+  </div>
+  <div class="capture-layout">
+    <div class="card card-pad">
+      <div class="voice-box">
+        <div class="vh">
+          <button class="mic-btn" id="micBtn" onclick="toggleVoice()" title="语音输入">🎙️</button>
+          <div class="voice-status" id="voiceStatus">点击麦克风说出灵感，或直接在下方输入文字</div>
+          <button class="btn sm" onclick="fillDemoVoice()">填入演示语句</button>
+        </div>
+        <div class="tmpl-preview" id="tmplPreview"></div>
+      </div>
+      <div class="field">
+        <label>一句话标题 <span class="hint">把核心直觉写出来</span></label>
+        <input class="input" id="capTitle" placeholder="例：用蛋白质折叠的能量最小化思路， redesign 分布式网络路由">
+      </div>
+      <div class="field">
+        <label>展开说说 <span class="hint">背景、类比、你想验证什么</span></label>
+        <textarea class="textarea" id="capContent" placeholder="我在想，蚁群靠信息素就能找到最短路径，没有任何中心调度。如果把网络拥塞看成一种‘能量’，让每个节点只根据局部能量梯度做决策，是不是能自组织出比 OSPF 更鲁棒的路径？"></textarea>
+      </div>
+      <div class="field">
+        <label>学科直觉 <span class="hint">可多选，也可以不选，让系统自己判断</span></label>
+        <div class="chips" id="capDiscChips"></div>
+      </div>
+      <div style="display:flex;gap:9px;align-items:center">
+        <button class="btn primary" id="capBtn" onclick="startAnalysis()">🔬 解析并存证</button>
+        <span class="tiny faint">当前作者：<b id="capAuthor">林砚</b></span>
+      </div>
+    </div>
+    <div>
+      <div class="pipeline" id="pipeline">
+        <div class="pipe-step" data-step="0"><div class="pipe-num">1</div><div class="pipe-body"><b>语义解析</b><p>抽取核心概念与关键词</p></div></div>
+        <div class="pipe-step" data-step="1"><div class="pipe-num">2</div><div class="pipe-body"><b>学科依赖追溯</b><p>数学 / 物理 / 化学 / 生物 / 医学 …</p></div></div>
+        <div class="pipe-step" data-step="2"><div class="pipe-num">3</div><div class="pipe-body"><b>底层逻辑还原</b><p>能量最小化、熵、自组织、网络拓扑…</p></div></div>
+        <div class="pipe-step" data-step="3"><div class="pipe-num">4</div><div class="pipe-body"><b>查重与时间戳存证</b><p>找相似想法，生成内容存在时间的记录（仅供参考）</p></div></div>
+      </div>
+      <div class="analysis-result card" id="analysisResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 关联图谱 ============ -->
+<section class="view" id="view-graph">
+  <div class="page-head">
+    <h1>多层次关联图谱<small>同一批灵感，换一个维度看，就换一种答案。人物、科学知识、学科、底层逻辑——四种主线，四种颜色。</small></h1>
+    <div class="page-actions">
+      <select class="select" id="graphThreshold" style="width:auto;height:37px" onchange="renderGraph()">
+        <option value="1">强关联（共享≥2概念）</option><option value="2" selected>全部关联（共享≥1概念）</option>
+      </select>
+      <button class="btn" onclick="renderGraph()">🔄 重新布局</button>
+    </div>
+  </div>
+  <div class="dim-bar">
+    <button class="dim-btn person on" data-dim="person" onclick="toggleDim(this)"><i style="background:#4f46e5"></i>人物主线</button>
+    <button class="dim-btn science on" data-dim="science" onclick="toggleDim(this)"><i style="background:#06b6d4"></i>科学知识主线</button>
+    <button class="dim-btn disc on" data-dim="disc" onclick="toggleDim(this)"><i style="background:#8b5cf6"></i>学科基础主线</button>
+    <button class="dim-btn logic on" data-dim="logic" onclick="toggleDim(this)"><i style="background:#f59e0b"></i>底层逻辑主线</button>
+    <span class="tiny faint" style="align-self:center;margin-left:auto">可多选叠加，点击维度切换显示</span>
+  </div>
+  <div class="graph-wrap" id="graphWrap">
+    <div class="graph-hint">💡 点击节点查看详情；不同颜色的连线代表不同关联维度</div>
+    <svg id="graphSvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="graph-legend">
+      <div><i style="background:#4f46e5"></i> 人物主线（同一作者）</div>
+      <div><i style="background:#06b6d4"></i> 科学知识主线（共享概念）</div>
+      <div><i style="background:#8b5cf6"></i> 学科基础主线（学科交叉）</div>
+      <div><i style="background:#f59e0b"></i> 底层逻辑主线（机制同源）</div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px" id="graphInsights"></div>
+</section>
+
+<!-- ============ 查重与优先权 ============ -->
+<section class="view" id="view-priority">
+  <div class="page-head">
+    <h1>查重 · 优先权 · 灵感血缘<small>科学界奖励的不是“第一个想到的人”，而是“第一个公开的人”。这里为每一个 idea 刻下时间的烙印。</small></h1>
+    <button class="btn primary" onclick="switchView('capture')">🎙️ 灵感秒录并查重</button>
+  </div>
+  <div class="callout" style="background:#fffbeb;border-color:#fde68a;color:#92400e;margin-bottom:16px;line-height:1.9;font-size:12px">
+    查重仅比对平台内已记录灵感的概念与表述，结果<b>仅供参考，不构成新颖性检索结论</b>；未命中不代表首创。涉及知识产权、论文发表或优先权主张，请自行检索 arXiv、专利库等并进一步求证。<br>
+    时间轴与哈希仅证明“内容在该时刻已存在且未被篡改”，<b>不等同于专利或著作权意义上的优先权，也不构成权属证明</b>。
+  </div>
+  <div class="card card-pad" style="margin-bottom:16px">
+    <div class="section-title"><span class="bar"></span>对任意 Idea 做相似度检索</div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <select class="select" id="dupSelect" style="max-width:420px" onchange="renderDupTable()"></select>
+      <button class="btn" onclick="renderDupTable()">🔍 检索相似 Idea</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>相似 Idea</th><th>提出者</th><th>相似度</th><th>判定</th><th>首次提出时间（UTC）</th><th>存证哈希</th><th>操作</th></tr></thead>
+      <tbody id="dupTableBody"></tbody>
+    </table>
+  </div>
+  <div class="card card-pad" style="margin-top:16px">
+    <div class="section-title"><span class="bar" style="background:var(--amber)"></span>优先权时间轴 · 全库 Idea 诞生顺序</div>
+    <div id="timeline"></div>
+  </div>
+</section>
+
+<!-- ============ 个人中心 ============ -->
+<section class="view" id="view-profile">
+  <div class="profile-hero">
+    <h2 id="profileName">林砚 · 我的灵感空间</h2>
+    <p id="profileMeta">数学 · 清华大学 ｜ 每一次闪念，都留有时间戳</p>
+    <div style="display:flex;gap:24px;margin-top:18px;flex-wrap:wrap">
+      <div><b style="font-size:24px;display:block" id="profileCount">0</b><span style="font-size:11px;opacity:.85">我发布的灵感</span></div>
+      <div><b style="font-size:24px;display:block" id="profileConcepts">0</b><span style="font-size:11px;opacity:.85">涉及科学概念</span></div>
+      <div><b style="font-size:24px;display:block" id="profileDups">0</b><span style="font-size:11px;opacity:.85">查重命中</span></div>
+    </div>
+  </div>
+  <div class="page-actions" style="margin-bottom:16px">
+    <button class="btn primary" onclick="switchView('capture')">🎙️ 秒录新灵感</button>
+    <button class="btn" onclick="switchView('graph')">🕸️ 查看我的关联</button>
+    <button class="btn" onclick="exportMyData()">⇩ 导出我的数据</button>
+    <button class="btn" onclick="accountRequest()">⊘ 注销 / 删除请求</button>
+  </div>
+  <div id="profileList"></div>
+</section>
+
+</main>
+
+<nav class="mobile-nav" id="mobileNav">
+  <button class="active" data-view="dashboard" onclick="switchView('dashboard')"><span>◈</span>总览</button>
+  <button data-view="ideas" onclick="switchView('ideas')"><span>💡</span>广场</button>
+  <button data-view="capture" onclick="switchView('capture')"><span>🎙️</span>秒录</button>
+  <button data-view="graph" onclick="switchView('graph')"><span>🕸️</span>图谱</button>
+  <button data-view="profile" onclick="switchView('profile')"><span>👤</span>我的</button>
+</nav>
+
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle">详情</h3><button class="x-btn" onclick="closeModal()">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="legal.js"></script>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script src="api.js"></script>
+</body>
+</html>

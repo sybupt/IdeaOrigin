@@ -1,0 +1,55 @@
+.pr-head { margin: 8rpx 4rpx 22rpx; }
+.sh-title { font-size: 36rpx; font-weight: 800; color: #1e293b; }
+.sh-sub { font-size: 23rpx; color: #94a3b8; margin-top: 8rpx; line-height: 1.5; }
+
+.picker {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fff; border: 2rpx solid #e8ecf3; border-radius: 16rpx;
+  padding: 20rpx 24rpx; font-size: 26rpx; color: #1e293b;
+}
+.picker .arrow { color: #94a3b8; margin-left: 12rpx; }
+
+.dup-disclaimer { font-size: 22rpx; }
+
+.dup-row { padding: 20rpx 0; border-bottom: 2rpx solid #f1f5f9; }
+.dup-row:last-child { border-bottom: none; }
+.dup-title { font-size: 26rpx; font-weight: 600; color: #1e293b; flex: 1; margin-right: 12rpx; }
+.dup-meta { font-size: 21rpx; color: #94a3b8; margin-top: 6rpx; }
+.dup-hash { font-size: 20rpx; color: #cbd5e1; margin-top: 6rpx; font-family: monospace; }
+.score-track { height: 10rpx; background: #f1f5f9; border-radius: 8rpx; margin-top: 10rpx; overflow: hidden; }
+.score-fill { height: 100%; border-radius: 8rpx; }
+
+/* 查重结果表：横向滑动，web 同款 7 列 */
+.dup-table-scroll { width: 100%; white-space: nowrap; }
+.dtable { display: inline-block; width: 1330rpx; }
+.dtr { display: flex; align-items: stretch; border-bottom: 2rpx solid #f1f5f9; }
+.dtr:last-child { border-bottom: none; }
+.dth { background: #f8fafc; border-radius: 10rpx 10rpx 0 0; }
+.dth .dtc { font-size: 20rpx; font-weight: 700; color: #64748b; padding: 14rpx 12rpx; }
+.dtc { display: flex; flex-direction: column; justify-content: center; padding: 16rpx 12rpx; font-size: 22rpx; color: #475569; box-sizing: border-box; }
+.col-idea { width: 300rpx; }
+.col-owner { width: 140rpx; }
+.col-score { width: 150rpx; }
+.col-judge { width: 150rpx; }
+.col-time { width: 300rpx; }
+.col-hash { width: 190rpx; }
+.col-op { width: 100rpx; }
+.dt-idea-title { font-size: 24rpx; font-weight: 600; color: #1e293b; white-space: normal; line-height: 1.4; }
+.dt-idea-desc { font-size: 19rpx; color: #94a3b8; margin-top: 6rpx; white-space: normal; line-height: 1.4; }
+.dt-pct { font-size: 24rpx; font-weight: 700; margin-top: 6rpx; }
+.dt-pct, .dth .dtc { font-variant-numeric: tabular-nums; }
+.dt-op { color: #4f46e5; font-weight: 600; font-size: 22rpx; }
+.dtr:not(.dth):active { background: #f8fafc; }
+
+.tl-item {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 18rpx 0; border-bottom: 2rpx solid #f1f5f9;
+}
+.tl-item:last-of-type { border-bottom: none; }
+.tl-num {
+  width: 48rpx; height: 48rpx; border-radius: 50%; flex-shrink: 0;
+  background: #eef2ff; color: #4f46e5; font-size: 22rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.tl-num.first { background: #fffbeb; color: #d97706; }
+.tl-title { font-size: 25rpx; font-weight: 600; color: #1e293b; }

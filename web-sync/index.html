@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IdeaOrigin · 云同步演示</title>
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--text:#1e293b;--muted:#64748b;--primary:#4f46e5;--green:#07c160}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+    .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}.hero{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+    h1{font-size:26px;margin:0 0 8px}.sub{font-size:14px;color:var(--muted);line-height:1.7;margin:0}
+    .badge{font-size:12px;color:var(--primary);background:#eef2ff;border:1px solid #c7d2fe;padding:7px 11px;border-radius:999px;white-space:nowrap}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 8px 30px rgba(15,23,42,.04)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:1fr 180px;gap:10px}
+    input,textarea,button{font:inherit}input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--text)}
+    textarea{min-height:86px;resize:vertical}button{border:0;border-radius:10px;padding:11px 16px;background:var(--primary);color:#fff;cursor:pointer}
+    button:disabled{opacity:.55;cursor:not-allowed}.wechat{background:var(--green)}.ghost{background:#eef2ff;color:var(--primary)}
+    .tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{background:#f1f5f9;color:var(--muted)}.tabs button.on{background:var(--primary);color:#fff}
+    .msg{margin:12px 0 0;font-size:13px;color:#b91c1c;line-height:1.6}.ok{color:#047857}.muted{color:var(--muted);font-size:12px}
+    .account{font-size:13px;color:var(--muted);line-height:1.8}.account b{color:var(--text)}
+    .idea{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.idea:first-child{border-top:0;margin-top:0;padding-top:0}
+    .idea h3{margin:0 0 7px;font-size:16px}.idea p{margin:6px 0;color:#334155;line-height:1.7;white-space:pre-wrap}
+    .meta{font-size:12px;color:#94a3b8}.mine{color:var(--primary);font-weight:600}.empty{color:var(--muted);font-size:14px;padding:20px 0;text-align:center}
+    .callout{font-size:13px;line-height:1.7;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin-bottom:16px}
+    @media(max-width:640px){.hero{display:block}.badge{display:inline-block;margin-top:10px}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>IdeaOrigin · 云同步演示</h1>
+      <p class="sub">与微信小程序共用同一套 WorkBuddy 云服务。微信登录后绑定手机号，或直接用手机号验证码登录，即可看到同一批灵感记录。</p>
+    </div>
+    <span class="badge">网页演示端 · 与小程序同源</span>
+  </div>
+
+  <div class="callout">本页是同步演示端，不替代现有 `http://47.237.172.104/idea/` 网页版。正式发布后请通过 WorkBuddy 分享链接打开，微信网页授权需要已发布的 HTTPS 域名。</div>
+
+  <div id="authCard" class="card">
+    <div id="loginBox">
+      <div class="tabs">
+        <button id="tabPhone" class="on" type="button">手机号验证码</button>
+        <button id="tabWechat" type="button">微信登录</button>
+      </div>
+      <div id="phoneForm">
+        <input id="phone" type="tel" maxlength="11" placeholder="请输入 11 位手机号">
+        <div class="grid" style="margin-top:10px">
+          <input id="code" type="text" maxlength="6" placeholder="6 位验证码">
+          <button id="sendBtn" class="ghost" type="button">获取验证码</button>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="phoneLoginBtn" type="button">登录 / 注册并同步</button>
+        </div>
+      </div>
+      <div id="wechatForm" style="display:none">
+        <p class="sub">微信网页授权会跳转到微信确认页，完成后返回本页。首次微信登录需要继续绑定手机号。</p>
+        <button class="wechat" id="wechatBtn" type="button">微信登录 / 绑定手机号</button>
+      </div>
+      <p id="authMsg" class="msg"></p>
+    </div>
+    <div id="accountBox" style="display:none">
+      <div class="account" id="accountInfo"></div>
+      <div class="row" style="margin-top:12px"><button id="logoutBtn" class="ghost" type="button">退出登录</button></div>
+    </div>
+  </div>
+
+  <div id="appBox" style="display:none">
+    <div class="card">
+      <h3 style="margin:0 0 12px">发布一条同步灵感</h3>
+      <input id="ideaTitle" placeholder="标题">
+      <textarea id="ideaContent" placeholder="写下你的灵感正文，发布后会写入与小程序相同的数据表" style="margin-top:10px"></textarea>
+      <div class="row" style="margin-top:12px"><button id="publishBtn" type="button">发布到云同步演示</button></div>
+      <p id="publishMsg" class="msg"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px">广场灵感</h3>
+      <p class="sub">这里读取的是与小程序相同的 ideas 表；标记“我的记录”的条目归属当前统一账号。</p>
+      <div id="ideaList"><div class="empty">加载中…</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+(function(){
+  var publicConfig = {
+    endpoint: 'https://mp-api.app.workbuddy.host',
+    oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+    publishableKey: 'wbpk_1IWSlsXQm8Zcsia5wE2mqg_dbpVpmPQZO4r4taorCDTOWaYySo0Snye'
+  };
+  var cloud = WorkBuddyCloud.createWorkBuddyCloud(publicConfig);
+  var state = { session:null, appUid:'', pendingOtp:null, pendingWechatUid:'', tab:'phone' };
+  var $ = function(id){ return document.getElementById(id); };
+  function msg(text, ok){ $('authMsg').textContent = text || ''; $('authMsg').className = 'msg' + (ok ? ' ok' : ''); }
+  function maskPhone(p){ p=String(p||''); return p.length===11 ? p.slice(0,3)+'****'+p.slice(7) : ''; }
+  function cleanUrl(){
+    var url = new URL(location.href);
+    if(!url.searchParams.has('code') && !url.searchParams.has('state') && !url.searchParams.has('error')) return;
+    url.searchParams.delete('code');url.searchParams.delete('state');url.searchParams.delete('provider');
+    history.replaceState(null,'',url.pathname+url.search+url.hash);
+  }
+  async function resolveSession(raw){
+    if(!raw || !raw.user) return raw;
+    var uid = raw.user.id;
+    var fields='id,owner_id,wechat_uid,phone_uid,canonical_uid,phone_mask';
+    var queries = await Promise.all([
+      cloud.database.from('account_links').select(fields).eq('wechat_uid',uid).maybeSingle(),
+      cloud.database.from('account_links').select(fields).eq('phone_uid',uid).maybeSingle(),
+      cloud.database.from('account_links').select(fields).eq('owner_id',uid).maybeSingle()
+    ]);
+    var link=null;
+    for(var i=0;i<queries.length;i++){ if(queries[i] && queries[i].data){ link=queries[i].data; break; } }
+    raw.appUid = link ? link.canonical_uid : uid;
+    raw.phoneBound = !!(link && link.phone_uid);
+    raw.phoneMask = link ? (link.phone_mask || '') : '';
+    raw.wechatBound = !!(link && link.wechat_uid);
+    return raw;
+  }
+  async function findLink(uid){
+    if(!uid) return null;
+    var fields='id,owner_id,wechat_uid,phone_uid,canonical_uid,phone_mask';
+    var queries = await Promise.all([
+      cloud.database.from('account_links').select(fields).eq('wechat_uid',uid).maybeSingle(),
+      cloud.database.from('account_links').select(fields).eq('phone_uid',uid).maybeSingle(),
+      cloud.database.from('account_links').select(fields).eq('owner_id',uid).maybeSingle()
+    ]);
+    for(var i=0;i<queries.length;i++){ if(queries[i] && queries[i].data) return queries[i].data; }
+    return null;
+  }
+  async function bindPhone(phone, phoneSession, wechatUid){
+    var uid = phoneSession && phoneSession.user && phoneSession.user.id;
+    if(!uid) return { data:null, error:{ message:'手机号验证未返回账号，请重试' } };
+    var p = await findLink(uid);
+    var w = wechatUid ? await findLink(wechatUid) : null;
+    if(wechatUid && p && p.wechat_uid && p.wechat_uid !== wechatUid){
+      return { data:null, error:{ message:'该手机号已绑定其他微信账号' } };
+    }
+    if(wechatUid && w && w.phone_uid && w.phone_uid !== uid){
+      return { data:null, error:{ message:'该微信已绑定其他手机号，请先解绑' } };
+    }
+    var base = p || w;
+    var row = { phone_uid:uid, canonical_uid: base && base.canonical_uid ? base.canonical_uid : (wechatUid || uid), phone_mask:maskPhone(phone) };
+    if(wechatUid) row.wechat_uid = wechatUid;
+    if(base && base.id){
+      return cloud.database.from('account_links').update(row).eq('id',base.id).select('id,canonical_uid,phone_mask');
+    }
+    return cloud.database.from('account_links').insert(row).select('id,canonical_uid,phone_mask');
+  }
+  function showLogin(){
+    $('loginBox').style.display='block'; $('accountBox').style.display='none'; $('appBox').style.display='none';
+  }
+  function showApp(){
+    $('loginBox').style.display='none'; $('accountBox').style.display='block'; $('appBox').style.display='block';
+    var u=state.session.user;
+    $('accountInfo').innerHTML = '已登录：<b>'+((u && (u.name||u.email)) || '探索者')+'</b><br>'+
+      '统一账号：<b>'+state.appUid+'</b><br>'+
+      '手机号：'+(state.session.phoneMask || '未绑定')+' · 微信：'+(state.session.wechatBound?'已关联':'未关联');
+    loadIdeas();
+  }
+  async function restore(){
+    var url = new URL(location.href);
+    var callback = null;
+    if(url.searchParams.has('code') || url.searchParams.has('error')){
+      var provider = url.searchParams.get('provider');
+      if((!provider || provider === 'wechat') && typeof cloud.auth.handleWechatWebCallback === 'function'){
+        callback = await cloud.auth.handleWechatWebCallback(location.search);
+      } else if(url.searchParams.has('error')){
+        msg('登录取消或失败：'+(url.searchParams.get('error_description') || url.searchParams.get('error')));
+        cleanUrl();
+      }
+    }
+    var raw = callback && callback.data ? callback.data : null;
+    if(!raw){
+      var r = await cloud.auth.getSession();
+      raw = r.data;
+    }
+    if(callback && callback.error) msg(callback.error.message || '微信登录失败');
+    cleanUrl();
+    if(!raw || !raw.user){ showLogin(); return; }
+    raw = await resolveSession(raw);
+    state.session=raw; state.appUid=raw.appUid;
+    if(!raw.phoneBound){
+      state.pendingWechatUid = raw.user.id;
+      state.tab='phone'; switchTab('phone');
+      msg('微信已识别，请用手机号验证码完成绑定后再同步。', true);
+      showLogin();
+      return;
+    }
+    showApp();
+  }
+  function switchTab(tab){
+    state.tab=tab;
+    $('tabPhone').className = tab==='phone'?'on':'';
+    $('tabWechat').className = tab==='wechat'?'on':'';
+    $('phoneForm').style.display = tab==='phone'?'block':'none';
+    $('wechatForm').style.display = tab==='wechat'?'block':'none';
+  }
+  $('tabPhone').onclick=function(){ switchTab('phone'); };
+  $('tabWechat').onclick=function(){ switchTab('wechat'); };
+  $('sendBtn').onclick=async function(){
+    var phone=$('phone').value.trim();
+    if(!/^1\d{10}$/.test(phone)){ msg('请输入正确的 11 位手机号'); return; }
+    $('sendBtn').disabled=true; $('sendBtn').textContent='发送中…'; msg('');
+    var sent=await cloud.auth.sendOtp({phone:phone});
+    $('sendBtn').disabled=false; $('sendBtn').textContent='获取验证码';
+    if(sent.error){ msg(sent.error.message || '验证码发送失败'); return; }
+    state.pendingOtp={ phone:phone, verificationId:sent.data.verificationId, isExistingUser:sent.data.isExistingUser };
+    msg('验证码已发送', true);
+  };
+  $('phoneLoginBtn').onclick=async function(){
+    var p=state.pendingOtp;
+    if(!p || !p.verificationId){ msg('请先获取验证码'); return; }
+    if(p.phone !== $('phone').value.trim()){ msg('手机号已修改，请重新获取验证码'); return; }
+    $('phoneLoginBtn').disabled=true; $('phoneLoginBtn').textContent='验证中…'; msg('');
+    var verified=await cloud.auth.verifyOtp({ phone:p.phone, verificationId:p.verificationId, isExistingUser:p.isExistingUser, token:$('code').value.trim() });
+    if(verified.error || !verified.data || !verified.data.user){
+      $('phoneLoginBtn').disabled=false; $('phoneLoginBtn').textContent='登录 / 注册并同步';
+      msg((verified.error && verified.error.message) || '验证码不正确或已过期'); return;
+    }
+    var bound=await bindPhone(p.phone, verified.data, state.pendingWechatUid || '');
+    if(bound.error){ $('phoneLoginBtn').disabled=false; $('phoneLoginBtn').textContent='登录 / 注册并同步'; msg(bound.error.message || '绑定失败'); return; }
+    state.pendingOtp=null; state.pendingWechatUid='';
+    var raw=await resolveSession(verified.data);
+    state.session=raw; state.appUid=raw.appUid;
+    $('phoneLoginBtn').disabled=false; $('phoneLoginBtn').textContent='登录 / 注册并同步';
+    showApp();
+  };
+  $('wechatBtn').onclick=async function(){
+    var r=await cloud.auth.signInWithOAuth({ provider:'wechat', redirectTo:location.origin });
+    if(r.error){ msg(r.error.message || '微信登录发起失败'); return; }
+    location.assign(r.data.url);
+  };
+  $('logoutBtn').onclick=async function(){ await cloud.auth.signOut(); state.session=null; state.appUid=''; showLogin(); };
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  async function loadIdeas(){
+    var res=await cloud.database.from('ideas').select('id,owner_id,owner_name,title,content,concepts,disciplines,summary,hash,created_at').order('created_at',{ascending:false}).limit(100);
+    var box=$('ideaList');
+    if(res.error){ box.innerHTML='<div class="empty">加载失败：'+esc(res.error.message)+'</div>'; return; }
+    var rows=res.data||[];
+    if(!rows.length){ box.innerHTML='<div class="empty">暂无记录。发布一条试试看。</div>'; return; }
+    box.innerHTML=rows.map(function(i){
+      var mine=i.owner_id===state.appUid;
+      var concepts=safeJson(i.concepts).map(function(x){return x.name||x;}).join('、');
+      var disciplines=safeJson(i.disciplines).map(function(x){return x.name||x;}).join('、');
+      return '<div class="idea"><h3>'+esc(i.title)+(mine?' <span class="mine">我的记录</span>':'')+'</h3>'+
+        '<p>'+esc(i.content)+'</p>'+
+        '<div class="meta">'+(concepts?'概念：'+esc(concepts)+' · ':'')+(disciplines?'领域：'+esc(disciplines)+' · ':'')+
+        (esc(i.owner_name||'探索者'))+' · '+esc(new Date(i.created_at).toLocaleString())+'</div></div>';
+    }).join('');
+  }
+  function safeJson(s){ try{ return JSON.parse(s||'[]')||[]; }catch(e){ return []; } }
+  function hashText(text){
+    if(!window.crypto || !crypto.subtle) return '';
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(buf){
+      return 'sha256:'+Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+    });
+  }
+  $('publishBtn').onclick=async function(){
+    var title=$('ideaTitle').value.trim(), content=$('ideaContent').value.trim();
+    if(title.length<2){ $('publishMsg').textContent='标题至少 2 个字'; return; }
+    if(!content){ $('publishMsg').textContent='请输入正文'; return; }
+    $('publishBtn').disabled=true; $('publishMsg').textContent='';
+    var hash=await hashText(title+'\n'+content);
+    var row={
+      owner_name:(state.session.user && state.session.user.name) || '探索者',
+      title:title, content:content, template:'[]', manual_disc:'[]',
+      concepts:'[]', disciplines:'[]', dependencies:'[]', logic:'[]', summary:'',
+      hash:hash, client_time:new Date().toISOString(), relation:'root'
+    };
+    var res=await cloud.database.from('ideas').insert(row).select('id');
+    $('publishBtn').disabled=false;
+    if(res.error){ $('publishMsg').textContent=res.error.message || '发布失败'; return; }
+    $('ideaTitle').value=''; $('ideaContent').value=''; $('publishMsg').className='msg ok'; $('publishMsg').textContent='已发布，可在小程序端刷新看到';
+    await loadIdeas();
+  };
+  switchTab('phone');
+  restore();
+})();
+</script>
+</body>
+</html>

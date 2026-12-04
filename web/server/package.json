@@ -1,0 +1,21 @@
+{
+  "name": "ideaorigin-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IdeaOrigin 真实平台服务：注册登录、灵感确权、语义查重与关联",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^6.10.0",
+    "qrcode": "^1.5.4"
+  }
+}

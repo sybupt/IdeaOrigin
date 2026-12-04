@@ -1,0 +1,17 @@
+<view wx:if="{{show}}" class="rd-mask" bindtap="onMask">
+  <view class="rd-card" catchtap="">
+    <view class="rd-head">
+      <text class="rd-title">侵权举报（需实名 + 证据）</text>
+      <text class="rd-x" catchtap="onClose">✕</text>
+    </view>
+    <scroll-view scroll-y class="rd-body">
+      <view class="rd-lead">平台允许不同人有相似想法，仅"想法相似"不予受理。请按模板填写真实姓名、权属证据和被复制的具体表达，发送至 <text class="rd-mail">1642157423@qq.com</text>；平台仅作形式审查，不判定权属，将在 30 个工作日内回复。</view>
+      <view class="rd-tpl">{{full}}</view>
+      <view class="rd-note">处理规则见「用户协议 · 通知—删除与争议处理机制」。</view>
+    </scroll-view>
+    <view class="rd-foot">
+      <view class="rd-btn" catchtap="onClose">关闭</view>
+      <view class="rd-btn primary" catchtap="onCopy">复制举报模板</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<view class="login-card">
+  <view class="login-logo">✦</view>
+
+  <block wx:if="{{mode === 'choose'}}">
+    <text class="login-title">登录 IdeaOrigin</text>
+    <text class="login-desc">支持微信一键登录，或用手机号验证码登录。首次登录后需完成手机号验证，用于电脑端与小程序同步同一份记录。</text>
+    <button class="wx-btn" loading="{{wechatLoading}}" disabled="{{wechatLoading}}" bindtap="onWechatLogin">
+      <text class="wx-icon">●</text> 微信一键登录
+    </button>
+    <button class="phone-entry" bindtap="openPhone">手机号验证码登录 / 注册</button>
+  </block>
+
+  <block wx:elif="{{mode === 'bind'}}">
+    <text class="login-title">绑定手机号</text>
+    <text class="login-desc">微信已识别。完成手机号验证后，微信账号将关联到同一手机号账号，电脑端可用该手机号登录并同步数据。</text>
+    <input class="field" type="number" maxlength="11" placeholder="请输入 11 位手机号" value="{{phone}}" bindinput="onPhoneInput" />
+    <view class="code-row">
+      <input class="field code-input" type="number" maxlength="6" placeholder="6 位验证码" value="{{code}}" bindinput="onCodeInput" />
+      <button class="code-btn" loading="{{sending}}" disabled="{{sending}}" bindtap="onSendCode">获取验证码</button>
+    </view>
+    <button class="submit-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmitPhone">验证并绑定</button>
+    <text class="back-link" bindtap="backToChoose">返回选择登录方式</text>
+  </block>
+
+  <block wx:else>
+    <text class="login-title">手机号登录</text>
+    <text class="login-desc">首次验证即自动注册。手机号是跨设备同步的账号标识，不会公开展示。</text>
+    <input class="field" type="number" maxlength="11" placeholder="请输入 11 位手机号" value="{{phone}}" bindinput="onPhoneInput" />
+    <view class="code-row">
+      <input class="field code-input" type="number" maxlength="6" placeholder="6 位验证码" value="{{code}}" bindinput="onCodeInput" />
+      <button class="code-btn" loading="{{sending}}" disabled="{{sending}}" bindtap="onSendCode">获取验证码</button>
+    </view>
+    <button class="submit-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmitPhone">登录 / 注册并进入平台</button>
+    <text class="back-link" bindtap="backToChoose">返回选择登录方式</text>
+  </block>
+
+  <text class="login-error" wx:if="{{error}}">{{error}}</text>
+
+  <view class="login-legal">
+    登录即表示你已阅读并同意
+    <text class="link" data-doc="agreement" bindtap="openLegal">《用户协议》</text>与
+    <text class="link" data-doc="privacy" bindtap="openLegal">《隐私政策》</text>
+  </view>
+</view>

@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/square/square",
+    "pages/capture/capture",
+    "pages/graph/graph",
+    "pages/mine/mine",
+    "pages/detail/detail",
+    "pages/priority/priority",
+    "pages/legal/legal"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "IdeaOrigin",
+    "backgroundColor": "#f6f7fb",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#9aa3b2",
+    "selectedColor": "#4f46e5",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/square/square", "text": "广场" },
+      { "pagePath": "pages/capture/capture", "text": "秒录" },
+      { "pagePath": "pages/graph/graph", "text": "图谱" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "灵感秒录",
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel"
+  }
+}

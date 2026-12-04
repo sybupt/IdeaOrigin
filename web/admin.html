@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IdeaOrigin · 举报台账</title>
+<style>
+:root{
+  --primary:#4f46e5;--primary-dk:#3730a3;--primary-lt:#eef2ff;
+  --amber:#f59e0b;--amber-lt:#fffbeb;--rose:#f43f5e;--rose-lt:#fff1f2;
+  --emerald:#10b981;--emerald-lt:#ecfdf5;--violet:#8b5cf6;--violet-lt:#f5f3ff;
+  --bg:#f6f8fc;--card:#fff;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;
+  --line:#e2e8f0;--line-soft:#f1f5f9;--shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  --r:14px;--r-sm:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.tiny{font-size:11px}.muted{color:var(--muted)}.faint{color:var(--faint)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:var(--r-sm);padding:9px 15px;font-size:13px;font-weight:600;transition:.16s}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-dk);color:#fff}
+.btn.danger{color:var(--rose);border-color:#fecdd3}
+.btn.danger:hover{background:var(--rose-lt);border-color:var(--rose);color:var(--rose)}
+.btn.sm{padding:6px 11px;font-size:12px}
+
+/* 登录 */
+#loginView{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1000px 520px at 50% -10%,#eef2ff,transparent),var(--bg)}
+.login-card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;box-shadow:var(--shadow)}
+.login-mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),#06b6d4);color:#fff;font-weight:800;font-size:20px;margin-bottom:18px}
+.login-card h1{font-size:20px;margin-bottom:6px}
+.login-card p{color:var(--muted);font-size:13px;margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.input{width:100%;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;font-size:14px;font-family:inherit;outline:none;background:#fff}
+.input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-lt)}
+textarea.input{resize:vertical;min-height:72px;line-height:1.6}
+.err{color:var(--rose);font-size:12px;margin-top:8px;min-height:18px}
+
+/* 主界面 */
+#appView{display:none;max-width:1180px;margin:0 auto;padding:24px 22px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.top h1{font-size:22px;letter-spacing:-.3px}
+.top .spacer{flex:1}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;cursor:pointer;transition:.16s}
+.stat:hover{border-color:var(--primary);transform:translateY(-1px)}
+.stat.on{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-lt)}
+.stat .n{font-size:22px;font-weight:800;line-height:1.2}
+.stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.toolbar .spacer{flex:1}
+.group{margin-bottom:26px}
+.group-h{display:flex;align-items:center;gap:9px;margin-bottom:11px;font-size:14px;font-weight:700}
+.group-h .cnt{font-size:11px;font-weight:600;color:var(--muted);background:var(--line-soft);padding:2px 8px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;transition:.16s;box-shadow:var(--shadow)}
+.card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.card .id{font-size:11px;color:var(--faint)}
+.card .title{font-size:14px;font-weight:700;margin:5px 0 8px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.b-pending{background:var(--amber-lt);color:#b45309}
+.b-disputing{background:var(--rose-lt);color:#be123c}
+.b-countered{background:var(--violet-lt);color:#6d28d9}
+.b-resolved{background:var(--emerald-lt);color:#047857}
+.b-restored{background:var(--primary-lt);color:var(--primary-dk)}
+.b-rejected_similar,.b-withdrawn{background:var(--line-soft);color:var(--muted)}
+.b-rejected_malicious{background:var(--rose-lt);color:#9f1239}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:var(--r);padding:40px;text-align:center;color:var(--faint)}
+
+/* 弹层 */
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;z-index:100;overflow:auto}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:640px;box-shadow:0 24px 60px rgba(15,23,42,.25);overflow:hidden}
+.modal.wide{max-width:760px}
+.modal-h{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.modal-h h2{font-size:16px;flex:1}
+.x{border:none;background:none;font-size:22px;color:var(--faint);line-height:1}
+.x:hover{color:var(--ink)}
+.modal-b{padding:22px;max-height:70vh;overflow:auto}
+.modal-f{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:13px;margin-bottom:18px}
+.kv dt{color:var(--muted);font-size:12px}
+.kv dd{word-break:break-word}
+.sec{font-size:13px;font-weight:700;margin:18px 0 9px;padding-left:9px;border-left:3px solid var(--primary)}
+.flow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.flow .btn{padding:5px 10px;font-size:11px}
+.flow .btn.cur{background:var(--primary-lt);border-color:var(--primary);color:var(--primary-dk);cursor:default}
+.note{background:var(--amber-lt);border:1px solid #fde68a;color:#92400e;border-radius:var(--r-sm);padding:10px 12px;font-size:12px;line-height:1.7;margin-bottom:16px}
+.tl{list-style:none;border-left:2px solid var(--line);margin:6px 0 0 6px;padding-left:16px}
+.tl li{position:relative;padding:0 0 14px;font-size:12px}
+.tl li:before{content:"";position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--primary);border:2px solid #fff;box-shadow:0 0 0 1px var(--primary)}
+.tl .when{font-size:11px;color:var(--faint)}
+.tl .detail{color:var(--muted);margin-top:2px;white-space:pre-wrap}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}}
+</style>
+</head>
+<body>
+
+<div id="loginView">
+  <div class="login-card">
+    <div class="login-mark">I</div>
+    <h1>举报台账 · 后台</h1>
+    <p>本页含举报人实名材料，仅限运营者访问。请输入管理员口令。</p>
+    <div class="field"><label>管理员口令</label><input class="input" id="pass" type="password" placeholder="请输入口令" autocomplete="current-password"></div>
+    <div class="err" id="loginErr"></div>
+    <button class="btn primary" style="width:100%" id="loginBtn" onclick="login()">进入后台</button>
+    <p class="tiny faint" style="margin-top:16px;text-align:center">IdeaOrigin · 公益灵感记录平台</p>
+  </div>
+</div>
+
+<div id="appView">
+  <div class="top">
+    <h1>举报台账</h1>
+    <span class="badge b-pending" id="activeLabel">全部</span>
+    <div class="spacer"></div>
+    <button class="btn sm" onclick="exportCSV()">导出 CSV</button>
+    <button class="btn sm" onclick="openNew()">+ 新增举报</button>
+    <button class="btn sm" onclick="logout()">退出</button>
+  </div>
+  <div class="stat-row" id="stats"></div>
+  <div class="toolbar">
+    <span class="tiny muted">按协议「通知—删除与争议处理机制」分类 · 状态变更仅记录进度，隐藏/恢复等须人工执行并留痕</span>
+    <div class="spacer"></div>
+    <select class="input" id="statusSel" style="width:auto;padding:7px 10px" onchange="setFilter(this.value)"></select>
+  </div>
+  <div id="board"></div>
+</div>
+
+<div class="mask" id="detailMask">
+  <div class="modal wide">
+    <div class="modal-h"><h2>举报详情</h2><button class="x" onclick="closeMask('detailMask')">×</button></div>
+    <div class="modal-b" id="detailBody"></div>
+    <div class="modal-f" id="detailFoot"></div>
+  </div>
+</div>
+
+<div class="mask" id="newMask">
+  <div class="modal">
+    <div class="modal-h"><h2>新增举报记录</h2><button class="x" onclick="closeMask('newMask')">×</button></div>
+    <div class="modal-b" id="newBody">
+      <div class="row">
+        <div class="field"><label>被举报灵感编号</label><input class="input" id="f_ideaId" placeholder="如 i_xxxx 或 #12"></div>
+        <div class="field"><label>灵感标题</label><input class="input" id="f_ideaTitle" placeholder="选填"></div>
+      </div>
+      <div class="field"><label>内容指纹（hash）</label><input class="input" id="f_ideaHash" placeholder="选填，便于定位存证"></div>
+      <div class="row">
+        <div class="field"><label>举报人真实姓名 *</label><input class="input" id="f_reporterName" placeholder="必填"></div>
+        <div class="field"><label>联系方式 *</label><input class="input" id="f_reporterContact" placeholder="邮箱 / 电话，必填"></div>
+      </div>
+      <div class="field"><label>权属证据</label><textarea class="input" id="f_evidence" placeholder="首次记录、原始文稿、时间戳等"></textarea></div>
+      <div class="field"><label>被复制的具体表达</label><textarea class="input" id="f_targetExpression" placeholder="指出具体哪些文字或内容被复制（仅想法相似不予受理）"></textarea></div>
+      <div class="field"><label>诉求说明 / 备注</label><textarea class="input" id="f_claim" placeholder="举报人的诉求、邮件往来要点"></textarea></div>
+      <div class="field"><label>收到渠道</label><select class="input" id="f_channel"><option value="email">网页邮箱</option><option value="mini">小程序邮件</option></select></div>
+    </div>
+    <div class="modal-f"><button class="btn" onclick="closeMask('newMask')">取消</button><button class="btn primary" onclick="submitNew()">保存并进入待核实</button></div>
+  </div>
+</div>
+
+<script>
+const API='api/admin/';
+let TOKEN=localStorage.getItem('idea_admin_token')||'';
+let DATA={reports:[],counts:{},statuses:{}};
+let FILTER='all';
+const ORDER=['all','pending','disputing','countered','resolved','restored','rejected_similar','rejected_malicious','withdrawn'];
+const CLR={pending:'b-pending',disputing:'b-disputing',countered:'b-countered',resolved:'b-resolved',restored:'b-restored',rejected_similar:'b-rejected_similar',rejected_malicious:'b-rejected_malicious',withdrawn:'b-withdrawn'};
+const GROUP_ORDER=['pending','disputing','countered','resolved','restored','rejected_similar','rejected_malicious','withdrawn'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=iso=>{if(!iso)return '—';const d=new Date(iso);return isNaN(d)?'—':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+
+async function call(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json','Authorization':'Bearer '+TOKEN,...(opt.headers||{})}});
+  let j;try{j=await r.json();}catch(e){throw new Error('服务返回异常');}
+  if(!j.ok)throw new Error(j.error||'请求失败');
+  return j;
+}
+function showApp(){document.getElementById('loginView').style.display='none';document.getElementById('appView').style.display='block';}
+function logout(){localStorage.removeItem('idea_admin_token');TOKEN='';document.getElementById('appView').style.display='none';document.getElementById('loginView').style.display='grid';}
+async function login(){
+  const btn=document.getElementById('loginBtn'),err=document.getElementById('loginErr');
+  err.textContent='';btn.disabled=true;btn.textContent='登录中…';
+  try{
+    const pass=document.getElementById('pass').value;
+    const j=await fetch(API+'login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pass})}).then(r=>r.json());
+    if(!j.ok)throw new Error(j.error||'登录失败');
+    TOKEN=j.token;localStorage.setItem('idea_admin_token',TOKEN);document.getElementById('pass').value='';
+    await load();showApp();
+  }catch(e){err.textContent=e.message;}
+  btn.disabled=false;btn.textContent='进入后台';
+}
+async function load(){
+  DATA=await call('reports?status='+encodeURIComponent(FILTER));
+  render();
+}
+function setFilter(v){FILTER=v;load();}
+function render(){
+  const {counts,statuses}=DATA;
+  document.getElementById('stats').innerHTML=ORDER.map(k=>{
+    const label=k==='all'?'全部举报':statuses[k]||k;
+    return '<div class="stat '+(FILTER===k?'on':'')+'" onclick="setFilter(\''+k+'\')"><div class="n">'+(counts[k]||0)+'</div><div class="l">'+esc(label)+'</div></div>';
+  }).join('');
+  document.getElementById('statusSel').innerHTML=ORDER.map(k=>'<option value="'+k+'" '+(FILTER===k?'selected':'')+'>'+(k==='all'?'全部状态':statuses[k]||k)+'</option>').join('');
+  document.getElementById('activeLabel').textContent=FILTER==='all'?'全部举报':(statuses[FILTER]||FILTER);
+
+  const list=DATA.reports||[];
+  if(!list.length){document.getElementById('board').innerHTML='<div class="empty">该状态下暂无举报记录</div>';return;}
+  const groups=FILTER==='all'?GROUP_ORDER.filter(k=>list.some(r=>r.status===k)):[FILTER];
+  document.getElementById('board').innerHTML=groups.map(k=>{
+    const items=list.filter(r=>r.status===k);
+    return '<div class="group"><div class="group-h"><span class="badge '+CLR[k]+'">'+esc(statuses[k]||k)+'</span><span class="cnt">'+items.length+' 条</span></div><div class="grid">'+
+      items.map(r=>'<div class="card" onclick="openDetail(\''+r.id+'\')"><div class="id mono">'+esc(r.id)+' · 收到 '+fmt(r.created_at)+'</div><div class="title">'+esc(r.idea_title||r.idea_id||'未填写灵感')+'</div><div class="meta"><span>举报人：'+esc(r.reporter_name)+'</span><span>指纹：'+esc((r.idea_hash||'—').replace('sha256:','').slice(0,10))+'</span></div></div>').join('')+
+      '</div></div>';
+  }).join('');
+}
+function closeMask(id){document.getElementById(id).classList.remove('on');}
+function openNew(){document.querySelectorAll('#newBody input,#newBody textarea').forEach(el=>el.value='');document.getElementById('newMask').classList.add('on');}
+async function submitNew(){
+  const g=id=>document.getElementById('f_'+id).value.trim();
+  const body={ideaId:g('ideaId'),ideaTitle:g('ideaTitle'),ideaHash:g('ideaHash'),reporterName:g('reporterName'),reporterContact:g('reporterContact'),evidence:g('evidence'),targetExpression:g('targetExpression'),claim:g('claim'),receiveChannel:document.getElementById('f_channel').value};
+  if(!body.reporterName||!body.reporterContact){alert('真实姓名与联系方式为必填项');return;}
+  try{await call('reports',{method:'POST',body:JSON.stringify(body)});closeMask('newMask');FILTER='pending';await load();}
+  catch(e){alert(e.message);}
+}
+async function openDetail(id){
+  const r=DATA.reports.find(x=>x.id===id);if(!r)return;
+  const ev=r.events||[];
+  document.getElementById('detailBody').innerHTML=
+    '<div class="note">状态变更仅代表台账记录的处理进度。标注「争议中」「隐藏/恢复展示」「通知双方」「转送反通知」等操作须按用户协议人工执行，并在下方时间线留痕。</div>'+
+    '<dl class="kv">'+
+      '<dt>举报编号</dt><dd class="mono">'+esc(r.id)+'</dd>'+
+      '<dt>当前状态</dt><dd><span class="badge '+CLR[r.status]+'">'+esc(DATA.statuses[r.status]||r.status)+'</span></dd>'+
+      '<dt>收到时间</dt><dd>'+fmt(r.created_at)+'</dd>'+
+      '<dt>被举报灵感</dt><dd>'+esc(r.idea_title||'—')+' <span class="tiny faint mono">'+esc(r.idea_id||'')+'</span></dd>'+
+      '<dt>内容指纹</dt><dd class="mono tiny">'+esc(r.idea_hash||'—')+'</dd>'+
+      '<dt>举报人</dt><dd>'+esc(r.reporter_name)+' <span class="tiny muted">'+esc(r.reporter_contact)+'</span></dd>'+
+      '<dt>权属证据</dt><dd>'+esc(r.evidence||'—')+'</dd>'+
+      '<dt>被复制表达</dt><dd>'+esc(r.target_expression||'—')+'</dd>'+
+      '<dt>诉求 / 备注</dt><dd>'+esc(r.claim||'—')+'</dd>'+
+      (r.note?'<dt>最新处理备注</dt><dd>'+esc(r.note)+'</dd>':'')+
+      (r.resolved_at?'<dt>办结时间</dt><dd>'+fmt(r.resolved_at)+'</dd>':'')+
+    '</dl>'+
+    '<div class="sec">状态流转</div><div class="flow" id="flowBtns">'+
+      Object.keys(DATA.statuses).map(k=>'<button class="btn sm '+(r.status===k?'cur':'')+'" '+(r.status===k?'disabled':'')+' onclick="changeStatus(\''+r.id+'\',\''+k+'\')">'+esc(DATA.statuses[k])+'</button>').join('')+
+    '</div>'+
+    '<div class="sec">补充说明</div><div style="display:flex;gap:8px"><input class="input" id="noteInput" placeholder="记录邮件往来、通知与转送情况"><button class="btn sm" onclick="addNote(\''+r.id+'\')">添加</button></div>'+
+    '<div class="sec">处理时间线</div><ul class="tl">'+
+      ev.map(e=>'<li><div><b>'+esc(e.action)+'</b></div><div class="when">'+fmt(e.created_at)+' · '+esc(e.operator)+'</div>'+(e.detail?'<div class="detail">'+esc(e.detail)+'</div>':'')+'</li>').join('')+
+    '</ul>';
+  document.getElementById('detailFoot').innerHTML='<button class="btn danger sm" onclick="delReport(\''+r.id+'\')">删除记录</button><button class="btn primary" onclick="closeMask(\'detailMask\')">关闭</button>';
+  document.getElementById('detailMask').classList.add('on');
+}
+async function changeStatus(id,status){
+  const note=prompt('状态变更说明（会记入时间线，可留空）：','');
+  if(note===null)return;
+  try{
+    const j=await call('reports/'+id+'/status',{method:'POST',body:JSON.stringify({status,note})});
+    const idx=DATA.reports.findIndex(x=>x.id===id);
+    if(idx>-1)DATA.reports[idx]=j.report;
+    await load();openDetail(id);
+  }catch(e){alert(e.message);}
+}
+async function addNote(id){
+  const el=document.getElementById('noteInput');const note=el.value.trim();
+  if(!note){alert('请填写备注内容');return;}
+  try{
+    const j=await call('reports/'+id+'/note',{method:'POST',body:JSON.stringify({note})});
+    const idx=DATA.reports.findIndex(x=>x.id===id);
+    if(idx>-1)DATA.reports[idx]=j.report;
+    openDetail(id);
+  }catch(e){alert(e.message);}
+}
+async function delReport(id){
+  if(!confirm('确认永久删除这条举报记录及其时间线？此操作不可撤销。'))return;
+  try{await call('reports/'+id,{method:'DELETE'});closeMask('detailMask');await load();}
+  catch(e){alert(e.message);}
+}
+async function exportCSV(){
+  try{
+    const all=await call('reports?status=all');
+    const head=['举报编号','状态','收到时间','被举报灵感编号','灵感标题','内容指纹','举报人','联系方式','权属证据','被复制表达','诉求','备注','办结时间'];
+    const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const rows=all.reports.map(r=>[r.id,all.statuses[r.status]||r.status,fmt(r.created_at),r.idea_id,r.idea_title,r.idea_hash,r.reporter_name,r.reporter_contact,r.evidence,r.target_expression,r.claim,r.note,fmt(r.resolved_at)].map(cell).join(','));
+    const blob=new Blob(['\ufeff'+head.map(cell).join(',')+'\n'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='IdeaOrigin举报台账_'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href);
+  }catch(e){alert(e.message);}
+}
+(async()=>{
+  if(!TOKEN)return;
+  try{await call('check');await load();showApp();}
+  catch(e){localStorage.removeItem('idea_admin_token');TOKEN='';}
+})();
+</script>
+</body>
+</html>

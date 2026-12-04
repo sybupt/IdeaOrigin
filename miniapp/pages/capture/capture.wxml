@@ -1,0 +1,158 @@
+<view class="page">
+  <view wx:if="{{authState === 'checking'}}" class="loading">正在检查登录状态…</view>
+  <login-panel wx:elif="{{authState === 'signed-out'}}" bind:signedin="onSignedIn" />
+
+  <view wx:else>
+    <view class="cap-head">
+      <view class="sh-title">{{isBranch ? '分支延续' : '灵感秒录'}}</view>
+      <view class="sh-sub">不用写完，不用严谨。一句话也算，平台替你解析它的学科根基。</view>
+    </view>
+
+    <!-- 分支上下文 -->
+    <view wx:if="{{isBranch}}" class="card branch-card">
+      <view class="branch-title">🌱 基于《{{parent.title}}》创建分支</view>
+      <view class="tiny muted">原记录保持不变，发布后与本条建立血缘关联。请选择本次延续的类型：</view>
+      <view class="wrap" style="margin-top:14rpx">
+        <view wx:for="{{relationOptions}}" wx:key="value" class="chip {{relation === item.value ? 'on' : ''}}" data-r="{{item.value}}" bindtap="setRelation">{{item.label}}</view>
+      </view>
+      <view class="tiny faint" style="margin-top:4rpx">{{relation === 'revision' ? '原文有误，发布修正版' : (relation === 'fork' ? '换一个方向并行探索' : '基于原想法继续推进')}}</view>
+      <input class="branch-input" placeholder="分支名称（可选，如：修正能量表述）" value="{{branchName}}" bindinput="onBranchName" maxlength="40" />
+      <textarea class="branch-note" placeholder="说明这次修改或延续的原因（可选）" value="{{branchNote}}" bindinput="onBranchNote" maxlength="200" auto-height />
+      <view class="btn sm ghost" style="margin-top:14rpx" bindtap="cancelBranch">取消分支，改为全新灵感</view>
+    </view>
+
+    <!-- 输入区 -->
+    <view class="card">
+      <view class="voice-row">
+        <view class="voice-btn {{recording ? 'recording' : ''}}" bindtap="toggleVoice">
+          <text class="voice-ico">{{recording ? '■' : '🎤'}}</text>
+          <text>{{recording ? '停止录音' : '按住说出灵感'}}</text>
+        </view>
+        <view class="voice-demo" bindtap="fillDemo">填入示例</view>
+      </view>
+      <view wx:if="{{recording}}" class="recording-tip">● 正在录音… 说完点击停止。语音将作为灵感原始素材（本版本需配合文字转写）。</view>
+      <view wx:if="{{voicePath}}" class="voice-path">🎧 录音已保存：{{voiceName}}</view>
+
+      <textarea class="cap-input" placeholder="把你脑子里那一闪而过的想法写下来…&#10;例：验证稀疏表示是不是能量最小化在复杂网络里的统一表现…" placeholder-class="ph" value="{{rawText}}" bindinput="onInput" maxlength="1200" auto-height />
+      <view class="input-count">{{rawText.length}} / 1200</view>
+
+      <view class="disc-title">它涉及哪些学科？（可选，帮助解析）</view>
+      <view class="wrap">
+        <view wx:for="{{discOptions}}" wx:key="*this" class="chip {{selectedDisc.indexOf(item)>=0 ? 'on' : ''}}" data-d="{{item}}" bindtap="toggleChip">{{item}}</view>
+      </view>
+
+      <view class="btn primary block" style="margin-top:24rpx" bindtap="buildTemplate">下一步：整理成文稿 →</view>
+    </view>
+
+    <!-- 秒录处理流程：进来即可见，解析时逐步高亮（网页版同款） -->
+    <view class="card">
+      <view class="section-title"><view class="bar" style="background:#0891b2"></view>一句话，平台替你做四件事</view>
+      <view wx:for="{{pipeline}}" wx:key="num" class="pipe-step {{pipeState[index]}}">
+        <view class="pipe-num">{{pipeState[index] === 'done' ? '✓' : item.num}}</view>
+        <view class="pipe-body">
+          <view class="pipe-t">{{item.title}}</view>
+          <view class="pipe-d">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 模板预览：发布前可反复编辑 -->
+    <view wx:if="{{step >= 1}}" class="card">
+      <view class="section-title"><view class="bar" style="background:#d97706"></view>结构化文稿</view>
+      <view class="tpl-field">
+        <view class="tpl-label">核心直觉</view>
+        <textarea class="tpl-input" value="{{tpl.core}}" bindinput="onTplCore" auto-height />
+      </view>
+      <view class="tpl-field">
+        <view class="tpl-label">背景与类比</view>
+        <textarea class="tpl-input" value="{{tpl.background}}" bindinput="onTplBg" auto-height />
+      </view>
+      <view class="tpl-field">
+        <view class="tpl-label">想验证什么</view>
+        <textarea class="tpl-input" value="{{tpl.verify}}" bindinput="onTplVerify" auto-height />
+      </view>
+      <view class="row" style="gap:16rpx;margin-top:20rpx">
+        <view class="btn ghost grow" bindtap="backToEdit">继续编辑原文</view>
+        <view class="btn primary grow" bindtap="startAnalysis">确认文稿，开始解析</view>
+      </view>
+    </view>
+
+    <!-- 解析结果 -->
+    <view wx:if="{{step >= 2}}" class="card">
+      <view class="section-title"><view class="bar"></view>语义解析结果</view>
+      <view class="notice info" style="margin-bottom:20rpx">{{analysis.summary}}</view>
+
+      <view class="res-block">
+        <view class="res-h">🔬 识别到的科学知识（底层概念）</view>
+        <view class="wrap">
+          <text wx:for="{{analysis.concepts}}" wx:key="name" class="tag cyan">{{item.name}}</text>
+          <text wx:if="{{analysis.concepts.length === 0}}" class="tiny muted">未识别到明确概念</text>
+        </view>
+      </view>
+
+      <view class="res-block">
+        <view class="res-h">📚 背景学科基础</view>
+        <view class="wrap">
+          <text wx:for="{{analysis.disciplines}}" wx:key="name" class="tag indigo">{{item.name}}</text>
+        </view>
+      </view>
+
+      <view class="res-block">
+        <view class="res-h">🧩 学科依赖</view>
+        <view class="wrap">
+          <text wx:for="{{analysis.dependencies}}" wx:key="*this" class="tag">{{item}}</text>
+          <text wx:if="{{analysis.dependencies.length === 0}}" class="tiny muted">暂无</text>
+        </view>
+      </view>
+
+      <view class="res-block">
+        <view class="res-h">⚙️ 底层逻辑链</view>
+        <view class="logic-chain">
+          <text wx:for="{{analysis.logic}}" wx:key="*this" class="logic-node">{{item}}</text>
+          <text wx:if="{{analysis.logic.length === 0}}" class="tiny muted">暂无</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 查重结果（仅供参考） -->
+    <view wx:if="{{step >= 2}}" class="card">
+      <view class="section-title"><view class="bar" style="background:#d97706"></view>查重与关联</view>
+      <view class="notice dup-disclaimer">
+        查重仅比对平台内已记录灵感的 concepts 与表述，结果<text class="strong">仅供参考，不构成新颖性检索结论</text>。未命中不代表不存在；涉及知识产权、论文发表或优先权主张，请自行检索 arXiv、专利库等并进一步求证。
+      </view>
+      <view wx:if="{{related.length === 0}}" class="empty" style="padding:40rpx">
+        <view class="ico">✓</view>
+        <view>平台内未发现相似记录</view>
+      </view>
+      <view wx:else class="dup-list">
+        <view wx:for="{{related}}" wx:key="id" class="dup-item">
+          <view class="row-between">
+            <text class="dup-title">{{item.o.title}}</text>
+            <text class="badge {{item.type.cls === 't-new' ? 'green' : (item.type.cls === 't-exact' ? 'amber' : 'indigo')}}">{{item.pct}}%</text>
+          </view>
+          <view class="tiny muted" style="margin-top:6rpx">{{item.type.name}} · {{item.type.desc}}</view>
+          <view class="tiny faint" style="margin-top:6rpx">共享概念：{{item.sharedText || '无'}}</view>
+          <view wx:if="{{item.o.relation !== 'root'}}" class="tiny faint" style="margin-top:6rpx">该记录为分支版本</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 存证发布 -->
+    <view wx:if="{{step >= 2}}" class="card">
+      <view class="section-title"><view class="bar" style="background:#059669"></view>首次记录存证</view>
+      <view class="notice">
+        发布后生成服务端时间戳 + SHA-256 指纹，仅证明"这份内容在该时刻已存在且未被篡改"，不构成权属证明。<text class="strong">发布后内容不可修改、不可删除；如需更正，请基于该条创建分支。</text>
+      </view>
+      <view class="proof-line">
+        <view class="tiny faint">内容指纹</view>
+        <view class="mono tiny">{{proofHash}}</view>
+      </view>
+      <view class="proof-line">
+        <view class="tiny faint">记录时间</view>
+        <view class="tiny">{{proofTime}} UTC</view>
+      </view>
+      <view class="btn ghost block" style="margin-top:20rpx" bindtap="backToTemplate">← 返回编辑文稿（发布前）</view>
+      <view class="btn primary block" style="margin-top:16rpx" loading="{{publishing}}" disabled="{{publishing}}" bindtap="publishIdea">确认发布并获得存证 →</view>
+    </view>
+  </view>
+</view>

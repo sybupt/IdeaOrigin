@@ -1,0 +1,111 @@
+.graph-head { margin: 8rpx 4rpx 20rpx; }
+.sh-title { font-size: 36rpx; font-weight: 800; color: #1e293b; }
+.sh-sub { font-size: 23rpx; color: #94a3b8; margin-top: 8rpx; line-height: 1.5; }
+
+.dim-switch { display: flex; flex-wrap: wrap; gap: 12rpx; margin-bottom: 20rpx; }
+.dim-chip {
+  display: flex; align-items: center; padding: 12rpx 20rpx; border-radius: 999rpx;
+  background: #fff; border: 2rpx solid #e8ecf3; font-size: 23rpx; color: #64748b;
+}
+.dim-chip.on { font-weight: 600; }
+.dim-dot { width: 14rpx; height: 14rpx; border-radius: 50%; margin-right: 10rpx; }
+
+.graph-canvas {
+  position: relative; height: 560rpx; border-radius: 24rpx;
+  background: radial-gradient(circle at 50% 46%, #eef2ff 0%, #f8fafc 60%, #fff 100%);
+  border: 2rpx solid #e8ecf3; overflow: hidden;
+}
+.edge-line {
+  position: absolute; border-radius: 999rpx; pointer-events: none;
+  transform-origin: center center;
+}
+/* 连线上的维度/角度标注 */
+.edge-label {
+  position: absolute; transform: translate(-50%,-50%);
+  font-size: 15rpx; font-weight: 700; line-height: 1;
+  background: rgba(255,255,255,.92); border: 1.5rpx solid; border-radius: 6rpx;
+  padding: 2rpx 5rpx; pointer-events: none; z-index: 3;
+}
+.label-toggle {
+  display: inline-block; margin: 12rpx auto 0; padding: 8rpx 20rpx;
+  font-size: 20rpx; color: #4f46e5; background: #eef2ff; border-radius: 999rpx;
+}
+/* 关联明细列表 */
+.rel-list { display: flex; flex-direction: column; gap: 4rpx; }
+.rel-item { padding: 14rpx 0; border-bottom: 2rpx solid #f1f5f9; }
+.rel-item:last-child { border-bottom: none; }
+.rel-head { display: flex; align-items: center; gap: 12rpx; }
+.rel-dim {
+  flex-shrink: 0; font-size: 19rpx; font-weight: 700;
+  border: 2rpx solid; border-radius: 8rpx; padding: 3rpx 10rpx; background: #fff;
+}
+.rel-angle { font-size: 21rpx; color: #475569; }
+.rel-pair { font-size: 20rpx; color: #94a3b8; margin-top: 8rpx; line-height: 1.5; }
+.rel-arrow { color: #0891b2; font-weight: 700; margin: 0 6rpx; }
+.center-node {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%);
+  width: 130rpx; height: 130rpx; border-radius: 50%; background: #4f46e5; color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 40rpx; box-shadow: 0 8rpx 24rpx rgba(79,70,229,.3);
+}
+.center-label { font-size: 18rpx; margin-top: 4rpx; }
+.node {
+  position: absolute; transform: translate(-50%,-50%);
+  display: flex; flex-direction: column; align-items: center; width: 130rpx;
+}
+.node-owner {
+  margin-bottom: 4rpx; font-size: 16rpx; font-weight: 700; line-height: 1;
+  background: #fff; border: 1.5rpx solid; border-radius: 999rpx;
+  padding: 3rpx 8rpx; white-space: nowrap; max-width: 150rpx;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.node-dot { width: 24rpx; height: 24rpx; border-radius: 50%; box-shadow: 0 2rpx 8rpx rgba(0,0,0,.15); }
+.node-label {
+  margin-top: 6rpx; font-size: 18rpx; color: #475569; text-align: center;
+  background: rgba(255,255,255,.85); padding: 2rpx 8rpx; border-radius: 8rpx;
+}
+/* 概念节点：内环青色实心圆 */
+.concept-node { z-index: 2; }
+.concept-dot {
+  border-radius: 50%; background: #0891b2; opacity: .9;
+  border: 3rpx solid #fff; box-shadow: 0 2rpx 12rpx rgba(8,145,178,.35);
+}
+.concept-label {
+  margin-top: 4rpx; font-size: 17rpx; color: #0e7490; font-weight: 600; text-align: center;
+  background: rgba(236,254,255,.92); padding: 2rpx 6rpx; border-radius: 8rpx;
+}
+.graph-hint { font-size: 20rpx; color: #94a3b8; text-align: center; margin-top: 14rpx; line-height: 1.5; }
+
+/* 洞察统计卡（网页版同款） */
+.insight-grid { display: flex; gap: 12rpx; margin-top: 22rpx; }
+.insight-card {
+  flex: 1; min-width: 0; background: #fff; border: 2rpx solid #e8ecf3;
+  border-radius: 18rpx; padding: 18rpx 14rpx;
+}
+.insight-ico {
+  width: 44rpx; height: 44rpx; border-radius: 12rpx;
+  display: flex; align-items: center; justify-content: center; font-size: 24rpx;
+}
+.insight-num { font-size: 38rpx; font-weight: 800; color: #1e293b; margin-top: 12rpx; line-height: 1; }
+.insight-lb { font-size: 21rpx; font-weight: 600; color: #475569; margin-top: 8rpx; }
+.insight-desc { font-size: 18rpx; color: #94a3b8; margin-top: 8rpx; line-height: 1.4; }
+
+.group { margin-bottom: 20rpx; }
+.group-head {
+  display: flex; align-items: center; justify-content: space-between;
+  border-left: 6rpx solid #4f46e5; padding-left: 16rpx; margin-bottom: 10rpx;
+}
+.group-name { font-size: 25rpx; font-weight: 600; color: #1e293b; }
+.group-item { display: flex; align-items: center; font-size: 23rpx; color: #64748b; padding: 10rpx 0 10rpx 22rpx; border-bottom: 2rpx solid #f1f5f9; }
+.gi-dot { display: inline-block; width: 10rpx; height: 10rpx; border-radius: 50%; margin-right: 10rpx; flex-shrink: 0; }
+.gi-title { flex: 1; }
+.fav-star { font-size: 30rpx; color: #cbd5e1; padding: 0 8rpx; }
+.fav-star.on { color: #d97706; }
+
+.conv-list { display: flex; flex-direction: column; gap: 14rpx; }
+.conv-item { padding: 16rpx; background: #fffbeb; border-radius: 14rpx; }
+.conv-t { font-size: 24rpx; font-weight: 600; color: #92400e; }
+
+.entry-card { border-color: #c7d2fe; background: #f8f9ff; }
+.entry-title { font-size: 27rpx; font-weight: 700; color: #4f46e5; }
+.entry-card .arrow { font-size: 40rpx; color: #94a3b8; }

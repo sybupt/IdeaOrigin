@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IdeaOrigin · 方案设计与调研</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">✦</div>
+    <div><div class="brand-name">Idea<span>Origin</span></div><div class="brand-tag">Design &amp; Research</div></div>
+  </div>
+</header>
+<nav class="mainnav">
+  <a class="nav-item active" href="#r-case"><span class="ico">📋</span>调研对比</a>
+  <a class="nav-item" href="#a-arch"><span class="ico">🏗️</span>架构方案</a>
+</nav>
+<main class="wrap">
+  <div class="page-head">
+    <h1>方案设计与调研<small>AI 替代浪潮、竞品与开源项目对比，以及 IdeaOrigin 的整体架构与工程实现方案。</small></h1>
+    <div class="toc">
+      <a href="#r-case">AI 替代案例</a><a href="#r-product">类似产品</a><a href="#r-oss">开源项目</a>
+      <a href="#r-gap">市场空白与定位</a><a href="#a-arch">整体架构</a><a href="#a-ai">语义引擎</a>
+    </div>
+  </div>
+  <section class="view active" id="view-research">
+  <div class="page-head">
+    <h1>调研：AI 替代浪潮与我们能守住的阵地<small>所有链接均可点击核实；案例与数据均标注来源，自述性数据已特别说明。</small></h1>
+  </div>
+  <div class="toc">
+    <a href="#r-case">① AI 替代/提效案例</a><a href="#r-product">② 类似产品</a><a href="#r-oss">③ 开源项目</a><a href="#r-gap">④ 市场空白与定位</a>
+  </div>
+
+  <div class="card doc-card" id="r-case">
+    <h2>① AI 正在替代什么：从“辅助”到“主体”的真实案例</h2>
+    <p>2026 年 10 月 6 日，OpenAI 在 GitHub 一次性公开 <b>722 篇</b> AI 生成数学预印本，声称在几何、计算机科学、代数等方向的 <b>372 个问题</b>上取得进展（发布次日因符号错误撤回 3 篇）。《Nature》以 “AI is 'the end of mathematics as we know it'” 为题报道，数学界出现真实的职业焦虑。以下案例按“被替代的环节”归类。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>环节</th><th>案例（可核实）</th><th>关键数据</th><th>来源链接</th></tr></thead>
+        <tbody>
+          <tr><td><b>数学证明</b></td><td>OpenAI 722 篇 AI 生成数学预印本；菲尔兹奖得主 Gowers 称推翻 Erdős 平面单位距离猜想为“AI 数学的里程碑”</td><td>372 个问题；1 天后撤回 3 篇</td><td><a href="https://news.sciencenet.cn/htmlnews/2026/10/572587.shtm" target="_blank">中国科学报 · 科学网</a> / <a href="https://news.youth.cn/sh/202610/t20261016_16916842.htm" target="_blank">中国青年网（丘成桐等回应）</a></td></tr>
+          <tr><td><b>论文撰写与评审</b></td><td>ScientistTwo 自主完成“提想法→实验→消融→写论文→自动审稿→反驳实验→元评审”全闭环</td><td>项目页自述：107 题中 86 篇超人类 SOTA，平均 +25.2%，自动评审接受率 91.9%</td><td><a href="https://scientist-two.github.io/#deep_learning/Foundation%20(TABHARMONY)" target="_blank">ScientistTwo 项目主页</a></td></tr>
+          <tr><td><b>科研流程</b></td><td>中科大 ChemAgents“AI 化学家”、“灵境造物”；浙大“求是引擎”；上海交大 SciMaster / Innovator</td><td>多智能体完成催化剂筛选、长程自主实验</td><td><a href="https://www.kepuchina.cn/article/articleinfo?ar_id=754947&business_type=100" target="_blank">科普中国 · 让AI自主搞原创科研靠谱吗</a></td></tr>
+          <tr><td><b>物理推导</b></td><td>物理学家 Alex Lupsasca 数年积累的成果，GPT-5 Pro 用 18 分钟复现黑洞潮汐响应方程的对称性生成元</td><td>数年 → 18 分钟</td><td><a href="https://m.toutiao.com/article/7626974215572341291" target="_blank">AI 科研普及元年（综合报道）</a></td></tr>
+          <tr><td><b>生物/药物设计</b></td><td>OpenAI × RetroBioSciences 的 GPT-4B Micro，生成候选蛋白性能达到甚至超过现有最优工程因子</td><td>部分性能反超人类工程蛋白</td><td><a href="https://m.toutiao.com/article/7626974215572341291" target="_blank">同上</a></td></tr>
+          <tr><td><b>数学研究提效</b></td><td>数学家 Ernest Ryu 与 ChatGPT 三晚完成 Nesterov 加速相关开放问题证明，自评“走迷宫速度提升 3–10 倍”</td><td>3 晚 / 提升 3–10×；2026 年加入 OpenAI</td><td><a href="https://m.c2.org.cn/nd.jsp?id=2841" target="_blank">中国指挥与控制学会 · CICC 科普</a> / <a href="https://c.m.163.com/news/a/L4NEKDUF05119734.html" target="_blank">网易 · 数学家出走记</a></td></tr>
+          <tr><td><b>大规模协作解题</b></td><td>OpenAI 约 10000 个智能体运行 88 小时攻克三维纳维-斯托克斯方程；引发优先权与隐私争议</td><td>270 万条消息 / 约 1300 亿输出 Token</td><td><a href="https://big5.cctv.com/gate/big5/news.cctv.cn/2026/11/03/ARTIrjPpXxtyite9269OupoT261103.shtml" target="_blank">央视网 · 当AI闯入数学</a> / <a href="https://www.kepuchina.cn/article/articleinfo?ar_id=764438&business_type=100" target="_blank">科普中国 · 黎曼猜想的AI证明</a></td></tr>
+          <tr><td><b>数学教育/评测</b></td><td>GPT-5.2 获 IMO 金牌、AIME 满分；FrontierMath 专家级 40.3%；GPQA 93.2%</td><td>研究生级科学问答超 GPT-4 的 39%</td><td><a href="https://m.toutiao.com/article/7626974215572341291" target="_blank">今日头条 · 综合报道</a></td></tr>
+          <tr><td><b>形式化验证</b></td><td>Numina-Lean-Agent 协助完成三维挂谷猜想完整证明的形式化；Lean 4 成为 AI 数学的“零噪声反馈”</td><td>证明可机器逐步检查</td><td><a href="https://www.kepuchina.cn/article/articleinfo?ar_id=754947&business_type=100" target="_blank">科普中国</a></td></tr>
+          <tr><td><b>优先权确权需求</b></td><td>Nature 职业专栏：会议海报 idea 被他人抢发；专家建议“开口之前先给想法盖时间戳”</td><td>潜隐记忆导致非故意剽窃； science rewards first to publish</td><td><a href="https://www.tsa.cn/baike/9271.html" target="_blank">联合信任 · 可信时间戳存证指南</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote">关键反证：西北大学数学教授 Benjamin Antieau 指出，AI 破解纳维-斯托克斯并非从零开始，而是建立在人类数学家的成果之上；<b>“AI 有助于解决已有问题，但没有提出新的方程课题，更没有取代人类的创造力。”</b>（<a href="https://3w.huanqiu.com/a/de583b/4Tarfoq17SK?agt=23" target="_blank">环球网</a>）→ 这正是 IdeaOrigin 的立足点。</div>
+  </div>
+
+  <div class="card doc-card" id="r-product">
+    <h2>② 类似产品：想法从“收集”到“众包”</h2>
+    <p>目前没有产品把「个人灵感碎片 + 首次提出确权 + 底层语义关联」三件事同时做好。现有玩家各占一角：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>产品</th><th>定位</th><th>链接</th><th>优点</th><th>缺点（我们的机会）</th></tr></thead>
+        <tbody>
+          <tr><td><b>InnoCentive</b></td><td>企业出题、全球求解的众包创新平台</td><td><a href="https://www.innocentive.com/" target="_blank">innocentive.com</a></td><td>全球解题者网络；悬赏机制成熟</td><td>面向“已定义的问题”，不收录未成型的 idea；无个人确权</td></tr>
+          <tr><td><b>LEGO Ideas</b></td><td>用户投稿产品创意、社区投票、官方量产</td><td><a href="https://ideas.lego.com/" target="_blank">ideas.lego.com</a></td><td>共创+投票闭环强；有实际激励</td><td>单一品牌、单一品类；无语义分析、无跨领域关联</td></tr>
+          <tr><td><b>Quirky</b>（已转型）</td><td>发明创意提交+社区反馈</td><td><a href="https://www.fastercapital.com/cn/content/%E7%A4%BE%E4%BC%9A-%E5%85%B1%E5%90%8C-%E5%88%9B%E9%80%A0%EF%BC%9A%E5%88%A9%E7%94%A8%E7%A4%BE%E4%BC%9A-%E5%85%B1%E5%90%8C-%E5%88%9B%E9%80%A0%E7%9A%84%E5%8A%9B%E9%87%8F%E5%AE%9E%E7%8E%B0%E5%88%9D%E5%88%9B%E4%BC%81%E4%B8%9A%E7%9A%84%E6%88%90%E5%8A%9F.html" target="_blank">案例报道</a></td><td>验证了“大众发明”模式</td><td>商业模型失败，说明纯投票不够，需要学术级确权与关联价值</td></tr>
+          <tr><td><b>Unvalidated Ideas</b></td><td>每周发布未验证创业点子，字段统一</td><td><a href="https://www.modelscope.cn/learn/434930" target="_blank">魔搭社区整理</a></td><td>结构化字段，便于快速浏览</td><td>只做“展示”，无作者身份体系、无查重、无底层分析</td></tr>
+          <tr><td><b>IdeasAI</b></td><td>AI 自动生成创业 idea 供刷</td><td><a href="https://www.modelscope.cn/learn/434930" target="_blank">魔搭社区整理</a></td><td>灵感刺激，量大</td><td>反其道而行：我们的价值恰恰是“AI 生成不了的、人此刻脑中的想法”</td></tr>
+          <tr><td><b>Product Hunt / BetaList</b></td><td>产品首发与早期项目曝光</td><td><a href="https://www.producthunt.com/" target="_blank">producthunt.com</a> / <a href="https://betalist.com/" target="_blank">betalist.com</a></td><td>曝光强、社区活跃</td><td>只展示“已做出来的产品”，不记录“还没做的想法”</td></tr>
+          <tr><td><b>arXiv / ChinaXiv</b></td><td>学术预印本，时间戳确立优先权</td><td><a href="https://arxiv.org/" target="_blank">arxiv.org</a> / <a href="https://chinaxiv.org" target="_blank">chinaxiv.org</a></td><td>时间戳+版本控制，学界认可；64%+ 后续发表</td><td>只收完整论文，门槛高；不做语义关联、不收“一句话灵感”</td></tr>
+          <tr><td><b>可信时间戳 TSA</b></td><td>知识产权/学术成果时间戳认证</td><td><a href="https://ipr.tsa.cn/" target="_blank">ipr.tsa.cn</a></td><td>具备司法举证效力</td><td>纯存证工具，无社区、无发现、无语义能力；可作我们的底层合作方</td></tr>
+          <tr><td><b>Indie Hackers / Starter Story</b></td><td>独立开发者产品与收入案例</td><td><a href="https://www.indiehackers.com/" target="_blank">indiehackers.com</a></td><td>真实案例验证需求</td><td>偏商业复盘，无科研创意结构</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card doc-card" id="r-oss">
+    <h2>③ 可复用的开源项目与技术组件</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>项目</th><th>能力</th><th>链接</th><th>优点</th><th>缺点 / 适配建议</th></tr></thead>
+        <tbody>
+          <tr><td><b>IdeaGraph AI</b></td><td>AI 创意蒸馏、知识图谱、相似推荐、合并/拆分/精炼</td><td><a href="https://github.com/BAIKEMARK/IdeaGraph-AI" target="_blank">GitHub</a></td><td>功能形态最接近我们的设想；React+D3+Flask+向量库</td><td>纯本地单人、需 OpenAI Key、无多用户与确权；可作前端交互参考</td></tr>
+          <tr><td><b>IdeaGraph Studio</b></td><td>文档→“Idea Architecture”图谱，严格溯源、可编辑</td><td><a href="https://github.com/chandler20708/Knowledge_Graph_App" target="_blank">GitHub</a></td><td>多领域本体、每条边可溯源、确定性强</td><td>依赖 Neo4j + Ollama + Docker，部署重；本体设计值得借鉴</td></tr>
+          <tr><td><b>Graphify</b></td><td>代码/文档/PDF → 可查询知识图谱，本地 AST 解析</td><td><a href="https://github.com/Graphify-Labs/graphify" target="_blank">GitHub</a></td><td>不耗 LLM 额度、每条边标注来源、≥145k star</td><td>面向代码库，非灵感文本；可借鉴“边带证据”设计</td></tr>
+          <tr><td><b>LightRAG</b></td><td>图+向量混合检索增强生成（EMNLP 2025）</td><td><a href="https://github.com/HKUDS/LightRAG" target="_blank">GitHub</a></td><td>轻量、图结构提升跨文档关联</td><td>面向文档检索，需改造为“idea 级”实体与关系</td></tr>
+          <tr><td><b>Cognee</b></td><td>面向 Agent 的持久化记忆平台（图+向量）</td><td><a href="https://github.com/topoteretes/cognee" target="_blank">GitHub</a></td><td>为 AI 提供长期记忆，适合做“关联推理层”</td><td>偏基础设施，无产品形态</td></tr>
+          <tr><td><b>sentence-transformers</b></td><td>语义向量、近重复检测、Paraphrase Mining</td><td><a href="https://www.sbert.net/examples/applications/paraphrase-mining/README.html" target="_blank">官方文档</a></td><td>多语言模型可直接做中文 idea 查重；FAISS 毫秒级 Top-K</td><td>通用模型对专业术语近义（CNN/卷积神经网络）易误判，需领域微调</td></tr>
+          <tr><td><b>FAISS</b></td><td>大规模向量近邻检索</td><td><a href="https://github.com/facebookresearch/faiss" target="_blank">GitHub</a></td><td>万级向量毫秒查询，工业标配</td><td>只给相似度，不给“为什么相似”，需配合图谱解释</td></tr>
+          <tr><td><b>Logseq / Trilium</b></td><td>本地优先、双向链接的个人知识管理</td><td><a href="https://github.com/logseq/logseq" target="_blank">Logseq</a> / <a href="https://github.com/TriliumNext/Trilium" target="_blank">Trilium</a></td><td>双向链接体验成熟、隐私友好</td><td>单人笔记本，无全球多用户、无语义解析</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card doc-card" id="r-gap">
+    <h2>④ 市场空白与我们的定位</h2>
+    <div class="grid g3">
+      <div class="card card-pad"><div class="section-title"><span class="bar"></span>已有的</div><ul><li>论文级确权（arXiv / TSA）</li><li>产品级共创（LEGO Ideas）</li><li>问题级众包（InnoCentive）</li><li>单人级语义图谱（IdeaGraph）</li></ul></div>
+      <div class="card card-pad"><div class="section-title"><span class="bar" style="background:var(--amber)"></span>缺失的</div><ul><li><b>灵感级</b>确权：一句话也能盖时间戳</li><li><b>跨领域</b>底层关联：物理↔生物↔医学同源</li><li><b>全球实时</b>多用户共同记录</li><li><b>灵感相遇</b>：让想法彼此碰撞</li></ul></div>
+      <div class="card card-pad"><div class="section-title"><span class="bar" style="background:var(--emerald)"></span>IdeaOrigin</div><ul><li>人脑想法的<b>第一现场</b></li><li>语义解析→学科依赖→底层逻辑</li><li>查重 + 聚合 + 优先权存证</li><li>让“人”的创造性价值可追溯</li></ul></div>
+    </div>
+    <div class="callout info"><b>核心竞争力：</b>AI 能生成答案，但不知道“谁在什么时候第一次想到什么”。我们记录的不是内容本身（内容 AI 能写），而是<b>想法的血缘关系与时间坐标</b>——这是 AI 无法伪造的人类创造性证据。</div>
+  </div>
+</section>
+  <section class="view active" id="view-architecture">
+  <div class="page-head">
+    <h1>整体设计方案与工程实现<small>从原型（本地可交互 HTML）到生产（全球多用户、多端、语义智能）的完整演进路径。</small></h1>
+  </div>
+  <div class="toc">
+    <a href="#a-why">① 为什么是 idea</a><a href="#a-arch">② 整体架构</a><a href="#a-flow">③ 核心流程</a><a href="#a-module">④ 功能模块</a><a href="#a-data">⑤ 数据模型</a><a href="#a-ai">⑥ 语义分析引擎</a><a href="#a-dev">⑦ Dev / Prod</a><a href="#a-risk">⑧ 风险与坑</a>
+  </div>
+
+  <div class="card doc-card" id="a-why">
+    <h2>① 产品哲学：AI 时代，人还剩下什么？</h2>
+    <p>论文能被 AI 写、实验能被 AI 做、图能被 AI 画（<a href="https://scientist-two.github.io/#deep_learning/Foundation%20(TABHARMONY)" target="_blank">ScientistTwo 已跑通科研闭环</a>）。但 AI 不知道你此刻在想什么——它只能统计已有文本。<b>idea 的“首次发生”只存在于人脑，且不可被反向推导。</b>因此我们把产品押注在三个 AI 无法插足的动作上：</p>
+    <ul>
+      <li><b>首次提出（First-thought）</b>：想法在海马体里闪现的那一刻，只有你知道；平台给它一个全球可见的时间坐标。</li>
+      <li><b>查重与血缘（Dedup & Lineage）</b>：找到“谁先想到”，并建立想法之间的影响关系，而非只比对文字。</li>
+      <li><b>跨域聚合（Cross-domain Convergence）</b>：两个看似无关的 idea 可能共享同一个底层逻辑（能量最小化、熵、自组织），只有人能提出这种类比，AI 只能在你提出后分析它。</li>
+    </ul>
+  </div>
+
+  <div class="card doc-card" id="a-arch">
+    <h2>② 整体架构（生产版）</h2>
+    <div class="layer-stack">
+      <div class="layer"><div class="ln c-indigo">01</div><div><div class="lt">多端接入层</div><div class="ld">Web（响应式 PWA）· 微信小程序 · 浏览器插件（划词记录）</div></div></div>
+      <div class="layer"><div class="ln c-cyan">02</div><div><div class="lt">API 网关 &amp; 身份层</div><div class="ld">Nginx / Cloudflare · JWT + OAuth（微信/Google）· 限流 · 全球边缘节点</div></div></div>
+      <div class="layer"><div class="ln c-violet">03</div><div><div class="lt">业务服务层</div><div class="ld">Idea 服务 · 用户/关注服务 · 优先权存证服务 · 共鸣（点赞/合并）服务 · 通知服务</div></div></div>
+      <div class="layer"><div class="ln c-amber">04</div><div><div class="lt">智能分析层（核心）</div><div class="ld">语义解析 · 学科本体映射 · 底层逻辑抽取 · 向量化（Embedding）· 相似度/血缘推理 · 跨域关联解释生成</div></div></div>
+      <div class="layer"><div class="ln c-emerald">05</div><div><div class="lt">存储层</div><div class="ld">PostgreSQL（元数据/用户/关系）· pgvector / Qdrant（向量）· Neo4j（概念图谱）· Redis（缓存/队列）· 对象存储（附件）</div></div></div>
+      <div class="layer"><div class="ln c-rose">06</div><div><div class="lt">存证与可信层</div><div class="ld">内容哈希（SHA-256）→ 默克尔树 → 可信时间戳（TSA）/ 区块链存证；版本不可变（append-only）</div></div></div>
+    </div>
+    <div class="code-block"><span class="cm"># 生产环境技术栈（建议）</span>
+frontend:  <span class="kw">Next.js 15 + TypeScript + Tailwind + D3.js</span>  <span class="cm"># PWA，离线可记录，联网后同步</span>
+mobile:    <span class="kw">Taro / uni-app</span>  <span class="cm"># 一套代码编译微信小程序 + H5</span>
+backend:   <span class="kw">FastAPI (Python) 或 Go</span>  <span class="cm"># 语义管线用 Python，高并发读用 Go</span>
+db:        <span class="kw">PostgreSQL 16 + pgvector</span>  <span class="cm"># 千万级 idea 足够；图谱用 Neo4j / Apache AGE</span>
+queue:     <span class="kw">Celery + Redis</span>  <span class="cm"># 语义分析异步化，发布不阻塞</span>
+llm:       <span class="kw">本地 Qwen3-Embedding + 云端 LLM（仅做解释生成）</span>
+deploy:    <span class="kw">Docker Compose（dev）→ K8s / 云托管（prod）</span></div>
+  </div>
+
+  <div class="card doc-card" id="a-flow">
+    <h2>③ 核心流程：从闪念到确权再到关联</h2>
+    <div class="flow-row">
+      <span class="flow-box">① 随手写一句</span><span class="flow-arrow">→</span>
+      <span class="flow-box">② 语义解析（异步）</span><span class="flow-arrow">→</span>
+      <span class="flow-box">③ 学科依赖 + 底层逻辑</span><span class="flow-arrow">→</span>
+      <span class="flow-box">④ 查重（向量 Top-K）</span><span class="flow-arrow">→</span>
+      <span class="flow-box">⑤ 生成哈希+时间戳</span><span class="flow-arrow">→</span>
+      <span class="flow-box">⑥ 入图谱 &amp; 推送相似 idea</span>
+    </div>
+    <p><b>关键设计：先记录，后分析。</b>用户按下保存的瞬间就写入“原始想法 + 客户端时间 + 服务端接收时间”，异步分析失败也不影响确权。AI 只是“标注员”，永远不能成为“作者”。</p>
+    <div class="flow-row" style="margin-top:14px">
+      <span class="flow-box" style="background:var(--amber-lt);color:#b45309;border-color:#fde68a">存证子流程</span><span class="flow-arrow">→</span>
+      <span class="flow-box">canonical JSON 规范化</span><span class="flow-arrow">→</span>
+      <span class="flow-box">SHA-256 内容指纹</span><span class="flow-arrow">→</span>
+      <span class="flow-box">服务端签名 + RFC3161 时间戳</span><span class="flow-arrow">→</span>
+      <span class="flow-box">写入 append-only 表</span>
+    </div>
+  </div>
+
+  <div class="card doc-card" id="a-module">
+    <h2>④ 功能模块清单（含原型实现状态）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>模块</th><th>能力</th><th>原型状态</th><th>生产增强</th></tr></thead>
+        <tbody>
+          <tr><td><b>多用户模拟</b></td><td>切换 6 位不同学科背景的用户，以各自视角记录与浏览</td><td><span class="badge b-green">✅ 已实现</span></td><td>真实 OAuth、关注关系、权限</td></tr>
+          <tr><td><b>Idea 速记</b></td><td>标题+正文+学科直觉，随时记录</td><td><span class="badge b-green">✅ 已实现</span></td><td>语音输入、插件划词、离线队列</td></tr>
+          <tr><td><b>语义解析</b></td><td>关键词→概念、学科、底层逻辑，打分可视化</td><td><span class="badge b-green">✅ 规则引擎模拟</span></td><td>Embedding + LLM 抽取，输出置信度与证据句</td></tr>
+          <tr><td><b>查重</b></td><td>概念 Jaccard + 文本相似度，高/中/低分级</td><td><span class="badge b-green">✅ 已实现</span></td><td>FAISS/pgvector Top-K + Cross-Encoder 重排</td></tr>
+          <tr><td><b>关联图谱</b></td><td>Idea↔概念两部图，发现跨域同源</td><td><span class="badge b-green">✅ SVG 可视化</span></td><td>Neo4j + 力导向 + 社团发现 + 路径解释</td></tr>
+          <tr><td><b>优先权存证</b></td><td>UTC 时间戳 + SHA-256 哈希 + 时间轴</td><td><span class="badge b-green">✅ 模拟哈希</span></td><td>RFC3161 / 区块链 / 默克尔证明，可司法举证</td></tr>
+          <tr><td><b>共鸣与合并</b></td><td>点赞、关联、两个 idea 合并成更强概念</td><td><span class="badge b-blue">🔶 部分（共鸣数）</span></td><td>合并/拆分/谱系树，贡献度分配</td></tr>
+          <tr><td><b>全球多端</b></td><td>响应式适配桌面/手机</td><td><span class="badge b-green">✅ 响应式 HTML</span></td><td>PWA + 小程序 + 边缘加速 + i18n</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card doc-card" id="a-data">
+    <h2>⑤ 数据模型（核心表）</h2>
+    <div class="code-block"><span class="cm">-- 用户</span>
+<span class="kw">users</span>(id, display_name, avatar, discipline, affiliation, created_at)
+
+<span class="cm">-- Idea 主体（append-only：内容更新产生新版本，不覆盖）</span>
+<span class="kw">ideas</span>(id, author_id, title, content, version,
+        created_at_client, created_at_server, content_hash,
+        status, parent_id)   <span class="cm">-- parent_id 支持“合并/衍生”血缘</span>
+
+<span class="cm">-- 语义标注</span>
+<span class="kw">idea_annotations</span>(idea_id, kind, label, score, evidence_span)
+  <span class="cm">-- kind ∈ concept | discipline | logic | dependency</span>
+
+<span class="cm">-- 向量（pgvector）</span>
+<span class="kw">idea_embeddings</span>(idea_id, model, dim, vector vector(1024))
+
+<span class="cm">-- 关联边</span>
+<span class="kw">idea_links</span>(source_id, target_id, shared_concepts, score, kind)
+  <span class="cm">-- kind ∈ duplicate | related | convergent | derivative</span>
+
+<span class="cm">-- 存证</span>
+<span class="kw">proofs</span>(idea_id, hash, merkle_root, timestamp_token, provider, verified_at)
+
+<span class="cm">-- 共鸣</span>
+<span class="kw">resonances</span>(user_id, idea_id, kind, created_at)</div>
+  </div>
+
+  <div class="card doc-card" id="a-ai">
+    <h2>⑥ 语义分析引擎（分层设计）</h2>
+    <div class="grid g2">
+      <div class="card card-pad">
+        <div class="section-title"><span class="bar"></span>L1 规则层（原型已实现）</div>
+        <ul>
+          <li>概念词典：能量最小化 / 信息熵 / 自组织 / 网络拓扑 / 相变 / 尺度律 / 稀疏表示 / 反馈回路…</li>
+          <li>学科词典：数学 / 物理 / 化学 / 生物 / 医学 / 计算机 / 材料 / 社科</li>
+          <li>命中计数 → 归一化得分；概念交集 Jaccard → 相似度</li>
+          <li><b>优点：</b>零依赖、可解释、离线可跑；<b>缺点：</b>同义/隐喻识别弱</li>
+        </ul>
+      </div>
+      <div class="card card-pad">
+        <div class="section-title"><span class="bar" style="background:var(--accent)"></span>L2 智能层（生产版）</div>
+        <ul>
+          <li>Embedding（Qwen3-Embedding / multilingual-MiniLM）→ pgvector Top-K 召回</li>
+          <li>LLM 结构化抽取：{核心假设, 隐含类比, 学科依赖, 底层机制, 可验证路径}</li>
+          <li>Cross-Encoder 重排 + 证据句定位，解决“为什么相似”</li>
+          <li>领域微调：用已标注 idea 对，缓解 CNN/卷积神经网络 类术语误判</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><b>“看似无关 → 底层同源”的判定逻辑：</b>两个 idea 若学科标签完全不同、但共享 ≥2 个底层概念且其中至少一个是“机制型概念”（能量最小化 / 自组织 / 相变 / 反馈回路），则标记为 <b>Convergent（跨域汇聚）</b>，这是平台最核心的发现能力。</div>
+  </div>
+
+  <div class="card doc-card" id="a-dev">
+    <h2>⑦ Dev / Prod 环境策略</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>维度</th><th>原型 / Dev</th><th>Prod</th></tr></thead>
+        <tbody>
+          <tr><td>数据存储</td><td>localStorage，刷新不丢，清缓存即重置</td><td>PostgreSQL + 备份 + PITR</td></tr>
+          <tr><td>多用户</td><td>前端切换模拟，无真实身份</td><td>OAuth + JWT + 权限隔离（RLS）</td></tr>
+          <tr><td>语义分析</td><td>本地规则引擎，零成本</td><td>本地 Embedding + 按需云 LLM，成本/延迟监控</td></tr>
+          <tr><td>存证</td><td>演示哈希（非法律证据）</td><td>RFC3161 可信时间戳 / 链上存证</td></tr>
+          <tr><td>安全</td><td>不考虑</td><td>HTTPS、输入消毒、防 Prompt 注入、速率限制、内容审核</td></tr>
+          <tr><td>部署</td><td>本地静态文件（仅演示）</td><td>Docker + 边缘 CDN；小程序走审核</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card doc-card" id="a-risk">
+    <h2>⑧ 风险、坑与合规提示</h2>
+    <div class="grid g2">
+      <div class="callout danger"><b>法律：</b>“首次提出”不等于专利优先权。平台时间戳是<b>证据之一</b>，不能替代专利申请。需明示免责声明，避免让用户误以为获得了知识产权。</div>
+      <div class="callout danger"><b>隐私：</b>idea 是高度敏感的认知资产。默认应为“私有”，用户主动选择“公开漂流瓶”才进入广场。原型为演示默认公开，生产必须改。</div>
+      <div class="callout"><b>技术坑：</b>通用 Embedding 对专业术语近义项误判率高；相似度阈值必须用人工标注集回测确定，不要拍脑袋（建议生产环境 0.80 高风险 / 0.65–0.80 疑似）。本原型为便于演示分级效果，规则层阈值调低为 0.40 / 0.20，不代表生产判定标准。</div>
+      <div class="callout"><b>产品坑：</b>不要做成“另一个社交广场”。核心价值是确权与关联，不是点赞数。避免 AI 生成内容泛滥——限制/标记 AI 生成 idea，保持“人脑原创”的纯粹性。</div>
+      <div class="callout info"><b>冷启动：</b>用“领域种子 idea”+ 邀请制学科大使填充图谱；关联价值随节点数呈网络效应，早期需人工运营概念本体。</div>
+      <div class="callout info"><b>验证指标：</b>原型验收看 4 件事——多用户切换是否真实隔离、发布后是否立即可见、跨域关联是否解释清楚、查重排序是否合理。</div>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

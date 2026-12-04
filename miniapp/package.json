@@ -1,0 +1,9 @@
+{
+  "name": "ideaorigin-miniprogram",
+  "version": "1.0.0",
+  "description": "IdeaOrigin 微信小程序 - 灵感存证与首次记录",
+  "private": true,
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "dev"
+  }
+}

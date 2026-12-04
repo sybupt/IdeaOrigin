@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "灵感广场",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel",
+    "report-dialog": "../../components/report-dialog/report-dialog"
+  }
+}
