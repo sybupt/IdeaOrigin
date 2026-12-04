@@ -25,3 +25,6 @@ Thumbs.db
 # ===== 平台元数据 =====
 .workbuddy/
 .wbapp_*.privacy.json
+
+# ===== 本地排障脚本 =====
+working/
