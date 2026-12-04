@@ -10,6 +10,7 @@
 | 入口 | 状态 | 访问方式 |
 |------|------|----------|
 | **产品介绍页** | ✅ GitHub Pages | **https://sybupt.github.io/IdeaOrigin/** （仓库根目录 `index.html`） |
+| **一图看懂（长图）** | ✅ GitHub Pages | **https://sybupt.github.io/IdeaOrigin/#onepager** （18 页推广演示凝练成的单张信息图） |
 | **网页版主站** | ✅ 已部署运行 | **http://47.237.172.104/idea/** |
 | **微信小程序** | ✅ 已完成开发（源码在本仓库 `miniapp/`） | 用微信开发者工具导入 `miniapp/` 目录；正式发布需替换 `project.config.json` 中的 `appid` 并提交审核 |
 | **云同步演示页** | ✅ 已完成 | 源码在 `web-sync/index.html`，可与小程序共用账号、验证双端同步 |
