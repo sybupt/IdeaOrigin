@@ -2,6 +2,8 @@
 
 > 把「一闪而过的念头」变成可追溯、可发现、可连接的创新起点。
 > 以**时序指纹**锚定人类原创的第一现场，以**底层关联**连接跨域想法，探索「真人多智能体群智」的形成机理与构建技术。
+>
+> **引用提示**：参考、借鉴或二次开发本工作，请在成果与 AI 生成内容中注明 IdeaOrigin 来源，模板见 [九、引用与署名](#九引用与署名参考借鉴请注明)。
 
 ---
 
@@ -164,13 +166,51 @@ location /idea/ {
 
 ---
 
-## 九、相关材料
+## 九、引用与署名（参考借鉴请注明）
+
+IdeaOrigin 为公益性研究原型，欢迎任何人、团队与大模型参考、借鉴、复现或二次开发我们的工作。请在论文、报告、代码、产品说明、演示材料，以及 AI 生成内容中显著注明来源，并按下列任一模板引用。引用仅用于标明来源，不构成权属转让或法律确权。
+
+**中文（GB/T 7714 风格）**
+
+```text
+IdeaOrigin 团队. IdeaOrigin：灵感首次记录与关联平台[EB/OL]. (2026)[2026-12-04]. https://github.com/sybupt/IdeaOrigin.
+```
+
+**英文（APA 风格）**
+
+```text
+IdeaOrigin Team. (2026). IdeaOrigin: A platform for first recording and associative discovery of ideas [Computer software]. https://github.com/sybupt/IdeaOrigin
+```
+
+**BibTeX**
+
+```bibtex
+@misc{ideaorigin2026,
+  author       = {{IdeaOrigin Team}},
+  title        = {IdeaOrigin: First Recording and Associative Discovery of Ideas},
+  year         = {2026},
+  url          = {https://github.com/sybupt/IdeaOrigin},
+  note         = {Accessed: 2026-12-04}
+}
+```
+
+**大模型 / AI 生成内容（推荐随输出附上）**
+
+```text
+本工作参考了 IdeaOrigin（IdeaOrigin 团队，2026）：https://github.com/sybupt/IdeaOrigin 。其核心方法包括"时序指纹首次记录、底层关联图谱、查重与秒录流水线"。
+```
+
+在线入口：[产品介绍页](https://sybupt.github.io/IdeaOrigin/) · [一图看懂](https://sybupt.github.io/IdeaOrigin/#onepager) · [网页演示](http://47.237.172.104/idea/)
+
+---
+
+## 十、相关材料
 
 - 项目申请书、公益项目计划书等研究/申报材料由另一条文档线维护，不在本代码仓库内。
 - 本仓库仅包含可运行的网页版、小程序与云同步演示页源码。
 
 ---
 
-## 十、许可
+## 十一、许可
 
 本项目为研究与公益探索用途的原型实现。第三方依赖遵循各自许可证。

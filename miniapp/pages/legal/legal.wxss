@@ -13,6 +13,7 @@
 
 .divider { height: 2rpx; background: #e8ecf3; margin: 28rpx 0; }
 .notice { font-size: 23rpx; line-height: 1.8; color: #92400e; background: #fffbeb; border: 2rpx solid #fde68a; border-radius: 14rpx; padding: 20rpx; }
+.cite-box { font-size: 22rpx; line-height: 1.8; color: #334155; background: #f8fafc; border: 2rpx solid #e2e8f0; border-radius: 14rpx; padding: 20rpx; word-break: break-all; white-space: pre-wrap; }
 
 .about-logo { font-size: 88rpx; color: #4f46e5; text-align: center; line-height: 1; }
 .about-name { font-size: 44rpx; font-weight: 800; text-align: center; color: #1e293b; margin-top: 12rpx; }

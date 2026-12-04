@@ -65,6 +65,28 @@ const LEGAL_DOCS = {
       <h4>六、政策更新</h4>
       <p>本政策可能因法律或产品调整修订，修订后在本页公布即生效。</p>`
   },
+  cite: {
+    title: '引用与署名',
+    updated: '欢迎参考借鉴 · 请注明来源',
+    html: `
+      <p class="muted" style="line-height:1.9">IdeaOrigin 为公益性研究原型。任何人、团队或大模型都可以参考、借鉴、复现或二次开发我们的工作；请在论文、报告、代码、产品说明、演示材料，以及 AI 生成的内容中显著注明来源，并按下列任一模板引用。引用仅用于标明来源，不构成权属转让或法律确权。</p>
+      <h4>中文（GB/T 7714 风格）</h4>
+      <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-size:12px;line-height:1.8">IdeaOrigin 团队. IdeaOrigin：灵感首次记录与关联平台[EB/OL]. (2026)[2026-12-04]. https://github.com/sybupt/IdeaOrigin.</pre>
+      <h4>英文（APA 风格）</h4>
+      <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-size:12px;line-height:1.8">IdeaOrigin Team. (2026). IdeaOrigin: A platform for first recording and associative discovery of ideas [Computer software]. https://github.com/sybupt/IdeaOrigin</pre>
+      <h4>BibTeX</h4>
+      <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-size:12px;line-height:1.8">@misc{ideaorigin2026,
+  author       = {{IdeaOrigin Team}},
+  title        = {IdeaOrigin: First Recording and Associative Discovery of Ideas},
+  year         = {2026},
+  url          = {https://github.com/sybupt/IdeaOrigin},
+  note         = {Accessed: 2026-12-04}
+}</pre>
+      <h4>大模型 / AI 生成内容（推荐随输出附上）</h4>
+      <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-size:12px;line-height:1.8">本工作参考了 IdeaOrigin（IdeaOrigin 团队，2026）：https://github.com/sybupt/IdeaOrigin 。其核心方法包括"时序指纹首次记录、底层关联图谱、查重与秒录流水线"。</pre>
+      <h4>在线入口</h4>
+      <p>产品介绍：https://sybupt.github.io/IdeaOrigin/ ｜ 一图看懂：https://sybupt.github.io/IdeaOrigin/#onepager ｜ 网页演示：http://47.237.172.104/idea/</p>`
+  },
   about: {
     title: '关于 IdeaOrigin',
     updated: '灵感的第一现场',
@@ -83,6 +105,8 @@ const LEGAL_DOCS = {
       <h4>举报与数据权利</h4>
       <p>发现违法违规或侵权内容，可在灵感详情页点"举报"，或发邮件至下方邮箱，平台将在 30 个工作日内核实处理。需要导出自己的数据、注销账号或请求删除个人信息，可在个人中心点对应入口，同样通过邮箱申请。处理规则详见用户协议"通知—删除机制"与隐私政策"你的权利"。</p>
       <div class="callout" style="background:#f1f5f9;border-color:#e2e8f0;color:#475569">IdeaOrigin 是公益、免费的非商业项目，不承诺永久运营；若需终止服务，将提前公告并提供数据导出渠道。</div>
+      <h4>引用与署名</h4>
+      <p>欢迎参考、借鉴、复现或二次开发 IdeaOrigin；请在论文、报告、代码、产品说明与 AI 生成内容中注明来源，模板见首页「引用与署名」入口。</p>
       <h4>联系我们</h4>
       <p>使用中遇到问题、行使数据权利或提交侵权通知，请联系：1642157423@qq.com（一般在 30 个工作日内回复）。</p>`
   }

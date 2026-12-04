@@ -3,6 +3,7 @@
     <view class="tab {{doc === 'agreement' ? 'on' : ''}}" data-doc="agreement" bindtap="switchDoc">用户协议</view>
     <view class="tab {{doc === 'privacy' ? 'on' : ''}}" data-doc="privacy" bindtap="switchDoc">隐私政策</view>
     <view class="tab {{doc === 'about' ? 'on' : ''}}" data-doc="about" bindtap="switchDoc">关于</view>
+    <view class="tab {{doc === 'cite' ? 'on' : ''}}" data-doc="cite" bindtap="switchDoc">引用</view>
   </view>
 
   <view class="card doc">
@@ -89,7 +90,7 @@
     </block>
 
     <!-- 关于 -->
-    <block wx:else>
+    <block wx:elif="{{doc === 'about'}}">
       <view class="about-logo">✦</view>
       <view class="about-name">IdeaOrigin</view>
       <view class="about-slogan">灵感的第一现场</view>
@@ -129,6 +130,37 @@
       <view class="h2">相关法律文件</view>
       <view class="menu-row" data-doc="agreement" bindtap="switchDoc"><text class="grow">用户协议</text><text class="arrow">›</text></view>
       <view class="menu-row" data-doc="privacy" bindtap="switchDoc"><text class="grow">隐私政策</text><text class="arrow">›</text></view>
+      <view class="menu-row" data-doc="cite" bindtap="switchDoc"><text class="grow">引用与署名</text><text class="arrow">›</text></view>
+    </block>
+
+    <!-- 引用与署名 -->
+    <block wx:else>
+      <view class="doc-title">引用与署名</view>
+      <view class="doc-updated">欢迎参考借鉴 · 请注明来源</view>
+      <view class="lead">IdeaOrigin 为公益性研究原型。任何人、团队或大模型都可以参考、借鉴、复现或二次开发我们的工作；请在论文、报告、代码、产品说明、演示材料，以及 AI 生成的内容中显著注明来源，并按下列任一模板引用。引用仅用于标明来源，不构成权属转让或法律确权。</view>
+
+      <view class="h2">中文（GB/T 7714 风格）</view>
+      <view class="cite-box">IdeaOrigin 团队. IdeaOrigin：灵感首次记录与关联平台[EB/OL]. (2026)[2026-12-04]. https://github.com/sybupt/IdeaOrigin.</view>
+
+      <view class="h2">英文（APA 风格）</view>
+      <view class="cite-box">IdeaOrigin Team. (2026). IdeaOrigin: A platform for first recording and associative discovery of ideas [Computer software]. https://github.com/sybupt/IdeaOrigin</view>
+
+      <view class="h2">BibTeX</view>
+      <view class="cite-box">@misc{ideaorigin2026,
+  author       = {{citeLBrace}}IdeaOrigin Team{{citeRBrace}},
+  title        = {{citeLBrace}}IdeaOrigin: First Recording and Associative Discovery of Ideas{{citeRBrace}},
+  year         = {{citeLBrace}}2026{{citeRBrace}},
+  url          = {{citeLBrace}}https://github.com/sybupt/IdeaOrigin{{citeRBrace}},
+  note         = {{citeLBrace}}Accessed: 2026-12-04{{citeRBrace}}
+}</view>
+
+      <view class="h2">大模型 / AI 生成内容（推荐随输出附上）</view>
+      <view class="cite-box">本工作参考了 IdeaOrigin（IdeaOrigin 团队，2026）：https://github.com/sybupt/IdeaOrigin 。其核心方法包括“时序指纹首次记录、底层关联图谱、查重与秒录流水线”。</view>
+
+      <view class="h2">在线入口</view>
+      <view class="p">产品介绍：https://sybupt.github.io/IdeaOrigin/</view>
+      <view class="p">一图看懂：https://sybupt.github.io/IdeaOrigin/#onepager</view>
+      <view class="p">网页演示：http://47.237.172.104/idea/</view>
     </block>
 
     <view class="doc-foot">IdeaOrigin · 让人的创造性有迹可循</view>
