@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IdeaOrigin · 灵感首次记录与关联平台｜产品介绍</title>
+<meta name="description" content="IdeaOrigin：让世界发现你的独特。用微信小程序与网页版，把乍现的灵感秒录下来、盖上时间戳，与全世界的想法相遇。记录灵感首次存在的时间与关联，非权属认定机构。">
+<style>
+:root{
+  --bg:#f5f7fb;--surface:#fff;--ink:#1e293b;--muted:#64748b;--line:#e3e9f2;
+  --brand:#4f46e5;--brand2:#0f766e;--od:#4f46e5;--os:#ea580c;
+  --soft:#eef2ff;--radius:14px;--shadow:0 8px 30px rgba(79,70,229,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.75}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* 顶部 */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink)}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px}
+.nav-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--muted);font-size:13.5px}
+.nav-links a:hover{color:var(--brand)}
+.btn{display:inline-block;border-radius:9px;padding:9px 18px;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn-p{background:var(--brand);color:#fff}
+.btn-p:hover{background:#4338ca}
+.btn-o{background:var(--soft);color:var(--brand);border:1px solid #d7dcfb}
+
+/* Hero */
+.hero{padding:76px 0 56px;background:linear-gradient(180deg,#fff 0%,#f7f9fd 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero{padding:52px 0 40px}}
+.pill{display:inline-block;font-size:12px;color:var(--brand2);background:#e7f6f2;border:1px solid #c7e8df;padding:4px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:42px;line-height:1.25;margin:0 0 14px;letter-spacing:-.5px}
+@media(max-width:600px){h1{font-size:32px}}
+h1 .en{color:var(--brand)}
+.lead{font-size:17px;color:var(--muted);max-width:560px;margin:0 0 12px}
+.hero-quote{font-size:15px;color:var(--brand);font-weight:700;max-width:560px;margin:0 0 22px}
+.disclaimer{font-size:12.5px;color:#94a3b8;background:#fff;border:1px dashed #d7e0ec;border-radius:8px;padding:8px 12px;display:inline-block;margin-bottom:26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-cta .btn{padding:12px 22px;font-size:14px}
+/* phones mock */
+.phones{display:flex;justify-content:center;gap:14px;perspective:900px}
+.phone{width:168px;background:#fff;border:8px solid #1f2937;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+@media(max-width:400px){.phone{width:140px}}
+.screen{background:#f5f7fb;min-height:330px;padding:12px 10px}
+.screen .top{height:22px;border-radius:6px;background:linear-gradient(135deg,var(--brand),var(--brand2));margin-bottom:12px}
+.screen .card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:9px}
+.screen .t{font-size:9px;color:#94a3b8;margin-bottom:6px}
+.screen .row{display:flex;justify-content:space-between;font-size:9px;padding:4px 0;border-bottom:1px solid #f0f3f8}
+.screen .row b:nth-child(2){color:var(--od)}
+.screen .row b:nth-child(3){color:var(--os)}
+.screen .mini-btn{background:var(--brand);color:#fff;font-size:9px;border-radius:6px;padding:6px;text-align:center}
+
+/* sections */
+section{padding:64px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{text-align:center;margin-bottom:42px}
+.sec-head .kicker{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.sec-head h2{font-size:29px;margin:8px 0 8px}
+.sec-head p{color:var(--muted);max-width:680px;margin:0 auto;font-size:14.5px}
+
+/* product cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:800px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:#c3c9f7}
+.card .ic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px}
+.card .ic.blue{background:var(--soft);color:var(--brand)}
+.card .ic.teal{background:#e7f6f2;color:var(--brand2)}
+.card h3{font-size:20px;margin:0 0 4px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.card ul{margin:0;padding-left:18px;color:#475569;font-size:13.5px;line-height:2}
+.card .tagline{font-size:13px;color:var(--brand);background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:14px}
+
+/* 试用入口 */
+.try{display:flex;align-items:center;gap:14px;margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.try-icon{width:96px;height:96px;flex:none;border-radius:10px;background:linear-gradient(135deg,var(--soft),#e7f6f2);display:flex;align-items:center;justify-content:center;font-size:38px}
+.try-info{min-width:0}
+.try-t{font-weight:700;font-size:14.5px;margin-bottom:4px}
+.try-info p{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.try-note{font-size:11px;color:#94a3b8}
+.try-btn{display:inline-block;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;background:var(--brand2);color:#fff}
+.try-btn:hover{background:#0c5f59}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.feat{grid-template-columns:1fr}}
+.f{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.f .n{font-size:12px;color:#b6c2d4;font-weight:700}
+.f h4{margin:6px 0 6px;font-size:16px}
+.f p{margin:0;font-size:13px;color:var(--muted)}
+
+/* demo table */
+.demo{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);overflow-x:auto}
+.demo h4{margin:0 0 4px;font-size:16px}
+.demo .hint{font-size:12px;color:var(--muted);margin-bottom:16px}
+table.dt{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+.dt th,.dt td{border-bottom:1px solid #eef2f7;padding:10px 12px;text-align:left}
+.dt thead th{background:#f4f7fb;color:#475569;font-size:12px}
+.dt .od{color:var(--od);font-weight:700}
+.dt .os{color:var(--os);font-weight:700}
+.dt td.name{font-weight:600}
+.legend{font-size:12px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+
+/* values / diff */
+.values{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:800px){.values{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+.box h3{margin:0 0 14px;font-size:18px}
+.box ul{margin:0;padding-left:18px;color:#475569;font-size:13.5px;line-height:2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);color:var(--brand);border-radius:18px;padding:6px 12px;font-size:12.5px}
+
+/* code */
+pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:18px 20px;overflow-x:auto;font-size:12.5px;line-height:1.7}
+code{font-family:"SFMono-Regular",Consolas,monospace}
+
+footer{background:#0f172a;color:#94a3b8;padding:36px 0;font-size:12.5px}
+footer a{color:#c7d7f5}
+footer .disc{border-top:1px solid #1e293b;margin-top:18px;padding-top:16px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="mark">✦</span> IdeaOrigin</div>
+    <nav class="nav-links">
+      <a href="#products">两种形态</a>
+      <a href="#features">核心能力</a>
+      <a href="#capture">灵感秒录</a>
+      <a href="#graph">关联图谱</a>
+      <a href="#diff">与现有产品不同</a>
+      <a href="#start">快速开始</a>
+      <a class="btn btn-o" href="https://github.com/sybupt/IdeaOrigin" target="_blank" rel="noopener">GitHub 仓库</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">灵感首次记录与关联平台 · 开源</span>
+      <h1><span class="en">IdeaOrigin</span><br>让世界发现你的独特</h1>
+      <p class="lead">AI 能写论文、做实验、画图表，却不知道你在想什么。AI 互联的未来，我们需要的是有创意的人。</p>
+      <p class="hero-quote">你的每一个创意，都值得被记录、被发现。<br>IdeaOrigin 帮你把乍现的灵感秒录下来、盖上时间戳，并和全世界的想法相遇。</p>
+      <div class="disclaimer">灵感首次记录与展现平台，非权属认定机构；时间戳与指纹仅证明内容在某时某刻已存在，不构成想法权属证明。</div>
+      <div class="hero-cta">
+        <a class="btn btn-p" href="#products">查看微信小程序</a>
+        <a class="btn btn-o" href="http://47.237.172.104/idea/" target="_blank" rel="noopener">打开服务器演示</a>
+      </div>
+    </div>
+    <div class="phones" aria-label="产品界面示意">
+      <div class="phone"><div class="screen">
+        <div class="top"></div>
+        <div class="card"><div class="t">灵感秒录 · 一句话标题</div>
+          <div class="row"><span>语义解析</span><b>✓</b></div>
+          <div class="row"><span>学科追溯</span><b>✓</b></div>
+          <div class="row"><span>底层逻辑</span><b>✓</b></div>
+          <div class="row"><span>时间戳存证</span><b>✓</b></div>
+        </div>
+        <div class="card"><div class="t">最新灵感 · 时间指纹</div>
+          <div class="row"><span>首次记录</span><b>08:30</b></div>
+          <div class="row"><span>SHA-256</span><b>0x2f21…</b></div>
+        </div>
+        <div class="mini-btn">＋ 说出你的灵感</div>
+      </div></div>
+      <div class="phone"><div class="screen">
+        <div class="top"></div>
+        <div class="card"><div class="t">多维关联图谱 · 四种主线</div>
+          <div class="row"><span>👤 人物主线</span><b>6 人</b></div>
+          <div class="row"><span>🧬 科学知识</span><b>12 概念</b></div>
+          <div class="row"><span>🌉 底层逻辑</span><b>3 汇聚</b></div>
+        </div>
+        <div class="card"><div class="t">跨域共鸣</div>
+          <div class="row"><span>共享概念</span><b>44%</b></div>
+          <div class="row"><span>判定</span><b>同源关联</b></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<section id="products" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Choose your way</div>
+      <h2>两种使用方式，灵感随时被记录、被发现</h2>
+      <p>在手机上随手秒录、微信直接登录，让灵感在产生的一刻就被记下；在浏览器里查看广场、图谱与查重，把想法的关系看得更清楚。两端共用同一账号与同一份记录，换设备不用重新适应。</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic blue">▣</div>
+        <h3>IdeaOrigin · 微信小程序</h3>
+        <div class="sub">主要业务入口 · 微信直接登录，随手秒录</div>
+        <ul>
+          <li>微信一键登录并绑定手机号，同账号与网页端同步</li>
+          <li>说出或写下念头，结构化整理后确认发布</li>
+          <li>服务端时间戳 + SHA-256 指纹，记录首次存在时刻</li>
+          <li>广场、多维图谱、查重与灵感血缘，手机端完整可用</li>
+          <li>实名举报入口与「通知—删除」机制，数据可导出、账号可注销</li>
+        </ul>
+        <div class="tagline">适合：随时记录第一现场的念头、在手机上发现共鸣</div>
+        <div class="try">
+          <div class="try-icon">📱</div>
+          <div class="try-info">
+            <div class="try-t">微信内体验 · 小程序</div>
+            <p>开发已完成；正式对外使用需在微信公众平台提交审核。当前可在 WorkBuddy 预览面板打开应用卡体验。</p>
+            <span class="try-note">仓库 <code>miniapp/</code> 目录为完整源码，可用微信开发者工具导入预览</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ic teal">▤</div>
+        <h3>IdeaOrigin · 网页版演示</h3>
+        <div class="sub">浏览器打开即用 · 服务器已部署运行</div>
+        <ul>
+          <li>产品介绍首页、灵感广场、多维关联图谱完整呈现</li>
+          <li>秒录四步流程可视化：解析→追溯→还原→存证</li>
+          <li>查重七列横滑表：提出者、相似度、判定、时间、指纹</li>
+          <li>人物 / 科学知识 / 学科 / 底层逻辑四色连线，可叠加切换</li>
+          <li>与小程序共用云端数据，手机号验证码登录后同步</li>
+        </ul>
+        <div class="tagline">适合：查看演示数据、讲解产品、在电脑上深度浏览</div>
+        <div class="try">
+          <div class="try-icon">🌐</div>
+          <div class="try-info">
+            <div class="try-t">浏览器打开 · 立即体验</div>
+            <p>阿里云服务器已部署，打开即可看到演示数据；亦可通过 WorkBuddy 分享链接访问。</p>
+            <a class="try-btn" href="http://47.237.172.104/idea/" target="_blank" rel="noopener">打开服务器演示 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Capabilities</div>
+      <h2>记录想法的时间坐标与血缘关系</h2>
+      <p>AI 能生成答案，却不知道“谁在什么时候第一次想到什么”。IdeaOrigin 记录的不是内容本身，而是灵感的第一现场与关联路径。</p>
+    </div>
+    <div class="feat">
+      <div class="f"><div class="n">01</div><h4>灵感秒录</h4><p>说出一句话或写下一段文字，系统整理成结构化文稿，确认后发布并留下时间印记。</p></div>
+      <div class="f"><div class="n">02</div><h4>首次记录与存证</h4><p>服务端时间戳 + SHA-256 指纹，证明内容在某时某刻已存在且未被篡改。</p></div>
+      <div class="f"><div class="n">03</div><h4>查重与判定</h4><p>比对平台内已记录灵感的概念与表述，给出相似度、重复类型与首次提出时间。</p></div>
+      <div class="f"><div class="n">04</div><h4>四维关联图谱</h4><p>人物、科学知识、学科基础、底层逻辑四种主线，同批灵感换维度看就有不同答案。</p></div>
+      <div class="f"><div class="n">05</div><h4>跨域共鸣发现</h4><p>拆开表层机制、比对底层逻辑，让物理、生物、医学里同源的想法彼此相遇。</p></div>
+      <div class="f"><div class="n">06</div><h4>双端同源同步</h4><p>微信小程序与网页版统一账号、同一份云端记录，微信登录关联手机号。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="capture" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">From thought to record</div>
+      <h2>从一句直觉，到一条可追溯的记录</h2>
+      <p>秒录之后，系统按四步处理：把模糊的念头变成结构化、可检索、可关联的记录。</p>
+    </div>
+    <div class="feat">
+      <div class="f"><div class="n">1</div><h4>语义解析</h4><p>抽取核心概念与关键词，把口语化的直觉转成清晰的表达。</p></div>
+      <div class="f"><div class="n">2</div><h4>学科依赖追溯</h4><p>标注背后的数学、物理、化学、生物、医学等学科基础。</p></div>
+      <div class="f"><div class="n">3</div><h4>底层逻辑还原</h4><p>识别能量最小化、熵、自组织、网络拓扑等跨领域同源机制。</p></div>
+      <div class="f"><div class="n">4</div><h4>查重与时间戳存证</h4><p>寻找相似想法，生成记录存在时间的指纹，连成灵感血缘。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="graph">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Connected ideas</div>
+      <h2>查重与关联：让想法遇见想法</h2>
+      <p>以服务端记录的时间顺序与概念重叠为依据，给出相似度与判定；结果仅供参考，不构成新颖性检索结论。</p>
+    </div>
+    <div class="demo">
+      <h4>相似 Idea 检索（界面示意 · 演示数据）</h4>
+      <div class="hint">按共享概念与底层逻辑计算 · 时间轴与哈希仅证明内容在该时刻已存在</div>
+      <table class="dt">
+        <thead><tr><th>相似 Idea</th><th>提出者</th><th>相似度</th><th>判定</th><th>首次提出时间</th><th>存证哈希</th></tr></thead>
+        <tbody>
+          <tr><td class="name">肿瘤细胞的“能量地貌”：耐药性是不是一种相变？</td><td>Alex Chen（虚拟）</td><td class="od">27%</td><td>底层逻辑同源 · 跨域汇聚</td><td>2026/11/21 14:35</td><td>0xf1147b…</td></tr>
+          <tr><td class="name">蚁群自组织路由：没有中心调度也能收敛吗</td><td>Priya Nair（虚拟）</td><td class="od">26%</td><td>话题相关 · 非重复</td><td>2026/11/23 11:20</td><td>0x26c069…</td></tr>
+          <tr><td class="name">黑洞熵的界，能不能给图像压缩定一个极限？</td><td>佐藤遥（虚拟）</td><td class="os">17%</td><td>新颖 · 概念不重叠</td><td>2026/11/22 07:48</td><td>0xdfd23e…</td></tr>
+        </tbody>
+      </table>
+      <div class="legend"><i style="background:var(--od)"></i>高度相关 <span style="margin-left:10px"></span><i style="background:var(--os)"></i>低相关 / 新颖 · 查重仅比对平台内已记录灵感，未命中不代表首创；涉及知识产权或论文发表请自行检索 arXiv、专利库等并进一步求证。</div>
+    </div>
+  </div>
+</section>
+
+<section id="diff" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Why it matters</div>
+      <h2>不做别人做过、AI 能做的</h2>
+      <p>已有工具解决了论文存证、产品共创、问题众包与个人知识管理；IdeaOrigin 补上的是“灵感级”的首次记录与跨域关联。</p>
+    </div>
+    <div class="values">
+      <div class="box">
+        <h3>现有工具做了什么</h3>
+        <ul>
+          <li>预印本平台（arXiv / ChinaXiv）：完整论文的时间戳存证</li>
+          <li>众包创新（InnoCentive / LEGO Ideas）：已定义问题的求解与投票</li>
+          <li>AI 灵感生成器：批量产出点子</li>
+          <li>个人知识库（Logseq / IdeaGraph）：单人双向链接与语义图谱</li>
+          <li>可信时间戳（TSA）：通用法律级存证工具</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>IdeaOrigin 补上什么</h3>
+        <ul>
+          <li><b>灵感级</b>存证：一句话也能留下首次记录时间</li>
+          <li><b>跨领域</b>底层关联：物理 ↔ 生物 ↔ 医学同源发现</li>
+          <li><b>多用户</b>实时广场：全球共同记录与共鸣</li>
+          <li><b>想法相遇</b>：让灵感彼此碰撞、形成群智</li>
+          <li>人脑想法的第一现场：秒录 → 解析 → 追溯 → 存证</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap values">
+    <div class="box">
+      <h3>隐私与合规</h3>
+      <ul>
+        <li>服务端时间戳与 SHA-256 指纹仅证明内容存在，不构成权属证明</li>
+        <li>查重仅供参考，不构成新颖性检索结论</li>
+        <li>微信登录关联手机号，双端同一账号、数据按用户隔离</li>
+        <li>实名举报 + 证据材料 + 通知—删除机制，处理时限 30 个工作日</li>
+        <li>用户协议、隐私政策、关于页三件套齐备，数据可导出、账号可注销</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>技术栈</h3>
+      <div class="chips">
+        <span class="chip">原生 JavaScript</span><span class="chip">HTML / CSS</span>
+        <span class="chip">Node.js / Express</span><span class="chip">SQLite</span>
+        <span class="chip">SVG 关联图谱</span><span class="chip">SHA-256 指纹</span>
+        <span class="chip">微信小程序 WXML/WXSS</span><span class="chip">WorkBuddy Cloud</span>
+        <span class="chip">PostgreSQL / RLS</span>
+      </div>
+      <h3 style="margin-top:20px">目录结构</h3>
+      <ul>
+        <li><code>web/</code> 网页版主站与 Node/Express/SQLite 服务端</li>
+        <li><code>miniapp/</code> 原生微信小程序源码</li>
+        <li><code>web-sync/</code> 双端云同步演示页</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Get started</div>
+      <h2>快速开始</h2>
+      <p>仓库内已包含完整源码。网页版可访问已部署的服务器演示，或在本地启动；小程序用微信开发者工具导入即可预览。</p>
+    </div>
+    <div class="values">
+      <div class="box">
+        <h3>网页版 · 已部署 / 本地运行</h3>
+        <pre><code>在线演示：
+http://47.237.172.104/idea/
+
+本地运行：
+cd web/server
+npm install
+node server.js
+# 浏览器打开 http://localhost:3100</code></pre>
+        <p class="hint">生产环境用 nginx 将 <code>/idea/</code> 反向代理到 3100 端口；配置样例见 <code>web/deploy/geo.conf</code>。</p>
+      </div>
+      <div class="box">
+        <h3>微信小程序 · 导入预览</h3>
+        <pre><code>用微信开发者工具
+导入目录：miniapp/
+填写自己的 AppID
+菜单 → 工具 → 构建 npm
+编译预览 / 真机调试</code></pre>
+        <p class="hint">正式对外使用前，需在微信公众平台提交类目与备案、配置服务器域名，并在后台填写用户隐私保护指引。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>IdeaOrigin · <a href="https://github.com/sybupt/IdeaOrigin" target="_blank" rel="noopener">github.com/sybupt/IdeaOrigin</a></div>
+    <div class="disc">IdeaOrigin 是灵感的展现与首次记录平台，非权属认定机构。时间戳与指纹仅证明内容在某时某刻已存在且未被篡改，不构成想法权属证明或公证结论；查重仅比对平台内已记录灵感，结果仅供参考，不构成新颖性检索结论。涉及知识产权、论文发表或优先权主张，请自行检索 arXiv、专利库等并进一步求证。</div>
+  </div>
+</footer>
+</body>
+</html>
