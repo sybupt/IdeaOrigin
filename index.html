@@ -124,6 +124,14 @@ code{font-family:"SFMono-Regular",Consolas,monospace}
 footer{background:#0f172a;color:#94a3b8;padding:36px 0;font-size:12.5px}
 footer a{color:#c7d7f5}
 footer .disc{border-top:1px solid #1e293b;margin-top:18px;padding-top:16px;color:#64748b}
+
+/* 一图看懂 */
+.onepager{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.onepager .wrap{max-width:920px}
+.onepager-figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.onepager-figure img{display:block;width:100%;height:auto}
+.onepager figcaption{padding:14px 20px;font-size:13px;color:var(--muted);background:#fafcff;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.onepager figcaption a{font-weight:600}
 </style>
 </head>
 <body>
@@ -131,6 +139,7 @@ footer .disc{border-top:1px solid #1e293b;margin-top:18px;padding-top:16px;color
   <div class="wrap nav">
     <div class="logo"><span class="mark">✦</span> IdeaOrigin</div>
     <nav class="nav-links">
+      <a href="#onepager">一图看懂</a>
       <a href="#products">两种形态</a>
       <a href="#features">核心能力</a>
       <a href="#capture">灵感秒录</a>
@@ -185,6 +194,23 @@ footer .disc{border-top:1px solid #1e293b;margin-top:18px;padding-top:16px;color
     </div>
   </div>
 </div>
+
+<section id="onepager" class="onepager">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">One picture, the whole story</div>
+      <h2>一张图看懂 IdeaOrigin</h2>
+      <p>从一个问题出发，到保护人的原创、让想法与方法相遇，再到公益定位与商用价值——把整套推广演示凝练成一张长图。</p>
+    </div>
+    <figure class="onepager-figure">
+      <img src="assets/ideaorigin-onepager.png" alt="IdeaOrigin 一图看懂：从人主导 AI 的提问，到保护原创、多维关联、群智落地、公益定位与撬动地球的支点" loading="lazy">
+      <figcaption>
+        <span>IdeaOrigin · 灵感首次记录与关联平台 · 一图看懂</span>
+        <a href="assets/ideaorigin-onepager.png" target="_blank" rel="noopener">查看大图 ↗</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
 <section id="products" class="alt">
   <div class="wrap">
