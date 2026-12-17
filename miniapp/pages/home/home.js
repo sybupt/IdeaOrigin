@@ -1,14 +1,23 @@
 /* 首页：产品介绍 + 平台概览 */
 const { getSession } = require('../../utils/store');
+const { recordVisit, readVisit } = require('../../utils/visits');
 
 Page({
   data: {
-    stats: { ideas: 0, people: 0, links: 0 }
+    stats: { ideas: 0, people: 0, links: 0 },
+    visits: 0
   },
 
   onShow(){
     this.refreshSession();
     this.loadStats();
+    this.loadVisits();
+  },
+
+  async loadVisits(){
+    let v = await recordVisit();
+    if(v === null) v = await readVisit();
+    if(v !== null) this.setData({ visits: v });
   },
 
   async refreshSession(){
