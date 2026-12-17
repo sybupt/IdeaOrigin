@@ -79,6 +79,9 @@
       <div id="ideaList"><div class="empty">加载中…</div></div>
     </div>
   </div>
+  <div id="io-visit-badge" style="text-align:center;color:#94a3b8;font-size:12px;padding:10px 0 4px">
+    👀 本站已被访问 <b id="io-visit-count" style="color:#4f46e5">—</b> 次
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
@@ -278,10 +281,7 @@
   restore();
 })();
 </script>
-<!-- IdeaOrigin 访问量统计 · Abacus 免费计数服务（namespace/key 两段式） -->
-<div id="io-visit-badge" style="position:fixed;left:16px;bottom:16px;z-index:9999;font:12px/1.4 -apple-system,'PingFang SC',sans-serif;color:#64748b;background:rgba(255,255,255,.92);border:1px solid #e3e9f2;border-radius:999px;padding:6px 12px;box-shadow:0 4px 16px rgba(15,23,42,.08)">
-  👀 本站已被访问 <b id="io-visit-count" style="color:#4f46e5">—</b> 次
-</div>
+<!-- IdeaOrigin 访问量统计 · Abacus 免费计数服务（namespace/key 两段式）· 显示在页面底部 -->
 <script>
 (function(){
   var ns='ideaorigin', key='site-websync';
