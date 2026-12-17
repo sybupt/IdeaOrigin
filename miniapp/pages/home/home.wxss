@@ -16,7 +16,7 @@
 .stat:last-child { border-right: none; }
 .stat-num { font-size: 44rpx; font-weight: 800; color: #4f46e5; line-height: 1.1; }
 .stat-label { font-size: 20rpx; color: #94a3b8; margin-top: 8rpx; }
-.visit-badge { text-align: center; font-size: 22rpx; color: #94a3b8; margin: -16rpx 0 26rpx; }
+.visit-badge { text-align: center; font-size: 22rpx; color: #94a3b8; margin: 16rpx 0 8rpx; }
 
 .section-head { margin: 8rpx 0 20rpx; }
 .sh-title { font-size: 30rpx; font-weight: 700; color: #1e293b; }
