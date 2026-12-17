@@ -278,5 +278,20 @@
   restore();
 })();
 </script>
+<!-- IdeaOrigin 访问量统计 · Abacus 免费计数服务（namespace/key 两段式） -->
+<div id="io-visit-badge" style="position:fixed;left:16px;bottom:16px;z-index:9999;font:12px/1.4 -apple-system,'PingFang SC',sans-serif;color:#64748b;background:rgba(255,255,255,.92);border:1px solid #e3e9f2;border-radius:999px;padding:6px 12px;box-shadow:0 4px 16px rgba(15,23,42,.08)">
+  👀 本站已被访问 <b id="io-visit-count" style="color:#4f46e5">—</b> 次
+</div>
+<script>
+(function(){
+  var ns='ideaorigin', key='site-websync';
+  try{
+    fetch('https://abacus.jasoncameron.dev/hit/'+ns+'/'+key,{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():Promise.reject(new Error('http '+r.status));})
+      .then(function(j){ var el=document.getElementById('io-visit-count'); if(el&&typeof j.value==='number') el.textContent=j.value.toLocaleString('zh-CN'); })
+      .catch(function(){ var b=document.getElementById('io-visit-badge'); if(b) b.style.display='none'; });
+  }catch(e){ var b=document.getElementById('io-visit-badge'); if(b) b.style.display='none'; }
+})();
+</script>
 </body>
 </html>
