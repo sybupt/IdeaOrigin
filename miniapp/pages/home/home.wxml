@@ -18,7 +18,6 @@
     <view class="stat"><view class="stat-num">{{stats.people}}</view><view class="stat-label">探索者</view></view>
     <view class="stat"><view class="stat-num">{{stats.links}}</view><view class="stat-label">跨域关联</view></view>
   </view>
-  <view class="visit-badge">👀 小程序已被访问 {{visits}} 次</view>
 
   <!-- 三大理念 -->
   <view class="section-head"><text class="sh-title">三件别人没做的事</text></view>
@@ -79,4 +78,5 @@
     <text class="dot">·</text>
     <text data-doc="about" bindtap="openLegal">关于</text>
   </view>
+  <view class="visit-badge">👀 小程序已被访问 {{visits}} 次</view>
 </view>
