@@ -427,5 +427,20 @@ node server.js
     <div class="disc">欢迎参考、借鉴与二次开发本工作；请在论文、报告、代码、产品说明与 AI 生成内容中注明 IdeaOrigin 来源，模板见 <a href="https://github.com/sybupt/IdeaOrigin#九引用与署名参考借鉴请注明" target="_blank" rel="noopener">README「引用与署名」</a>。IdeaOrigin 是灵感的展现与首次记录平台，非权属认定机构。时间戳与指纹仅证明内容在某时某刻已存在且未被篡改，不构成想法权属证明或公证结论；查重仅比对平台内已记录灵感，结果仅供参考，不构成新颖性检索结论。涉及知识产权、论文发表或优先权主张，请自行检索 arXiv、专利库等并进一步求证。</div>
   </div>
 </footer>
+<!-- IdeaOrigin 访问量统计 · Abacus 免费计数服务（namespace/key 两段式） -->
+<div id="io-visit-badge" style="position:fixed;left:16px;bottom:16px;z-index:9999;font:12px/1.4 -apple-system,'PingFang SC',sans-serif;color:#64748b;background:rgba(255,255,255,.92);border:1px solid #e3e9f2;border-radius:999px;padding:6px 12px;box-shadow:0 4px 16px rgba(15,23,42,.08)">
+  👀 本站已被访问 <b id="io-visit-count" style="color:#4f46e5">—</b> 次
+</div>
+<script>
+(function(){
+  var ns='ideaorigin', key='site-githubpages';
+  try{
+    fetch('https://abacus.jasoncameron.dev/hit/'+ns+'/'+key,{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():Promise.reject(new Error('http '+r.status));})
+      .then(function(j){ var el=document.getElementById('io-visit-count'); if(el&&typeof j.value==='number') el.textContent=j.value.toLocaleString('zh-CN'); })
+      .catch(function(){ var b=document.getElementById('io-visit-badge'); if(b) b.style.display='none'; });
+  }catch(e){ var b=document.getElementById('io-visit-badge'); if(b) b.style.display='none'; }
+})();
+</script>
 </body>
 </html>
