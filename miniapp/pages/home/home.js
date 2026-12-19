@@ -14,17 +14,13 @@ Page({
     this.loadVisits();
   },
 
-  // 访问量只读取展示，不在首页上报（上报已在 app.js onLaunch 完成）
+  // 访问量只读取展示，不在首页上报（上报已在 app.js onShow 完成）
   async loadVisits(){
     const app = getApp();
-    let v = app.globalData.visits;
-    if(v){
-      this.setData({ visits: v });
-      return;
-    }
-    // 启动上报尚未完成时，等待其结果，避免显示少 1
+    // 每次进入前台 App onShow 都会重新上报，等待本次结果以显示最新累计数
+    let v = null;
     if(app.globalData.visitsReady) v = await app.globalData.visitsReady;
-    if(!v) v = await readVisit();
+    if(v == null) v = app.globalData.visits || await readVisit();
     if(v != null){
       app.globalData.visits = v;
       this.setData({ visits: v });
