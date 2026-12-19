@@ -10,8 +10,9 @@ App({
         visitsReady: null
     },
 
-    // 访问量：每次冷启动上报一次（onLaunch 只执行一次，tab 切换不会重复计数）
-    onLaunch(){
+    // 访问量：每次从微信进入小程序前台上报一次（用一次记一次）
+    // App onShow 在冷启动与后台切回时都会触发；小程序内部切 tab、开子页不触发，不会重复计数
+    onShow(){
         const { recordVisit } = require('./utils/visits');
         this.globalData.visitsReady = Promise.resolve(recordVisit()).then(v => {
             if (v != null) this.globalData.visits = v;
