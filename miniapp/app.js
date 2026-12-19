@@ -5,7 +5,18 @@ App({
         session: null,
         uid: '',
         userName: '',
-        branchContext: null
+        branchContext: null,
+        visits: 0,
+        visitsReady: null
+    },
+
+    // 访问量：每次冷启动上报一次（onLaunch 只执行一次，tab 切换不会重复计数）
+    onLaunch(){
+        const { recordVisit } = require('./utils/visits');
+        this.globalData.visitsReady = Promise.resolve(recordVisit()).then(v => {
+            if (v != null) this.globalData.visits = v;
+            return v;
+        }).catch(() => null);
     },
 
     // 详情页 → 秒录页 传递"基于某条灵感创建分支"的上下文（tabBar 跳转不能带 query）
