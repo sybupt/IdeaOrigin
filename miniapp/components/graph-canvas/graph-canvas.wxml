@@ -1,0 +1,10 @@
+<canvas
+  type="2d"
+  id="ioGraph"
+  class="graph-stage"
+  disable-scroll="true"
+  bindtouchstart="onTouchStart"
+  bindtouchmove="onTouchMove"
+  bindtouchend="onTouchEnd"
+  bindtouchcancel="onTouchEnd"
+></canvas>

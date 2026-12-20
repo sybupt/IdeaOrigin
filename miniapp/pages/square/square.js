@@ -1,5 +1,5 @@
 /* 灵感广场：登录门禁 + 列表 + 搜索筛选 + 共鸣 + 收藏 */
-const { getSession, listIdeas, resonate, unresonate, myResonanceIds, allResonanceCounts,
+const { getSession, listPublicIdeas, resonate, unresonate, myResonanceIds, allResonanceCounts,
   favorite, unfavorite, myFavoriteIds, allFavoriteCounts } = require('../../utils/store');
 
 const PALETTE = ['#4f46e5','#0891b2','#059669','#d97706','#7c3aed','#e11d48'];
@@ -30,7 +30,7 @@ Page({
   async loadIdeas(){
     this.setData({ loading: true });
     const uid = getApp().globalData.uid;
-    const res = await listIdeas(uid);
+    const res = await listPublicIdeas(uid);
     if(res.error){ this.setData({ loading: false }); wx.showToast({ title:'加载失败，请重试', icon:'none' }); return; }
     const ideas = (res.data||[]).map((i,idx)=>{
       i.avatar = (i.ownerName||'匿').slice(0,1);

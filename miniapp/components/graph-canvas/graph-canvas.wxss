@@ -1,0 +1,8 @@
+.graph-stage {
+  display: block;
+  width: 100%;
+  height: 560rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  border: 2rpx solid #e8ecf3;
+}

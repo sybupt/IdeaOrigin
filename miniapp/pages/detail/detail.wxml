@@ -15,9 +15,14 @@
         <text wx:if="{{idea._mine}}" class="badge indigo">我的</text>
         <text wx:if="{{idea.isDemo}}" class="badge amber">演示</text>
       </view>
-      <view class="row" style="gap:12rpx;margin-bottom:14rpx">
+      <view class="row" style="gap:12rpx;margin-bottom:14rpx;flex-wrap:wrap">
         <text class="badge {{idea.relationCls}}">{{idea.relationLabel}}</text>
+        <text class="badge {{idea.isPrivate ? 'violet' : 'green'}}">{{idea.visBadge}}</text>
+        <text wx:if="{{idea.projectTag}}" class="badge gray">{{idea.projectTag}}</text>
         <text wx:if="{{idea.branchName}}" class="tiny muted">{{idea.branchName}}</text>
+      </view>
+      <view wx:if="{{idea.isHandshakeUnlocked}}" class="notice info" style="margin-bottom:14rpx">
+        🤝 已通过握手协议解锁查看（仅供学术交流，请勿未经授权传播）
       </view>
       <view class="detail-title">{{idea.title}}</view>
       <view class="detail-content">{{idea.content}}</view>

@@ -11,6 +11,11 @@ const RELATION_OPTIONS = [
   { value:'fork', label:'平行分支', desc:'换一个方向并行探索' }
 ];
 
+const PROJECT_TAG_OPTIONS = ['毕业设计', '课程探索', '竞赛项目', '日常闪念'];
+
+const DISC_OPTIONS = ['数学','物理','化学','生物','医学','计算机/AI','材料','社会科学',
+  '电子/自动化','机械/制造','设计/艺术','经管/金融'];
+
 function nowUTC(){
   const d = new Date();
   const pad = n => (n<10?'0':'')+n;
@@ -21,7 +26,7 @@ Page({
   data: {
     authState: 'checking',
     rawText: '',
-    discOptions: ['数学','物理','化学','生物','医学','计算机/AI','材料','社会科学'],
+    discOptions: DISC_OPTIONS,
     selectedDisc: [],
     recording: false, voicePath: '', voiceName: '',
     step: 0,
@@ -42,7 +47,13 @@ Page({
     // 分支延续上下文
     isBranch: false, parent: null,
     relation: 'continuation', relationOptions: RELATION_OPTIONS,
-    branchName: '', branchNote: ''
+    branchName: '', branchNote: '',
+    // 可见性 / 课题 / 启发来源
+    visibility: 'public',
+    skeletonDiscoverable: true,
+    projectTag: '',
+    projectTagOptions: PROJECT_TAG_OPTIONS,
+    inspiredBy: null
   },
 
   async onShow(){
@@ -51,6 +62,7 @@ Page({
     if(!session){ this.setData({ authState: 'signed-out' }); return; }
     this.setData({ authState: 'signed-in', proofTime: nowUTC() });
     this.applyBranchContext();
+    this.applyInspireContext();
   },
 
   onSignedIn(){ getApp().resetSession(); this.onShow(); },
@@ -63,12 +75,36 @@ Page({
       isBranch: true, parent: ctx,
       rawText: ctx.content || '', selectedDisc: ctx.manualDisc || [],
       relation: 'continuation', branchName: '', branchNote: '',
+      // 分支继承：上游为私有则默认私有，用户仍可手动切换为公开
+      visibility: ctx.visibility === 'private' ? 'private' : 'public',
+      skeletonDiscoverable: true, projectTag: ctx.projectTag || '',
       step: 0, title: '', tpl: { core:'', background:'', verify:'' },
       pipeState: ['idle','idle','idle','idle'],
       analysis: { concepts:[], disciplines:[], dependencies:[], logic:[], summary:'' },
       related: [], proofHash: '', voicePath: '', voiceName: ''
     });
   },
+
+  // 图谱边界 / 桥梁 → 受启发创作上下文（一次性消费）
+  applyInspireContext(){
+    const ctx = getApp().consumeInspireContext();
+    if(!ctx || !ctx.id) return;
+    this.setData({ inspiredBy: { id: ctx.id, title: ctx.title || '图谱节点', isSkeleton: !!ctx.isSkeleton } });
+  },
+
+  // 可见性 / 骨架发现 / 课题标签
+  setVisibility(e){
+    const v = e.currentTarget.dataset.v;
+    this.setData({ visibility: v === 'private' ? 'private' : 'public' });
+  },
+  toggleSkeleton(e){
+    this.setData({ skeletonDiscoverable: !!e.detail.value });
+  },
+  setProjectTag(e){
+    const tag = e.currentTarget.dataset.tag;
+    this.setData({ projectTag: this.data.projectTag === tag ? '' : tag });
+  },
+  clearInspiredBy(){ this.setData({ inspiredBy: null }); },
 
   setRelation(e){ this.setData({ relation: e.currentTarget.dataset.r }); },
   onBranchName(e){ this.setData({ branchName: e.detail.value }); },
@@ -151,9 +187,11 @@ Page({
     wx.showLoading({ title:'解析中…' });
     const fullText = this.data.tpl.core + '。' + this.data.tpl.background + '。' + this.data.tpl.verify;
     const ana = analysis.analyzeText(fullText, this.data.selectedDisc);
-    // 查重：拉取全部灵感（公开读）
-    const res = await listIdeas(getApp().globalData.uid);
-    const all = res.error ? [] : (res.data||[]);
+    // 查重池 = 公开库 + 本人私有库（排除握手解锁的他人私有记录）
+    const uid = getApp().globalData.uid;
+    const res = await listIdeas(uid);
+    const all = (res.error ? [] : (res.data||[]))
+      .filter(i => i.visibility !== 'private' || i.ownerId === uid);
     const draft = {
       id: -1,
       title: this.data.title,
@@ -166,17 +204,26 @@ Page({
       o: r.o,
       pct: Math.round(r.score*100),
       type: r.type,
-      sharedText: (r.shared||[]).join('、')
+      sharedText: (r.shared||[]).join('、'),
+      minePrivate: !!(r.o.visibility === 'private' && r.o._mine)
     }));
-    const proofHash = analysis.makeHash({ title: draft.title, content: fullText, createdAt: new Date().toISOString(), ownerName: getApp().globalData.userName });
+    const proofClientTime = new Date().toISOString();
+    const proofHash = analysis.makeHash({ title: draft.title, content: fullText, createdAt: proofClientTime, ownerName: getApp().globalData.userName });
     wx.hideLoading();
+    this._proofClientTime = proofClientTime;
     this.setData({ analysis: ana, related, proofHash, proofTime: nowUTC(), step: 2 });
   },
 
   confirmPublishModal(){
-    const tip = this.data.isBranch
+    let tip = this.data.isBranch
       ? '发布后将生成一条独立存证，与原记录建立血缘关联，原记录保持不变。发布后不可修改或删除，后续更正请继续创建分支。确认发布？'
       : '发布后生成首次记录存证，内容不可修改、不可删除；如有更正可基于本条创建分支。发布前你仍可返回编辑。确认发布？';
+    if(this.data.isBranch && this.data.parent && this.data.parent.visibility === 'private' && this.data.visibility === 'public'){
+      tip = '上游原记录仍保持私有，仅本次分支内容对外公开。' + tip;
+    }
+    if(this.data.visibility === 'private'){
+      tip = '本条将作为【私有记录】保存，仅你本人可见。' + tip;
+    }
     return new Promise(resolve=>{
       wx.showModal({
         title: '确认发布', content: tip, confirmText: '确认发布', cancelText: '再想想',
@@ -198,12 +245,16 @@ Page({
       manualDisc: this.data.selectedDisc,
       analysis: this.data.analysis,
       hash: this.data.proofHash,
-      clientTime: new Date().toISOString(),
+      clientTime: this._proofClientTime || new Date().toISOString(),
       ownerName: getApp().globalData.userName || null,
       parentId: this.data.isBranch ? this.data.parent.id : null,
       relation: this.data.isBranch ? this.data.relation : 'root',
       branchName: this.data.isBranch ? this.data.branchName : null,
-      branchNote: this.data.isBranch ? this.data.branchNote : null
+      branchNote: this.data.isBranch ? this.data.branchNote : null,
+      visibility: this.data.visibility,
+      skeletonDiscoverable: this.data.visibility === 'private' ? !!this.data.skeletonDiscoverable : false,
+      projectTag: this.data.projectTag || '',
+      inspiredById: this.data.inspiredBy ? this.data.inspiredBy.id : null
     };
     const res = await createIdea(payload);
     this.setData({ publishing: false });
@@ -214,7 +265,8 @@ Page({
       rawText:'', selectedDisc:[], voicePath:'', voiceName:'',
       tpl:{core:'',background:'',verify:''}, step:0, related:[],
       pipeState:['idle','idle','idle','idle'],
-      isBranch:false, parent:null, relation:'continuation', branchName:'', branchNote:''
+      isBranch:false, parent:null, relation:'continuation', branchName:'', branchNote:'',
+      visibility:'public', skeletonDiscoverable:true, projectTag:'', inspiredBy:null
     });
     setTimeout(()=>{ wx.switchTab({ url:'/pages/mine/mine' }); }, 900);
   }

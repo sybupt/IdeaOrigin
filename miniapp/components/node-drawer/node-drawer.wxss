@@ -1,0 +1,67 @@
+.nd-mask {
+  position: fixed; left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(15,23,42,0.42); z-index: 50;
+  display: flex; align-items: flex-end;
+}
+.nd-sheet {
+  width: 100%; max-height: 82vh; overflow-y: auto;
+  background: #ffffff; border-radius: 28rpx 28rpx 0 0;
+  padding: 28rpx 28rpx 40rpx;
+  box-sizing: border-box;
+}
+.nd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16rpx; }
+.nd-title { flex: 1; font-size: 32rpx; font-weight: 800; color: #1e293b; line-height: 1.4; }
+.nd-close {
+  width: 56rpx; height: 56rpx; line-height: 52rpx; text-align: center;
+  font-size: 44rpx; color: #94a3b8; flex-shrink: 0;
+}
+.nd-badges { display: flex; flex-wrap: wrap; gap: 12rpx; margin: 12rpx 0 16rpx; }
+.nd-reason {
+  background: #fffbeb; color: #92400e; border: 2rpx solid #fde68a;
+  border-radius: 14rpx; padding: 14rpx 18rpx; font-size: 24rpx; line-height: 1.5;
+}
+.nd-skeleton-tip {
+  background: #f5f3ff; color: #5b21b6; border: 2rpx solid #ddd6fe;
+  border-radius: 14rpx; padding: 14rpx 18rpx; font-size: 23rpx; line-height: 1.5;
+}
+.nd-block { margin-top: 18rpx; }
+.nd-k { font-size: 23rpx; font-weight: 600; color: #64748b; margin-bottom: 10rpx; }
+.nd-picker {
+  display: flex; align-items: center; padding: 18rpx 20rpx;
+  background: #f8fafc; border: 2rpx solid #e8ecf3; border-radius: 14rpx;
+  font-size: 25rpx; color: #1e293b;
+}
+.nd-textarea {
+  width: 100%; padding: 16rpx 18rpx; background: #f8fafc;
+  border: 2rpx solid #e8ecf3; border-radius: 14rpx; font-size: 25rpx; color: #1e293b;
+  line-height: 1.6; box-sizing: border-box; min-height: 96rpx;
+}
+.nd-actions { display: flex; gap: 16rpx; margin-top: 24rpx; }
+.nd-actions .btn { flex: 1; }
+
+/* 复用全局 tag / logic-node 样式（组件内不继承页面样式，这里本地补齐） */
+.tag {
+  display: inline-block; padding: 6rpx 16rpx; margin: 0 12rpx 12rpx 0;
+  border-radius: 999rpx; font-size: 21rpx; background: #f1f5f9; color: #64748b;
+}
+.tag.cyan { background: #ecfeff; color: #0891b2; }
+.tag.indigo { background: #eef2ff; color: #4f46e5; }
+.logic-node {
+  display: inline-block; padding: 8rpx 18rpx; background: #fff7ed; color: #c2410c;
+  border-radius: 12rpx; font-size: 22rpx; margin: 0 8rpx 8rpx 0;
+}
+.wrap { display: flex; flex-wrap: wrap; }
+.grow { flex: 1; }
+.badge { display: inline-block; padding: 4rpx 16rpx; border-radius: 999rpx; font-size: 20rpx; font-weight: 600; }
+.badge.indigo { background: #eef2ff; color: #4f46e5; }
+.badge.violet { background: #f5f3ff; color: #7c3aed; }
+.badge.cyan { background: #ecfeff; color: #0891b2; }
+.badge.amber { background: #fffbeb; color: #d97706; }
+.badge.gray { background: #f1f5f9; color: #64748b; }
+.notice { border-radius: 16rpx; padding: 16rpx 20rpx; font-size: 22rpx; line-height: 1.5; background: #fffbeb; color: #92400e; border: 2rpx solid #fde68a; }
+.notice.info { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+.btn { display: flex; align-items: center; justify-content: center; height: 80rpx; padding: 0 28rpx; border-radius: 18rpx; font-size: 27rpx; font-weight: 600; background: #eef1f7; color: #1e293b; }
+.btn.primary { background: #4f46e5; color: #fff; }
+.btn.ghost { background: transparent; color: #4f46e5; border: 2rpx solid #4f46e5; }
+.btn.block { width: 100%; }
+.btn.grow { flex: 1; }

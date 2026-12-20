@@ -17,8 +17,8 @@ Page({
   },
 
   async loadStats(){
-    const { listIdeas } = require('../../utils/store');
-    const res = await listIdeas(getApp().globalData.uid);
+    const { listPublicIdeas } = require('../../utils/store');
+    const res = await listPublicIdeas(getApp().globalData.uid);
     if(res.error || !res.data) return;
     const ideas = res.data;
     const people = new Set(ideas.map(i=>i.ownerId)).size;

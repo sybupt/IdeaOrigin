@@ -25,6 +25,7 @@
       <view class="menu-row" bindtap="goCapture"><text class="mi">✍️</text><text class="grow">灵感秒录</text><text class="arrow">›</text></view>
       <view class="menu-row" bindtap="goGraph"><text class="mi">🕸️</text><text class="grow">多维关联图谱</text><text class="arrow">›</text></view>
       <view class="menu-row" data-tab="favorites" bindtap="switchTab"><text class="mi">⭐</text><text class="grow">我的收藏</text><text class="badge amber" wx:if="{{favCount}}">{{favCount}}</text><text class="arrow">›</text></view>
+      <view class="menu-row" data-tab="handshakes" bindtap="switchTab"><text class="mi">🤝</text><text class="grow">握手解锁请求</text><text class="badge amber" wx:if="{{incomingPending}}">{{incomingPending}}</text><text class="arrow">›</text></view>
       <view class="menu-row" data-doc="about" bindtap="openLegal"><text class="mi">ℹ️</text><text class="grow">关于 IdeaOrigin</text><text class="arrow">›</text></view>
       <view class="menu-row" data-doc="agreement" bindtap="openLegal"><text class="mi">📄</text><text class="grow">用户协议</text><text class="arrow">›</text></view>
       <view class="menu-row" data-doc="privacy" bindtap="openLegal"><text class="mi">🔒</text><text class="grow">隐私政策</text><text class="arrow">›</text></view>
@@ -36,6 +37,7 @@
     <view class="mine-tabs">
       <view class="mine-tab {{tab === 'mine' ? 'on' : ''}}" data-tab="mine" bindtap="switchTab">我的灵感</view>
       <view class="mine-tab {{tab === 'favorites' ? 'on' : ''}}" data-tab="favorites" bindtap="switchTab">我的收藏</view>
+      <view class="mine-tab {{tab === 'handshakes' ? 'on' : ''}}" data-tab="handshakes" bindtap="switchTab">握手请求{{incomingPending ? ' (' + incomingPending + ')' : ''}}</view>
     </view>
 
     <!-- 我的收藏 -->
@@ -67,21 +69,63 @@
       </view>
     </block>
 
+    <!-- 握手解锁请求 -->
+    <block wx:elif="{{tab === 'handshakes'}}">
+      <view class="notice" style="margin-bottom:18rpx">握手是「骨架盲盒」的双向解锁协议：对方发现你的私有概念骨架与 ta 契合时会发起握手，经你同意后双方可互看详情。同意后请仅用于学术交流，勿未经授权传播。</view>
+      <view wx:if="{{loading}}" class="loading">加载中…</view>
+      <view wx:elif="{{handshakes.length === 0}}" class="empty">
+        <view class="ico">🤝</view>
+        <view>暂无握手请求</view>
+        <view class="tiny" style="margin-top:12rpx">在图谱迷雾边界点击「骨架盲盒」可发起握手</view>
+      </view>
+      <view wx:else class="my-list">
+        <view wx:for="{{handshakes}}" wx:key="id" class="my-card">
+          <view class="row-between">
+            <view class="my-title">{{item.incoming ? '收到握手申请' : '我发起的握手'}}</view>
+            <text class="badge {{item.status === 'accepted' ? 'green' : (item.status === 'pending' ? 'amber' : 'gray')}}">{{item.statusText}}</text>
+          </view>
+          <view class="tiny faint" style="margin-top:6rpx">{{item.timeText}}</view>
+          <view class="hs-line">目标骨架：{{item.targetTitle}}</view>
+          <view wx:if="{{item.reqTitle}}" class="hs-line">{{item.incoming ? '对方附带笔记：' : '我附带的笔记：'}}{{item.reqTitle}}</view>
+          <view wx:if="{{item.message}}" class="hs-msg">附言：{{item.message}}</view>
+          <view wx:if="{{item.canRespond}}" class="fav-actions">
+            <view class="btn sm primary" data-id="{{item.id}}" data-status="accept" bindtap="onRespondHandshake">同意互看</view>
+            <view class="btn sm ghost" data-id="{{item.id}}" data-status="reject" bindtap="onRespondHandshake">拒绝</view>
+          </view>
+          <view wx:if="{{item.canRevoke}}" class="fav-actions">
+            <view class="btn sm ghost" data-id="{{item.id}}" bindtap="onRevokeHandshake">撤销申请</view>
+          </view>
+          <view wx:if="{{item.unlockedId}}" class="fav-actions">
+            <view class="btn sm ghost" data-id="{{item.unlockedId}}" bindtap="openDetail">查看解锁笔记</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
     <!-- 我的灵感 -->
     <block wx:else>
     <view class="section-head"><text class="sh-title">我的灵感记录</text></view>
     <view class="notice" style="margin-bottom:18rpx">发布后不可修改或删除；发现有误或想继续推进，可在详情页创建分支延续。查重结果仅供参考，涉及知识产权或学术论文请另行求证。</view>
+    <view class="vis-filter">
+      <view class="vf-chip {{visibilityFilter === 'all' ? 'on' : ''}}" data-f="all" bindtap="onVisFilter">全部</view>
+      <view class="vf-chip {{visibilityFilter === 'public' ? 'on' : ''}}" data-f="public" bindtap="onVisFilter">🌍 公开</view>
+      <view class="vf-chip {{visibilityFilter === 'private' ? 'on' : ''}}" data-f="private" bindtap="onVisFilter">🔒 私有</view>
+    </view>
     <view wx:if="{{loading}}" class="loading">加载中…</view>
-    <view wx:elif="{{myIdeas.length === 0}}" class="empty">
+    <view wx:elif="{{displayIdeas.length === 0}}" class="empty">
       <view class="ico">✦</view>
-      <view>还没有记录</view>
-      <view class="btn primary sm" style="margin-top:20rpx" bindtap="goCapture">去秒录第一条</view>
+      <view>{{myIdeasCount === 0 ? '还没有记录' : '该筛选下暂无记录'}}</view>
+      <view wx:if="{{myIdeasCount === 0}}" class="btn primary sm" style="margin-top:20rpx" bindtap="goCapture">去秒录第一条</view>
     </view>
     <view wx:else class="my-list">
-      <view wx:for="{{myIdeas}}" wx:key="id" class="my-card" data-id="{{item.id}}" bindtap="openDetail">
+      <view wx:for="{{displayIdeas}}" wx:key="id" class="my-card" data-id="{{item.id}}" bindtap="openDetail">
         <view class="row-between">
           <view class="my-title">{{item.title}}</view>
           <text class="badge {{item.isBranch ? 'violet' : 'green'}}">{{item.isBranch ? item.relationLabel : '主线已存证'}}</text>
+        </view>
+        <view class="my-vis-row">
+          <text class="badge {{item.visCls}}">{{item.visBadge}}</text>
+          <text wx:if="{{item.projectTag}}" class="badge gray">{{item.projectTag}}</text>
         </view>
         <view class="tiny faint" style="margin-top:6rpx">{{item.timeText}}</view>
         <view class="my-excerpt">{{item.content}}</view>
@@ -97,6 +141,10 @@
           <text class="tiny muted">{{item.dup.type.desc}}</text>
         </view>
         <view wx:else class="dup-result none"><text class="tiny muted">查重：平台内未发现相似记录</text></view>
+        <view wx:if="{{item.isPrivate}}" class="vis-actions">
+          <view class="btn sm ghost" data-id="{{item.id}}" catchtap="onUpgradePublic">转为公开</view>
+          <view class="btn sm" data-id="{{item.id}}" catchtap="onToggleSkeleton">{{item.skeletonDiscoverable ? '关闭骨架发现' : '开启骨架发现'}}</view>
+        </view>
       </view>
     </view>
     </block>

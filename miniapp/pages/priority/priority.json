@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "查重与血缘"
+  "navigationBarTitleText": "查重与血缘",
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel"
+  }
 }

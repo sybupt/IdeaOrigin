@@ -5,7 +5,8 @@ App({
         session: null,
         uid: '',
         userName: '',
-        branchContext: null
+        branchContext: null,
+        inspireContext: null
     },
 
     // 详情页 → 秒录页 传递"基于某条灵感创建分支"的上下文（tabBar 跳转不能带 query）
@@ -13,6 +14,14 @@ App({
     consumeBranchContext(){
         const ctx = this.globalData.branchContext;
         this.globalData.branchContext = null;
+        return ctx;
+    },
+
+    // 图谱边界/桥梁 → 秒录页 传递"受某节点启发记录"的上下文（供 inspired_by_id）
+    setInspireContext(ctx){ this.globalData.inspireContext = ctx || null; },
+    consumeInspireContext(){
+        const ctx = this.globalData.inspireContext;
+        this.globalData.inspireContext = null;
         return ctx;
     },
 

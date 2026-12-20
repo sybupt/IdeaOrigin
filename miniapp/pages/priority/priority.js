@@ -31,7 +31,9 @@ Page({
     this.setData({ loading:true });
     const uid = getApp().globalData.uid;
     const res = await listIdeas(uid);
-    const ideas = res.error ? [] : (res.data||[]);
+    // 查重池 = 公开库 + 本人私有库（排除通过握手解锁看到的他人私有记录）
+    const ideas = (res.error ? [] : (res.data||[]))
+      .filter(i => i.visibility !== 'private' || i.ownerId === uid);
     if(!ideas.length){
       this.setData({ ideas:[], rows:[], timeline:[], loading:false });
       return;

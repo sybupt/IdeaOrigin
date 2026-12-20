@@ -1,6 +1,9 @@
 {
-  "navigationBarTitleText": "多维关联图谱",
+  "navigationBarTitleText": "私人知识图谱",
   "usingComponents": {
-    "login-panel": "../../components/login-panel/login-panel"
+    "login-panel": "../../components/login-panel/login-panel",
+    "graph-canvas": "../../components/graph-canvas/graph-canvas",
+    "node-drawer": "../../components/node-drawer/node-drawer",
+    "timeline-bar": "../../components/timeline-bar/timeline-bar"
   }
 }

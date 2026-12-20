@@ -80,3 +80,29 @@
 .pipe-body { flex: 1; min-width: 0; }
 .pipe-t { font-size: 25rpx; font-weight: 600; color: #1e293b; }
 .pipe-d { font-size: 21rpx; color: #94a3b8; margin-top: 4rpx; }
+
+/* 受图谱节点启发横幅 */
+.inspired-card { background: #eff6ff; border-color: #bfdbfe; }
+.inspired-title { font-size: 27rpx; font-weight: 700; color: #1d4ed8; }
+
+/* 可见性设置 */
+.vis-block { margin-top: 22rpx; padding-top: 8rpx; }
+.vis-title { font-size: 25rpx; font-weight: 700; color: #1e293b; margin-bottom: 14rpx; }
+.vis-opt {
+  display: flex; align-items: flex-start; gap: 16rpx;
+  padding: 18rpx; border-radius: 16rpx; border: 2rpx solid #e8ecf3;
+  background: #f8fafc; margin-bottom: 12rpx;
+}
+.vis-opt.on { border-color: #4f46e5; background: #eef2ff; }
+.vis-ico { font-size: 36rpx; line-height: 1.2; flex-shrink: 0; }
+.vis-name { font-size: 26rpx; font-weight: 700; color: #1e293b; margin-bottom: 4rpx; }
+.vis-radio {
+  width: 32rpx; height: 32rpx; border-radius: 50%; flex-shrink: 0; margin-top: 6rpx;
+  border: 3rpx solid #cbd5e1; background: #fff;
+}
+.vis-radio.on { border-color: #4f46e5; background: radial-gradient(circle, #4f46e5 42%, #fff 46%); }
+.skel-row {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 18rpx; border-radius: 16rpx; background: #f5f3ff; border: 2rpx solid #ddd6fe;
+}
+.skel-name { font-size: 24rpx; font-weight: 600; color: #5b21b6; }

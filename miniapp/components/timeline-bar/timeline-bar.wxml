@@ -1,0 +1,35 @@
+<view class="tb-wrap">
+  <!-- 课题筛选 -->
+  <view wx:if="{{tagOptions.length > 1}}" class="tb-tags">
+    <view wx:for="{{tagOptions}}" wx:key="*this"
+      class="tb-tag {{activeTag === item ? 'on' : ''}}"
+      data-tag="{{item}}" bindtap="onTag">{{item}}</view>
+  </view>
+
+  <!-- 当前帧摘要卡 -->
+  <view wx:if="{{frame}}" class="tb-summary">
+    <view class="tb-sum-head">
+      <text class="tb-seq">#{{frame.seq}} / {{total}}</text>
+      <text class="tb-badge">{{frame.badgeText}}</text>
+    </view>
+    <view class="tb-title">{{frame.title || '未命名'}}</view>
+    <view class="tb-meta">{{frame.timeText}}</view>
+    <view class="tb-hash">指纹：{{hashShort}}…</view>
+  </view>
+  <view wx:else class="tb-empty">暂无可回放的演化事件</view>
+
+  <!-- 时间滑块 -->
+  <view wx:if="{{total > 0}}" class="tb-slider">
+    <slider min="1" max="{{total}}" value="{{cursor}}" block-size="18"
+      activeColor="#4f46e5" backgroundColor="#e2e8f0"
+      bindchanging="onScrub" bindchange="onScrubEnd" />
+  </view>
+
+  <!-- 播放控制 -->
+  <view class="tb-controls">
+    <view class="tb-btn" bindtap="onRestart">⏮ 回到起点</view>
+    <view class="tb-btn primary" bindtap="onTogglePlay">{{playing ? '⏸ 暂停' : '▶ 播放'}}</view>
+    <view class="tb-btn" bindtap="onToggleSpeed">{{speed}}x</view>
+    <view class="tb-btn export" bindtap="onExport">📄 导出证据链</view>
+  </view>
+</view>

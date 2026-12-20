@@ -8,6 +8,17 @@
       <view class="sh-sub">不用写完，不用严谨。一句话也算，平台替你解析它的学科根基。</view>
     </view>
 
+    <!-- 受图谱节点启发 -->
+    <view wx:if="{{inspiredBy}}" class="card inspired-card">
+      <view class="row-between">
+        <view class="grow">
+          <view class="inspired-title">✨ 受图谱节点启发创作</view>
+          <view class="tiny muted" style="margin-top:6rpx">{{inspiredBy.isSkeleton ? '🔒 概念骨架信号' : '《' + inspiredBy.title + '》'}}</view>
+        </view>
+        <view class="btn sm ghost" bindtap="clearInspiredBy">取消</view>
+      </view>
+    </view>
+
     <!-- 分支上下文 -->
     <view wx:if="{{isBranch}}" class="card branch-card">
       <view class="branch-title">🌱 基于《{{parent.title}}》创建分支</view>
@@ -39,6 +50,11 @@
       <view class="disc-title">它涉及哪些学科？（可选，帮助解析）</view>
       <view class="wrap">
         <view wx:for="{{discOptions}}" wx:key="*this" class="chip {{selectedDisc.indexOf(item)>=0 ? 'on' : ''}}" data-d="{{item}}" bindtap="toggleChip">{{item}}</view>
+      </view>
+
+      <view class="disc-title">课题 / 场景标签（可选）</view>
+      <view class="wrap">
+        <view wx:for="{{projectTagOptions}}" wx:key="*this" class="chip {{projectTag === item ? 'on' : ''}}" data-tag="{{item}}" bindtap="setProjectTag">{{item}}</view>
       </view>
 
       <view class="btn primary block" style="margin-top:24rpx" bindtap="buildTemplate">下一步：整理成文稿 →</view>
@@ -132,6 +148,7 @@
           </view>
           <view class="tiny muted" style="margin-top:6rpx">{{item.type.name}} · {{item.type.desc}}</view>
           <view class="tiny faint" style="margin-top:6rpx">共享概念：{{item.sharedText || '无'}}</view>
+          <view wx:if="{{item.minePrivate}}" class="tiny" style="margin-top:6rpx;color:#7c3aed">🔒 我的私有记录：这是你过往的私有备忘，并非与他人撞车</view>
           <view wx:if="{{item.o.relation !== 'root'}}" class="tiny faint" style="margin-top:6rpx">该记录为分支版本</view>
         </view>
       </view>
@@ -151,6 +168,35 @@
         <view class="tiny faint">记录时间</view>
         <view class="tiny">{{proofTime}} UTC</view>
       </view>
+
+      <!-- 可见性设置 -->
+      <view class="vis-block">
+        <view class="vis-title">谁可以看到这条灵感？</view>
+        <view class="vis-opt {{visibility === 'public' ? 'on' : ''}}" data-v="public" bindtap="setVisibility">
+          <view class="vis-ico">🌍</view>
+          <view class="grow">
+            <view class="vis-name">公开（public）</view>
+            <view class="tiny muted">进入灵感广场与全局关联，他人可阅读正文、共鸣、收藏或接入图谱。</view>
+          </view>
+          <view class="vis-radio {{visibility === 'public' ? 'on' : ''}}"></view>
+        </view>
+        <view class="vis-opt {{visibility === 'private' ? 'on' : ''}}" data-v="private" bindtap="setVisibility">
+          <view class="vis-ico">🔒</view>
+          <view class="grow">
+            <view class="vis-name">私有（private）</view>
+            <view class="tiny muted">仅自己可见，同样生成首次记录时间戳与指纹（适合毕设初期保密存证）。后续可在「我的」单向转为公开。</view>
+          </view>
+          <view class="vis-radio {{visibility === 'private' ? 'on' : ''}}"></view>
+        </view>
+        <view wx:if="{{visibility === 'private'}}" class="skel-row">
+          <view class="grow">
+            <view class="skel-name">🌫️ 允许以「概念骨架」参与图谱迷雾匹配</view>
+            <view class="tiny muted" style="margin-top:6rpx">不暴露标题、正文与姓名，他人发现底层概念契合后可向你发起握手请求，经你同意后方可互看详情。</view>
+          </view>
+          <switch checked="{{skeletonDiscoverable}}" bindchange="toggleSkeleton" color="#4f46e5" />
+        </view>
+      </view>
+
       <view class="btn ghost block" style="margin-top:20rpx" bindtap="backToTemplate">← 返回编辑文稿（发布前）</view>
       <view class="btn primary block" style="margin-top:16rpx" loading="{{publishing}}" disabled="{{publishing}}" bindtap="publishIdea">确认发布并获得存证 →</view>
     </view>

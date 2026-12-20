@@ -1,0 +1,75 @@
+<view wx:if="{{show}}" class="nd-mask" catchtap="onClose">
+  <view class="nd-sheet" catchtap="noop">
+    <view class="nd-head">
+      <view class="nd-title">{{title}}</view>
+      <view class="nd-close" catchtap="onClose">×</view>
+    </view>
+
+    <view class="nd-badges">
+      <text class="badge {{badgeCls}}">{{badgeText}}</text>
+      <text wx:if="{{node.projectTag}}" class="badge gray">{{node.projectTag}}</text>
+      <text wx:if="{{node.visibility === 'private' && mode !== 'skeleton' && mode !== 'bridge'}}" class="badge violet">🔒 私有</text>
+    </view>
+
+    <view wx:if="{{reason}}" class="nd-reason">🌉 {{reason}}</view>
+
+    <view wx:if="{{isSkeleton}}" class="nd-skeleton-tip">
+      这是对方以「概念骨架盲盒」开放的私有记录：仅展示学科与底层概念，标题、正文与作者均已隐藏。双方同意握手后即可互看详情。
+    </view>
+
+    <view class="nd-block" wx:if="{{concepts.length}}">
+      <view class="nd-k">🔬 底层概念</view>
+      <view class="wrap"><text wx:for="{{concepts}}" wx:key="*this" class="tag cyan">{{item}}</text></view>
+    </view>
+
+    <view class="nd-block" wx:if="{{disciplines.length}}">
+      <view class="nd-k">📚 学科基础</view>
+      <view class="wrap"><text wx:for="{{disciplines}}" wx:key="*this" class="tag indigo">{{item}}</text></view>
+    </view>
+
+    <view class="nd-block" wx:if="{{logic.length}}">
+      <view class="nd-k">⚙️ 底层逻辑链</view>
+      <view class="wrap"><text wx:for="{{logic}}" wx:key="*this" class="logic-node">{{item}}</text></view>
+    </view>
+
+    <view wx:if="{{summary && !isSkeleton}}" class="notice info" style="margin-top:12rpx">{{summary}}</view>
+
+    <!-- 骨架盲盒握手表单（边界骨架与桥梁骨架均可发起握手） -->
+    <view wx:if="{{isSkeleton}}">
+      <view class="nd-block">
+        <view class="nd-k">选择己方 1 条笔记作为交换</view>
+        <picker mode="selector" range="{{reqIdeaLabels}}" value="{{reqIdeaIndex}}" bindchange="onPickIdea">
+          <view class="nd-picker">
+            <text class="grow">{{reqIdeaLabels[reqIdeaIndex] || '（请先发布一条自己的灵感）'}}</text>
+            <text>▾</text>
+          </view>
+        </picker>
+      </view>
+      <view class="nd-block">
+        <view class="nd-k">附言（≤150字）</view>
+        <textarea class="nd-textarea" value="{{message}}" bindinput="onMessage" maxlength="150" placeholder="例如：我在做类似毕设，想交流方法" auto-height />
+      </view>
+      <view wx:if="{{handshakeStatus === 'pending'}}" class="notice" style="margin-top:12rpx">⏳ 已发起握手，等待对方同意互看。</view>
+      <view wx:elif="{{handshakeStatus === 'accepted'}}" class="notice info" style="margin-top:12rpx">🤝 对方已同意，下次刷新图谱即可查看完整详情。</view>
+      <view class="btn primary block" style="margin-top:16rpx" bindtap="submitHandshake">{{handshakeStatus === 'pending' ? '已发送（可重新发起）' : '发起握手解锁'}}</view>
+    </view>
+
+    <!-- 公开边界节点 -->
+    <view wx:if="{{mode === 'frontier'}}" class="nd-actions">
+      <view class="btn primary grow" bindtap="onAdopt">点亮并接入</view>
+      <view class="btn ghost grow" bindtap="onCreateBranch">✨ 受启发记录</view>
+      <view class="btn grow" bindtap="onOpenDetail">详情</view>
+    </view>
+
+    <!-- 结构洞桥梁 -->
+    <view wx:if="{{mode === 'bridge'}}" class="nd-actions">
+      <view class="btn primary grow" bindtap="onAdoptBridge">采纳此桥梁</view>
+      <view class="btn ghost grow" bindtap="onCreateBranch">✨ 以此为灵感新建分支</view>
+    </view>
+
+    <!-- 己方节点 -->
+    <view wx:if="{{mode === 'mine'}}" class="nd-actions">
+      <view class="btn primary grow" bindtap="onOpenDetail">查看详情</view>
+    </view>
+  </view>
+</view>

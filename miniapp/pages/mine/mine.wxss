@@ -35,3 +35,12 @@
 .mine-tab.on { background: #eef2ff; color: #4f46e5; font-weight: 700; }
 .fav-actions { display: flex; gap: 16rpx; margin-top: 18rpx; }
 .fav-actions .btn { flex: 1; }
+
+.vis-filter { display: flex; gap: 12rpx; margin-bottom: 18rpx; }
+.vf-chip { padding: 10rpx 24rpx; border-radius: 999rpx; font-size: 23rpx; background: #f1f5f9; color: #64748b; }
+.vf-chip.on { background: #eef2ff; color: #4f46e5; font-weight: 600; }
+.my-vis-row { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 10rpx; }
+.vis-actions { display: flex; gap: 16rpx; margin-top: 16rpx; }
+.vis-actions .btn { flex: 1; }
+.hs-line { font-size: 23rpx; color: #334155; margin-top: 10rpx; }
+.hs-msg { font-size: 22rpx; color: #64748b; margin-top: 10rpx; background: #f8fafc; border-radius: 12rpx; padding: 12rpx 16rpx; }

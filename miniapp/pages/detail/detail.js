@@ -26,7 +26,8 @@ Page({
   async load(){
     this.setData({ loading:true });
     const session = await getSession();
-    const uid = session ? session.user.id : '';
+    // 统一账号（canonical_uid）：与 app.js / square / mine 保持一致，避免合并账号后归属误判
+    const uid = session ? (session.appUid || session.user.id) : '';
     const res = await listIdeas(uid);
     if(res.error){ this.setData({ loading:false }); return; }
     const ideas = res.data || [];
@@ -38,6 +39,9 @@ Page({
     idea.relationLabel = relLabel(idea.relation);
     idea.relationCls = relCls(idea.relation);
     idea.isBranch = !!idea.parentId;
+    idea.isPrivate = idea.visibility === 'private';
+    idea.visBadge = idea.isPrivate ? (idea.skeletonDiscoverable ? '🌫️ 私有·骨架可发现' : '🔒 私有') : '🌍 公开';
+    idea.isHandshakeUnlocked = idea.isPrivate && !idea._mine;
     const resIds = await myResonanceIds(uid);
     const counts = await allResonanceCounts();
     idea.resonated = resIds.indexOf(idea.id)>=0;
@@ -114,7 +118,10 @@ Page({
     if(!idea || !idea._mine) return;
     getApp().setBranchContext({
       id: idea.id, title: idea.title, content: idea.content,
-      manualDisc: idea.manualDisc || [], ownerName: idea.ownerName
+      manualDisc: idea.manualDisc || [], ownerName: idea.ownerName,
+      // 分支继承上游可见性 / 课题标签
+      visibility: idea.visibility || 'public',
+      projectTag: idea.projectTag || ''
     });
     wx.switchTab({ url:'/pages/capture/capture' });
   },
