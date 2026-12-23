@@ -21,7 +21,6 @@ Page({
     resonanceCount: 0,
     favoriteCount: 0,
     boundAccountCount: 0,
-    recentIdeas: [],
     updatedText: ''
   },
 
@@ -58,11 +57,6 @@ Page({
       }
     } catch(e){ /* 关联数计算失败不影响主指标 */ }
 
-    const recent = (d.recent_ideas || []).map(i => ({
-      title: i.title,
-      ownerName: i.owner_name || '匿名探索者',
-      timeText: timeText(i.created_at)
-    }));
     this.setData({
       loading:false,
       userCount: Number(d.user_count) || 0,
@@ -73,7 +67,6 @@ Page({
       resonanceCount: Number(d.resonance_count) || 0,
       favoriteCount: Number(d.favorite_count) || 0,
       boundAccountCount: Number(d.bound_account_count) || 0,
-      recentIdeas: recent,
       updatedText: timeText(d.updated_at)
     });
   },
