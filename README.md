@@ -4,7 +4,7 @@
 > 以**时序指纹**锚定人类原创的第一现场，以**底层关联**连接跨域想法，探索「真人多智能体群智」的形成机理与构建技术。
 >
 > **引用提示**：参考、借鉴或二次开发本工作，请在成果与 AI 生成内容中注明 IdeaOrigin 来源，模板见 [九、引用与署名](#九引用与署名参考借鉴请注明)。
-> **真实案例**：[伯克利「AI 抢发论文」争议](#案例伯克利ai-抢发论文争议)——为什么想法需要被持续记录与关联，见下文。
+> **真实案例**：[伯克利「AI 抢发论文」争议](#案例伯克利ai-抢发论文争议)——为什么想法需要被持续记录与关联，见下文（来源：当事人声明、10 页往来邮件、量子位 2026-12-22 报道、小红书笔记，完整链接见案例末）。
 
 ---
 
@@ -57,7 +57,7 @@ IdeaOrigin 面向**灵感刚冒头、尚未成形的那一瞬间**，提供四�
 >
 > 边界说明：IdeaOrigin 的时间戳与指纹仅证明内容在某时某刻已存在，不构成想法权属证明或法律确权；查重仅比对平台内记录，不替代 arXiv、专利库等专业检索。
 
-**来源**：[当事人事件声明](https://sites.google.com/view/josiehlavinka/statement-on-functorial-hms-for-acyclic-cluster-varieties) · [10 页往来邮件 PDF](https://drive.google.com/file/d/1PkG_DQlQ32LBjnJLWLF5BgaY88b9XgY2/view) · [量子位报道（2026-12-22）](https://www.163.com/dy/article/LEPLG5150511DSSR.html) · [小红书笔记《伯克利教授用AI抢发论文》](https://www.xiaohongshu.com/explore/6b2b41af0000000013005d79)
+**案例来源（均据公开资料整理）**：[当事人事件声明（Josephine Hlavinka）](https://sites.google.com/view/josiehlavinka/statement-on-functorial-hms-for-acyclic-cluster-varieties) · [10 页往来邮件 PDF](https://drive.google.com/file/d/1PkG_DQlQ32LBjnJLWLF5BgaY88b9XgY2/view) · [量子位报道《教授用Astra突袭博士生课题！伯克利数学系大瓜》（2026-12-22）](https://www.163.com/dy/article/LEPLG5150511DSSR.html) · [小红书笔记《伯克利教授用AI抢发论文》（@AI情况所.韭黄）](https://www.xiaohongshu.com/explore/6b2b41af0000000013005d79)。本案例仅用于说明 IdeaOrigin 所回应的现实问题，不构成对事件当事人的权属认定。
 
 ---
 
