@@ -1,5 +1,5 @@
 /* 个人中心：会话恢复 + 我的灵感 + 我的收藏 + 解析 + 查重结果 + 退出 */
-const { getSession, listIdeas, signOut, myFavoriteIds, unfavorite } = require('../../utils/store');
+const { getSession, listIdeas, signOut, myFavoriteIds, unfavorite, cloud } = require('../../utils/store');
 const analysis = require('../../utils/analysis');
 
 const REL_LABEL = { root:'主线记录', revision:'更正分支', continuation:'延续分支', fork:'平行分支' };
@@ -13,7 +13,7 @@ function timeText(iso){
 Page({
   data: {
     authState:'checking', loading:true,
-    userName:'探索者', userAvatar:'探',
+    userName:'探索者', userAvatar:'探', isAdmin:false,
     tab:'mine', myIdeas:[], favoriteIdeas:[], conceptCount:0, dupCount:0, favCount:0
   },
 
@@ -26,7 +26,16 @@ Page({
       userName: session.user.name || '探索者',
       userAvatar: (session.user.name||'探').slice(0,1)
     });
+    this.checkAdmin();
     await this.loadMine();
+  },
+
+  async checkAdmin(){
+    try {
+      const res = await cloud.database.rpc('is_admin');
+      const v = Array.isArray(res && res.data) ? res.data[0] : (res && res.data);
+      this.setData({ isAdmin: !!(res && !res.error && (v === true || v === 'true' || v === 't' || v === 1)) });
+    } catch(e){ this.setData({ isAdmin:false }); }
   },
 
   onSignedIn(){ getApp().resetSession(); this.onShow(); },
@@ -108,6 +117,7 @@ Page({
   },
 
   openDetail(e){ wx.navigateTo({ url:'/pages/detail/detail?id='+e.currentTarget.dataset.id }); },
+  goDashboard(){ wx.navigateTo({ url:'/pages/dashboard/dashboard' }); },
   goCapture(){ wx.switchTab({ url:'/pages/capture/capture' }); },
   goGraph(){ wx.switchTab({ url:'/pages/graph/graph' }); },
   openLegal(e){ wx.navigateTo({ url:'/pages/legal/legal?doc='+e.currentTarget.dataset.doc }); },
@@ -117,7 +127,7 @@ Page({
     if(!r.confirm) return;
     await signOut();
     getApp().resetSession();
-    this.setData({ authState:'signed-out', myIdeas:[], favoriteIdeas:[], favCount:0 });
+    this.setData({ authState:'signed-out', myIdeas:[], favoriteIdeas:[], favCount:0, isAdmin:false });
     wx.showToast({ title:'已退出', icon:'none' });
   }
 });
