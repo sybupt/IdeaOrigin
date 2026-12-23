@@ -70,6 +70,16 @@
     <view class="cmp-row me"><text>IdeaOrigin</text><text>传递灵感</text><text>不做别人做过/AI能做的</text></view>
   </view>
 
+  <!-- 真实案例 · 项目价值支撑 -->
+  <view class="card case-card">
+    <view class="section-title"><view class="bar" style="background:#d97706"></view>真实案例 · 伯克利「AI 抢发论文」</view>
+    <view class="case-desc">2026 年 12 月，伯克利数学系一场优先权之争被 10 页往来邮件摊在学界面前：博士生 Josephine Hlavinka 钻研一年多的课题，同系副教授带博士后借 ChatGPT 一个周末拿出证明，两篇论文挂上 arXiv 只差约 19 小时，而她还要先自证「非零进展」才被考虑参与。</view>
+    <view class="case-row"><text class="case-tag pain">暴露的问题</text><text class="case-txt">只记结果不记过程；同系却信息隔离；AI 加速产出，人的长期思考反而隐形</text></view>
+    <view class="case-row"><text class="case-tag our">IdeaOrigin 的价值</text><text class="case-txt">秒录 + 时间戳与指纹让过程当下留痕；底层逻辑解析与关联发现让想法尽早相遇</text></view>
+    <view class="case-quote">让创意从「事后举证」变为「过程留痕」，让同路人「提前相遇」而不是「撞车抢发」。</view>
+    <view class="case-src">来源：当事人事件声明 · 10 页往来邮件 · 量子位报道 · 小红书《伯克利教授用AI抢发论文》</view>
+  </view>
+
   <!-- 法律入口 -->
   <view class="legal-links">
     <text data-doc="agreement" bindtap="openLegal">用户协议</text>
