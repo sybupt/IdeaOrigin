@@ -1,0 +1,77 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">正在加载运行态势…</view>
+
+  <view wx:elif="{{denied}}" class="card">
+    <view class="empty">
+      <view class="ico">🔒</view>
+      <view>仅管理员可查看</view>
+      <view class="tiny" style="margin-top:12rpx">当前账号不在管理员名单中</view>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="card admin-banner">
+      <view class="row-between">
+        <view>
+          <view class="strong" style="font-size:30rpx">IdeaOrigin 运行态势</view>
+          <view class="tiny faint" style="margin-top:6rpx">管理员视图 · 更新于 {{updatedText}}</view>
+        </view>
+        <view class="btn sm" bindtap="onRefresh">刷新</view>
+      </view>
+    </view>
+
+    <!-- 核心指标 -->
+    <view class="section-head"><text class="sh-title">核心指标</text></view>
+    <view class="kpi-grid">
+      <view class="kpi">
+        <view class="kpi-num">{{userCount}}</view>
+        <view class="kpi-label">用户数量</view>
+        <view class="kpi-sub">累计登录账号</view>
+      </view>
+      <view class="kpi">
+        <view class="kpi-num">{{explorerCount}}</view>
+        <view class="kpi-label">探索者数量</view>
+        <view class="kpi-sub">发过灵感的人数</view>
+      </view>
+      <view class="kpi">
+        <view class="kpi-num">{{ideaCount}}</view>
+        <view class="kpi-label">灵感条数</view>
+        <view class="kpi-sub">含主线与分支</view>
+      </view>
+      <view class="kpi">
+        <view class="kpi-num">{{linkCount}}</view>
+        <view class="kpi-label">跨域关联数量</view>
+        <view class="kpi-sub">底层逻辑同源配对</view>
+      </view>
+      <view class="kpi wide">
+        <view class="kpi-num accent">{{visitCount}}</view>
+        <view class="kpi-label">小程序访问量</view>
+        <view class="kpi-sub">每次从微信进入前台记一次</view>
+      </view>
+    </view>
+
+    <!-- 互动指标 -->
+    <view class="section-head"><text class="sh-title">互动与账号</text></view>
+    <view class="stats">
+      <view class="stat"><view class="stat-num">{{resonanceCount}}</view><view class="stat-label">共鸣数</view></view>
+      <view class="stat"><view class="stat-num">{{favoriteCount}}</view><view class="stat-label">收藏数</view></view>
+      <view class="stat"><view class="stat-num">{{boundAccountCount}}</view><view class="stat-label">已绑账号</view></view>
+    </view>
+
+    <!-- 最近灵感 -->
+    <view class="section-head"><text class="sh-title">最近记录</text></view>
+    <view class="card" wx:if="{{recentIdeas.length === 0}}">
+      <view class="tiny faint">暂无灵感记录</view>
+    </view>
+    <view wx:else class="recent-list">
+      <view wx:for="{{recentIdeas}}" wx:key="index" class="recent-row">
+        <view class="recent-title">{{item.title}}</view>
+        <view class="tiny faint" style="margin-top:6rpx">{{item.ownerName}} · {{item.timeText}}</view>
+      </view>
+    </view>
+
+    <view class="notice info" style="margin-top:24rpx">
+      口径说明：用户数量 = 累计登录账号数；探索者数量 = 发布过灵感的不同作者数；跨域关联数量 = 与首页同算法的两两同源配对数；小程序访问量 = App onShow 累计上报次数（每次从微信进入前台记一次）。
+    </view>
+  </view>
+</view>
