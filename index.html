@@ -132,6 +132,29 @@ footer .disc{border-top:1px solid #1e293b;margin-top:18px;padding-top:16px;color
 .onepager-figure img{display:block;width:100%;height:auto}
 .onepager figcaption{padding:14px 20px;font-size:13px;color:var(--muted);background:#fafcff;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .onepager figcaption a{font-weight:600}
+
+/* 真实案例 */
+.case-lead{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 18px;font-size:13.5px;color:#92400e;margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.case-lead a{font-weight:700;color:#b45309;white-space:nowrap}
+.case-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 22px}
+@media(max-width:860px){.case-timeline{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.case-timeline{grid-template-columns:1fr}}
+.case-step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.case-step .date{font-size:12px;font-weight:700;color:var(--brand);margin-bottom:6px}
+.case-step h4{margin:0 0 6px;font-size:15px}
+.case-step p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.case-map{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+@media(max-width:800px){.case-map{grid-template-columns:1fr}}
+.case-pain{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.case-pain.our{background:linear-gradient(180deg,#f5f3ff,#fff);border-color:#d8d4fb}
+.case-pain h4{margin:0 0 10px;font-size:15.5px;color:#475569}
+.case-pain.our h4{color:var(--brand)}
+.case-pain ul{margin:0;padding-left:18px;font-size:13px;color:#475569;line-height:1.9}
+.case-pain li+li{margin-top:6px}
+.case-quote{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:18px 22px;font-size:15px;font-weight:700;text-align:center;line-height:1.8}
+.case-quote em{color:#a5b4fc;font-style:normal}
+.case-src{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.8}
+.case-src a{margin-right:10px}
 </style>
 </head>
 <body>
@@ -140,6 +163,7 @@ footer .disc{border-top:1px solid #1e293b;margin-top:18px;padding-top:16px;color
     <div class="logo"><span class="mark">✦</span> IdeaOrigin</div>
     <nav class="nav-links">
       <a href="#onepager">一图看懂</a>
+      <a href="#case">真实案例</a>
       <a href="#products">两种形态</a>
       <a href="#features">核心能力</a>
       <a href="#capture">灵感秒录</a>
@@ -209,6 +233,53 @@ footer .disc{border-top:1px solid #1e293b;margin-top:18px;padding-top:16px;color
         <a href="assets/ideaorigin-onepager.png" target="_blank" rel="noopener">查看大图 ↗</a>
       </figcaption>
     </figure>
+    <div class="case-lead">
+      <span>📌 <b>现实注脚</b>：伯克利数学系「AI 抢发论文」争议——10 页邮件、arXiv 相差约 19 小时，暴露了「只记结果、不记过程」的代价。</span>
+      <a href="#case">查看完整案例与项目价值 →</a>
+    </div>
+  </div>
+</section>
+
+<section id="case" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Why it matters · Real case</div>
+      <h2>一个真实案例：伯克利「AI 抢发论文」争议</h2>
+      <p>2026 年 12 月，一场发生在加州大学伯克利分校数学系的优先权之争被 10 页往来邮件摊在学界面前。它不是科幻设定，而是 AI 时代「人的想法如何被看见」的现实拷问，也是 IdeaOrigin 要回应的问题。</p>
+    </div>
+
+    <div class="case-timeline">
+      <div class="case-step"><div class="date">2025 夏 — 2026 初</div><h4>一年多的独立探索</h4><p>博士生 Josephine Hlavinka 钻研无环簇簇的同调镜像对称性（HMS），完成核心定理证明，并于 2026 年 6 月公开作学术报告。她曾特意不让 AI 参与核心证明，希望真正掌握数学知识与方法。</p></div>
+      <div class="case-step"><div class="date">2026.10.19</div><h4>「先自证非零进展」</h4><p>同系副教授 Vivek Shende 与博士后致信其导师称，借 ChatGPT（Astra）一个周末得到该问题证明；若 Josie 能自证此前已有「非零进展」且能在黑板上讲清证明，才考虑让她参与，团队拟两周内投稿。</p></div>
+      <div class="case-step"><div class="date">2026.11.08 / 11.09</div><h4>arXiv 相差约 19 小时</h4><p>经 10 页邮件交锋，双方约定各自提交。Shende 与胡明源 64 页论文与 Josie 独立署名 54 页论文先后挂上 arXiv，公开发布相差约 19 小时；为赶期限，Josie 后期也不得不更多借助 AI 检查证明与编辑文本。</p></div>
+      <div class="case-step"><div class="date">2026.12.17</div><h4>引发学界热议</h4><p>加州理工教授 Lior Pachter 公开谴责此事，事件迅速扩散。真正刺人的不是模型算得快，而是：长期投入的人，反而要临时举证自己的过程。</p></div>
+    </div>
+
+    <div class="case-map">
+      <div class="case-pain">
+        <h4>这个案例暴露了什么</h4>
+        <ul>
+          <li><b>只记结果，不记过程</b>：arXiv 只记录成稿公开时刻，AI 一个周末就能占住时间戳；一年多的探索、报告与推演却要临时自证「非零进展」。</li>
+          <li><b>同系却信息隔离</b>：师生方向相近、彼此了解有限，直到成稿前才「撞车」，本可发生的协作变成抢发。</li>
+          <li><b>人的思考隐形</b>：AI 加速了产出，却让提问、直觉、失败与判断这些真正属于人的路径更难被看见。</li>
+        </ul>
+      </div>
+      <div class="case-pain our">
+        <h4>IdeaOrigin 补上的一环</h4>
+        <ul>
+          <li><b>灵感级秒录 + 时间戳 / SHA-256 指纹</b>：在想法与进展产生的当下留下第一现场，让过程可回溯，而不是事后举证。</li>
+          <li><b>语义解析 → 学科依赖 → 底层逻辑 → 查重与关联发现</b>：把「谁在想什么、用什么方法、彼此如何同源」显性化，让想法与方法尽早相遇。</li>
+          <li><b>多维关联图谱 + 人脑第一现场</b>：记录人的创造性路径，把 AI 定位为助力而非替代，服务研究与教学中的全过程成长。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case-quote">让创意从「<em>事后举证</em>」变为「<em>过程留痕</em>」，让同路人「<em>提前相遇</em>」而不是「<em>撞车抢发</em>」。</div>
+    <p class="case-src">边界说明：时间戳与指纹仅证明内容在某时某刻已存在，不构成想法权属证明或法律确权；查重仅比对平台内已记录灵感，不替代 arXiv、专利库等专业检索。<br>
+    来源：<a href="https://sites.google.com/view/josiehlavinka/statement-on-functorial-hms-for-acyclic-cluster-varieties" target="_blank" rel="noopener">当事人事件声明</a> ·
+    <a href="https://drive.google.com/file/d/1PkG_DQlQ32LBjnJLWLF5BgaY88b9XgY2/view" target="_blank" rel="noopener">10 页往来邮件 PDF</a> ·
+    <a href="https://www.163.com/dy/article/LEPLG5150511DSSR.html" target="_blank" rel="noopener">量子位报道（2026-12-22）</a> ·
+    <a href="https://www.xiaohongshu.com/explore/6b2b41af0000000013005d79" target="_blank" rel="noopener">小红书《伯克利教授用AI抢发论文》</a></p>
   </div>
 </section>
 
