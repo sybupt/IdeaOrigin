@@ -36,13 +36,15 @@
     <!-- 核心指标 -->
     <view class="section-head"><view class="bar"></view><text class="sh-title">核心指标</text></view>
     <view class="kpi-grid">
-      <view class="kpi kpi-l">
+      <view class="kpi kpi-l" bindtap="goUsers" hover-class="kpi-hover">
+        <text class="kpi-more">›</text>
         <view class="kpi-ico indigo">👥</view>
         <view class="kpi-num">{{userCount}}</view>
         <view class="kpi-label">用户数量</view>
         <view class="kpi-sub">累计登录账号</view>
       </view>
-      <view class="kpi kpi-r">
+      <view class="kpi kpi-r" bindtap="goExplorers" hover-class="kpi-hover">
+        <text class="kpi-more">›</text>
         <view class="kpi-ico cyan">🧭</view>
         <view class="kpi-num">{{explorerCount}}</view>
         <view class="kpi-label">探索者数量</view>
@@ -62,6 +64,21 @@
       </view>
     </view>
 
+    <!-- 已绑定账号（可点下钻） -->
+    <view class="link-card" bindtap="goLinks" hover-class="kpi-hover">
+      <view class="link-left">
+        <view class="link-ico">🔐</view>
+        <view>
+          <view class="link-label">已绑定账号</view>
+          <view class="link-sub">微信与手机号的绑定关联记录</view>
+        </view>
+      </view>
+      <view class="link-right">
+        <text class="link-num">{{boundAccountCount}}</text>
+        <text class="link-arrow">›</text>
+      </view>
+    </view>
+
     <!-- 互动概览 -->
     <view class="section-head"><view class="bar"></view><text class="sh-title">互动概览</text></view>
     <view class="interact">
@@ -69,13 +86,9 @@
         <view class="interact-num">{{resonanceCount}}</view>
         <view class="interact-label">共鸣</view>
       </view>
-      <view class="interact-item">
+      <view class="interact-item last">
         <view class="interact-num">{{favoriteCount}}</view>
         <view class="interact-label">收藏</view>
-      </view>
-      <view class="interact-item last">
-        <view class="interact-num">{{boundAccountCount}}</view>
-        <view class="interact-label">已绑账号</view>
       </view>
     </view>
 
