@@ -8,7 +8,8 @@
     "pages/detail/detail",
     "pages/priority/priority",
     "pages/legal/legal",
-    "pages/dashboard/dashboard"
+    "pages/dashboard/dashboard",
+    "pages/admin-list/admin-list"
   ],
   "window": {
     "navigationBarBackgroundColor": "#ffffff",
