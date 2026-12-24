@@ -1,0 +1,44 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">正在加载{{title}}…</view>
+
+  <view wx:elif="{{denied}}" class="card">
+    <view class="empty">
+      <view class="ico">🔒</view>
+      <view>仅管理员可查看</view>
+      <view class="tiny faint" style="margin-top:12rpx">当前账号不在管理员名单中</view>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="head-card">
+      <view class="head-row">
+        <view class="head-badge">ADMIN · 明细</view>
+        <view class="head-refresh" bindtap="onRefresh">↻ 刷新</view>
+      </view>
+      <view class="head-title">{{title}}</view>
+      <view class="head-desc">{{desc}}</view>
+      <view class="head-count">共 {{items.length}} 条 · 仅管理员可见（时间为 UTC）</view>
+    </view>
+
+    <view wx:if="{{items.length === 0}}" class="card">
+      <view class="empty">
+        <view class="ico">📭</view>
+        <view>暂无记录</view>
+      </view>
+    </view>
+
+    <view wx:else class="list">
+      <view wx:for="{{items}}" wx:key="index" class="item">
+        <view class="item-top">
+          <text class="item-title">{{item.title}}</text>
+          <text class="badge {{item.badgeClass}}">{{item.badge}}</text>
+        </view>
+        <view class="item-line">{{item.line1}}</view>
+        <view class="item-line">{{item.line2}}</view>
+        <view class="item-line accent">{{item.line3}}</view>
+      </view>
+    </view>
+
+    <view class="footnote">{{note}}</view>
+  </view>
+</view>
